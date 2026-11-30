@@ -190,23 +190,35 @@ class HomePage extends ConsumerWidget {
                     const UserAvatar(),
                     const SizedBox(width: 12),
                   ],
-                  for (final (i, label) in [
-                    (0, context.l10n.commonAll),
-                    (1, context.l10n.homeTabMusic),
-                    if (ref.watch(hasExtrasProvider))
-                      (2, context.l10n.commonPodcasts),
-                  ])
-                    ValueListenableBuilder<int>(
-                      valueListenable: homeTab,
-                      builder: (_, tab, _) => Chip2(
-                        label,
-                        gap: 8,
-                        selected: tab == i,
-                        onTap: () => homeTab.value = i,
+                  // Chips scroll sideways when the row is too narrow, so the chat and downloads
+                  // icons on the right always stay whole.
+                  Expanded(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      clipBehavior: Clip.none,
+                      child: Row(
+                        children: [
+                          for (final (i, label) in [
+                            (0, context.l10n.commonAll),
+                            (1, context.l10n.homeTabMusic),
+                            if (ref.watch(hasExtrasProvider))
+                              (2, context.l10n.commonPodcasts),
+                          ])
+                            ValueListenableBuilder<int>(
+                              valueListenable: homeTab,
+                              builder: (_, tab, _) => Chip2(
+                                label,
+                                gap: 8,
+                                selected: tab == i,
+                                onTap: () => homeTab.value = i,
+                              ),
+                            ),
+                        ],
                       ),
                     ),
+                  ),
                   if (isCompact(context)) ...[
-                    const Spacer(),
+                    const SizedBox(width: 4),
                     const ChatButton(),
                     const DownloadsBell(),
                   ],
