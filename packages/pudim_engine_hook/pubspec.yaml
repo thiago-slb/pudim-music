@@ -1,0 +1,19 @@
+name: pudim_engine_hook
+description: "Lets the Pudim app register its native channels on every Flutter engine, including the one audio_service starts for Android Auto."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: io.github.thiagoslb.pudim.hook
+        pluginClass: EngineHookPlugin
