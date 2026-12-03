@@ -143,8 +143,14 @@ class SessionNotifier extends AsyncNotifier<Session?> {
   Future<void> _migrate() async {
     if (_prefs.getString(_accountsKey) != null) return;
     final userId = _prefs.getString('userId');
-    final token = await const TokenStore().read();
-    if (userId == null || token == null) return;
+    if (userId == null) return;
+    String? token;
+    try {
+      token = await const TokenStore().read();
+    } catch (_) {
+      return; // tries again on the next start
+    }
+    if (token == null) return;
     final a = Account(
       userId: userId,
       userName: _prefs.getString('userName') ?? '',
@@ -199,7 +205,7 @@ class SessionNotifier extends AsyncNotifier<Session?> {
     final active =
         all.where((a) => a.id == activeId).firstOrNull ?? all.firstOrNull;
     if (active == null) return null;
-    final token = await TokenStore(active.id).read();
+    final token = await _readToken(active.id);
     if (token == null) return null;
     await _mirror(active);
     final userId = active.userId;
@@ -230,6 +236,19 @@ class SessionNotifier extends AsyncNotifier<Session?> {
     }
     api.reportCapabilities();
     return Session(api, userName);
+  }
+
+  /// Reads the account's token, retrying for a while if it exists but cannot be read yet. Only a
+  /// missing token means signed out; the account is never dropped because of a read failure.
+  Future<String?> _readToken(String id) async {
+    for (var i = 0; ; i++) {
+      try {
+        return await TokenStore(id).read();
+      } catch (_) {
+        if (i >= 9) rethrow;
+        await Future<void>.delayed(Duration(milliseconds: 300 * (i + 1)));
+      }
+    }
   }
 
   Future<Jellyfin> _connect(ServerUrls u) async {

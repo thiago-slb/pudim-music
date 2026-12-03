@@ -32,6 +32,9 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  # Native channels on every engine (Android Auto cold start): packages/pudim_engine_hook.
+  pudim_engine_hook:
+    path: packages/pudim_engine_hook
   intl: any
   material_ui: ^1.1.0
 

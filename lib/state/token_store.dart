@@ -33,29 +33,24 @@ class TokenStore {
     return File('${dir.path}${Platform.pathSeparator}$name');
   }
 
+  /// The saved token, or null when there is none. A token that exists but cannot be read right now
+  /// (native channel not ready yet, Keystore busy) throws instead: that is not a signed-out account,
+  /// and treating it as one used to drop people on the sign-in screen.
   Future<String?> read() async {
     if (Platform.isMacOS) {
-      try {
-        return await _android.invokeMethod<String>('read', account);
-      } catch (_) {
-        return null;
-      }
+      return await _android.invokeMethod<String>('read', account);
     }
     if (!Platform.isWindows && !Platform.isAndroid) return null;
     final f = await _file();
     if (!await f.exists()) return null;
-    try {
-      if (Platform.isAndroid) {
-        return await _android.invokeMethod<String>(
-          'decrypt',
-          await f.readAsString(),
-        );
-      }
-      final plain = _unprotect(await f.readAsBytes());
-      return String.fromCharCodes(plain);
-    } catch (_) {
-      return null;
+    if (Platform.isAndroid) {
+      return await _android.invokeMethod<String>(
+        'decrypt',
+        await f.readAsString(),
+      );
     }
+    final plain = _unprotect(await f.readAsBytes());
+    return String.fromCharCodes(plain);
   }
 
   Future<void> write(String token) async {
