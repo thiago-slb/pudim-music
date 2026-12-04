@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../diag/diag.dart';
 import '../l10n/l10n.dart';
 
 /// System notifications (Android and Windows): on-device downloads with a progress bar,
@@ -30,12 +31,12 @@ class Notify {
           ),
         ),
       );
+      AndroidFlutterLocalNotificationsPlugin? android;
       if (Platform.isAndroid) {
-        final android = _p
+        android = _p
             .resolvePlatformSpecificImplementation<
               AndroidFlutterLocalNotificationsPlugin
             >();
-        await android?.requestNotificationsPermission();
         // Also used by the pushes that arrive with the app closed (see AndroidManifest).
         await android?.createNotificationChannel(
           AndroidNotificationChannel(
@@ -47,8 +48,11 @@ class Notify {
         );
       }
       _ready = true;
-    } catch (_) {
+      // Last: on Android 13+ this waits for the person to answer the permission dialog.
+      await android?.requestNotificationsPermission();
+    } catch (e) {
       // No notifications (permission denied or unsupported platform): the app carries on normally.
+      Diag.w('notify', 'init failed', e);
     }
   }
 
@@ -62,7 +66,9 @@ class Notify {
             AndroidFlutterLocalNotificationsPlugin
           >()
           ?.requestNotificationsPermission();
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('notify', 'permission request failed', e);
+    }
   }
 
   /// Pinned notification with a bar (Android only; on Windows only the end notice).
@@ -97,7 +103,16 @@ class Notify {
           ),
         ),
       );
-    } catch (_) {}
+    } catch (e) {
+      // Called for every progress step: one line per kind of failure.
+      Diag.changed(
+        'notify:progress',
+        DiagLevel.warn,
+        'notify',
+        'progress failed',
+        e,
+      );
+    }
   }
 
   /// Plain notice (normal sound).
@@ -118,7 +133,9 @@ class Notify {
           windows: const WindowsNotificationDetails(),
         ),
       );
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('notify', 'notice failed', e);
+    }
   }
 
   /// New chat message (or Jam invite) from [uid]. Same tag as the push for that conversation, so the
@@ -143,13 +160,17 @@ class Notify {
           windows: const WindowsNotificationDetails(),
         ),
       );
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('notify', 'chat notification failed', e);
+    }
   }
 
   static Future<void> cancel(int id) async {
     if (!_ready) return;
     try {
       await _p.cancel(id: id);
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('notify', 'cancel failed', e);
+    }
   }
 }

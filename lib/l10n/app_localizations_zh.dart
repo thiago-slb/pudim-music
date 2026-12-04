@@ -1228,6 +1228,36 @@ class L10nZh extends L10n {
   String get settingsSectionAbout => '关于';
 
   @override
+  String get settingsDiagnosticsShare => '分享诊断信息';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      '用于报告问题的应用日志。服务器地址、名称和令牌会被移除。除非你分享，否则不会离开设备。';
+
+  @override
+  String get settingsDiagnosticsCopy => '复制诊断信息';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle => '将同一份报告复制到剪贴板';
+
+  @override
+  String get settingsDiagnosticsCopied => '已复制诊断信息';
+
+  @override
+  String get settingsDiagnosticsSaved => '已保存诊断信息';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => '保存诊断信息';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return '无法生成诊断信息：$error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim 诊断信息';
+
+  @override
   String settingsBuild(int build) {
     return '版本号 $build';
   }

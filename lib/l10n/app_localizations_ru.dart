@@ -1282,6 +1282,37 @@ class L10nRu extends L10n {
   String get settingsSectionAbout => 'О приложении';
 
   @override
+  String get settingsDiagnosticsShare => 'Поделиться диагностикой';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'Журнал приложения для отчётов об ошибках. Адреса сервера, имена и токены удаляются. Ничего не покидает устройство, пока вы этим не поделитесь.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Копировать диагностику';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle =>
+      'Копирует тот же отчёт в буфер обмена';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Диагностика скопирована';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Диагностика сохранена';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Сохранить диагностику';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Не удалось создать диагностику: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Диагностика Pudim';
+
+  @override
   String settingsBuild(int build) {
     return 'Сборка $build';
   }

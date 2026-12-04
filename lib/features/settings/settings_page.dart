@@ -25,6 +25,7 @@ import '../../version.dart';
 import '../../ui/widgets/page_header.dart';
 import '../../ui/widgets/theme_bits.dart';
 import '../../ui/widgets/themed.dart';
+import 'diagnostics_rows.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -149,6 +150,7 @@ class SettingsPage extends ConsumerWidget {
           _Row(title: 'Pudim', subtitle: context.l10n.settingsBuild(appBuild)),
           if ((Platform.isAndroid || Platform.isWindows) && !playStoreBuild)
             const _UpdateRow(),
+          DiagnosticsRows(row: _Row.new),
         ],
       ),
     );

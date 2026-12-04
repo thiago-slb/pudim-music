@@ -1268,6 +1268,37 @@ class L10nDe extends L10n {
   String get settingsSectionAbout => 'Info';
 
   @override
+  String get settingsDiagnosticsShare => 'Diagnose teilen';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'App-Protokoll für Fehlerberichte. Serveradressen, Namen und Tokens werden entfernt. Nichts verlässt das Gerät, solange du es nicht teilst.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Diagnose kopieren';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle =>
+      'Kopiert denselben Bericht in die Zwischenablage';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Diagnose kopiert';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Diagnose gespeichert';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Diagnose speichern';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Diagnose konnte nicht erstellt werden: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim-Diagnose';
+
+  @override
   String settingsBuild(int build) {
     return 'Build $build';
   }

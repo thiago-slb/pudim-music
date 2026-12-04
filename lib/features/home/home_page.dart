@@ -112,11 +112,12 @@ List<Item> _distinctArtists(List<Item> tracks, int max) {
 
 final homeProvider = FutureProvider.autoDispose<HomeData>((ref) async {
   final api = ref.watch(apiProvider);
+  refreshOnRevalidate(ref);
   final lib = await ref.watch(libraryProvider.future);
   final r = await Future.wait([
-    api.recentlyPlayedTracks(limit: 60),
-    api.latestAlbums(limit: 20),
-    api.mostPlayedTracks(limit: 200),
+    api.recentlyPlayedTracks(limit: 60, swr: true),
+    api.latestAlbums(limit: 20, swr: true),
+    api.mostPlayedTracks(limit: 200, swr: true),
   ]);
   final recent = r[0];
   final most = r[2];
@@ -192,6 +193,8 @@ class HomePage extends ConsumerWidget {
         ),
       ),
       child: data.when(
+        // Refreshes (new library data, background revalidation) keep the current Home on screen.
+        skipLoadingOnReload: true,
         loading: () => const LoadingBox(),
         error: (e, _) {
           // Offline and no cached copy of Home: show what is downloaded on the device.

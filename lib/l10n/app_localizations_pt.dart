@@ -1262,6 +1262,37 @@ class L10nPt extends L10n {
   String get settingsSectionAbout => 'Sobre';
 
   @override
+  String get settingsDiagnosticsShare => 'Compartilhar diagnóstico';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'Registro do app para relatar problemas. Endereços de servidor, nomes e tokens são removidos. Nada sai do aparelho a menos que você compartilhe.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Copiar diagnóstico';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle =>
+      'Copia o mesmo relatório para a área de transferência';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Diagnóstico copiado';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Diagnóstico salvo';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Salvar diagnóstico';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Não foi possível gerar o diagnóstico: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Diagnóstico do Pudim';
+
+  @override
   String settingsBuild(int build) {
     return 'Build $build';
   }

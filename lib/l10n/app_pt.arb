@@ -808,6 +808,22 @@
   "settingsQualityOriginal": "Original",
   "settingsAppliesNextSong": "Vale a partir da próxima música",
   "settingsSectionAbout": "Sobre",
+  "settingsDiagnosticsShare": "Compartilhar diagnóstico",
+  "settingsDiagnosticsShareSubtitle": "Registro do app para relatar problemas. Endereços de servidor, nomes e tokens são removidos. Nada sai do aparelho a menos que você compartilhe.",
+  "settingsDiagnosticsCopy": "Copiar diagnóstico",
+  "settingsDiagnosticsCopySubtitle": "Copia o mesmo relatório para a área de transferência",
+  "settingsDiagnosticsCopied": "Diagnóstico copiado",
+  "settingsDiagnosticsSaved": "Diagnóstico salvo",
+  "settingsDiagnosticsSaveDialog": "Salvar diagnóstico",
+  "settingsDiagnosticsFailed": "Não foi possível gerar o diagnóstico: {error}",
+  "@settingsDiagnosticsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDiagnosticsSubject": "Diagnóstico do Pudim",
   "settingsBuild": "Build {build}",
   "@settingsBuild": {
     "placeholders": {

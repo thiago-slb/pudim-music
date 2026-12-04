@@ -1260,6 +1260,36 @@ class L10nTr extends L10n {
   String get settingsSectionAbout => 'Hakkında';
 
   @override
+  String get settingsDiagnosticsShare => 'Tanılamayı paylaş';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'Hata bildirimi için uygulama günlüğü. Sunucu adresleri, adlar ve belirteçler kaldırılır. Siz paylaşmadıkça hiçbir şey cihazdan çıkmaz.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Tanılamayı kopyala';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle => 'Aynı raporu panoya kopyalar';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Tanılama kopyalandı';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Tanılama kaydedildi';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Tanılamayı kaydet';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Tanılama oluşturulamadı: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim tanılaması';
+
+  @override
   String settingsBuild(int build) {
     return 'Sürüm $build';
   }

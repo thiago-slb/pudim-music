@@ -1264,6 +1264,37 @@ class L10nSv extends L10n {
   String get settingsSectionAbout => 'Om';
 
   @override
+  String get settingsDiagnosticsShare => 'Dela diagnostik';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'Applogg för felrapporter. Serveradresser, namn och token tas bort. Inget lämnar enheten om du inte delar det.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Kopiera diagnostik';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle =>
+      'Kopierar samma rapport till urklipp';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Diagnostik kopierad';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Diagnostik sparad';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Spara diagnostik';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Kunde inte skapa diagnostiken: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim-diagnostik';
+
+  @override
   String settingsBuild(int build) {
     return 'Bygge $build';
   }

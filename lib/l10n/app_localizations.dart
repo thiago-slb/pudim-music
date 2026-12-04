@@ -2097,6 +2097,60 @@ abstract class L10n {
   /// **'Sobre'**
   String get settingsSectionAbout;
 
+  /// No description provided for @settingsDiagnosticsShare.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar diagnóstico'**
+  String get settingsDiagnosticsShare;
+
+  /// No description provided for @settingsDiagnosticsShareSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Registro do app para relatar problemas. Endereços de servidor, nomes e tokens são removidos. Nada sai do aparelho a menos que você compartilhe.'**
+  String get settingsDiagnosticsShareSubtitle;
+
+  /// No description provided for @settingsDiagnosticsCopy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copiar diagnóstico'**
+  String get settingsDiagnosticsCopy;
+
+  /// No description provided for @settingsDiagnosticsCopySubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copia o mesmo relatório para a área de transferência'**
+  String get settingsDiagnosticsCopySubtitle;
+
+  /// No description provided for @settingsDiagnosticsCopied.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diagnóstico copiado'**
+  String get settingsDiagnosticsCopied;
+
+  /// No description provided for @settingsDiagnosticsSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diagnóstico salvo'**
+  String get settingsDiagnosticsSaved;
+
+  /// No description provided for @settingsDiagnosticsSaveDialog.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar diagnóstico'**
+  String get settingsDiagnosticsSaveDialog;
+
+  /// No description provided for @settingsDiagnosticsFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível gerar o diagnóstico: {error}'**
+  String settingsDiagnosticsFailed(String error);
+
+  /// No description provided for @settingsDiagnosticsSubject.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diagnóstico do Pudim'**
+  String get settingsDiagnosticsSubject;
+
   /// No description provided for @settingsBuild.
   ///
   /// In pt, this message translates to:

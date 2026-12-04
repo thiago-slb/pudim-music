@@ -1265,6 +1265,37 @@ class L10nNl extends L10n {
   String get settingsSectionAbout => 'Over';
 
   @override
+  String get settingsDiagnosticsShare => 'Diagnose delen';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'App-logboek voor foutmeldingen. Serveradressen, namen en tokens worden verwijderd. Er verlaat niets het apparaat tenzij je het deelt.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Diagnose kopiëren';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle =>
+      'Kopieert hetzelfde rapport naar het klembord';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Diagnose gekopieerd';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Diagnose opgeslagen';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Diagnose opslaan';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Kan de diagnose niet maken: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim-diagnose';
+
+  @override
   String settingsBuild(int build) {
     return 'Build $build';
   }

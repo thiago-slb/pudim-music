@@ -7,6 +7,7 @@ import 'server_address.dart';
 import 'dart:convert';
 
 import '../l10n/l10n.dart';
+import '../diag/diag.dart';
 
 const appName = 'Pudim';
 const appVersion = '0.2.0';
@@ -95,7 +96,7 @@ class Jellyfin {
         },
       ),
     );
-    if (cache != null) _dio.interceptors.add(cache!.interceptor());
+    if (cache != null) _dio.interceptors.add(cache!.interceptor(_dio));
   }
 
   String get authHeader {
@@ -125,8 +126,18 @@ class Jellyfin {
       final r = await Dio(
         BaseOptions(connectTimeout: timeout, receiveTimeout: timeout),
       ).get('$url/System/Info/Public');
-      return r.statusCode == 200;
-    } catch (_) {
+      final ok = r.statusCode == 200;
+      if (ok) Diag.recovered('probe:$url', 'net', 'probe $url');
+      return ok;
+    } catch (e) {
+      // Expected away from home (LAN) or offline: one line per change, not per retry.
+      Diag.changed(
+        'probe:$url',
+        DiagLevel.debug,
+        'net',
+        'probe $url failed',
+        e,
+      );
       return false;
     }
   }
@@ -162,7 +173,8 @@ class Jellyfin {
     try {
       final r = await _dio.get('/QuickConnect/Enabled');
       return r.data == true;
-    } catch (_) {
+    } catch (e) {
+      Diag.w('net', 'Quick Connect check failed', e);
       return false;
     }
   }
@@ -205,14 +217,26 @@ class Jellyfin {
   Future<void> logout() async {
     try {
       await _dio.post('/Sessions/Logout');
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('net', 'logout request failed', e);
+    }
   }
 
   // ---------- lists ----------
 
-  Future<List<Item>> items(Map<String, dynamic> query) async {
+  /// Request options for list endpoints. [swr]: may be answered from the device copy right away
+  /// at launch while a fresh copy is fetched (see [ResponseCache.swrKey]); only for callers that
+  /// refresh when [ResponseCache.revalidated] fires.
+  static Options? _opts(bool swr) =>
+      swr ? Options(extra: {ResponseCache.swrKey: true}) : null;
+
+  Future<List<Item>> items(
+    Map<String, dynamic> query, {
+    bool swr = false,
+  }) async {
     final r = await _dio.get(
       '/Items',
+      options: _opts(swr),
       queryParameters: {
         'userId': userId,
         'Fields': _fields,
@@ -274,31 +298,37 @@ class Jellyfin {
     return Item.fromJson(r.data as Map<String, dynamic>);
   }
 
-  Future<List<Item>> recentlyPlayedTracks({int limit = 30}) => items({
-    'IncludeItemTypes': 'Audio',
-    'Recursive': true,
-    'Filters': 'IsPlayed',
-    'SortBy': 'DatePlayed',
-    'SortOrder': 'Descending',
-    'Limit': limit,
-  });
+  Future<List<Item>> recentlyPlayedTracks({int limit = 30, bool swr = false}) =>
+      items(swr: swr, {
+        'IncludeItemTypes': 'Audio',
+        'Recursive': true,
+        'Filters': 'IsPlayed',
+        'SortBy': 'DatePlayed',
+        'SortOrder': 'Descending',
+        'Limit': limit,
+      });
 
-  Future<List<Item>> mostPlayedTracks({int limit = 50}) => items({
-    'IncludeItemTypes': 'Audio',
-    'Recursive': true,
-    'Filters': 'IsPlayed',
-    'SortBy': 'PlayCount',
-    'SortOrder': 'Descending',
-    'Limit': limit,
-  });
+  Future<List<Item>> mostPlayedTracks({int limit = 50, bool swr = false}) =>
+      items(swr: swr, {
+        'IncludeItemTypes': 'Audio',
+        'Recursive': true,
+        'Filters': 'IsPlayed',
+        'SortBy': 'PlayCount',
+        'SortOrder': 'Descending',
+        'Limit': limit,
+      });
 
   String? _musicViewId;
 
   /// Id of the user's "Music" library (/Items/Latest needs it:
   /// with IncludeItemTypes and no ParentId it comes back empty).
-  Future<String?> musicViewId() async {
+  Future<String?> musicViewId({bool swr = false}) async {
     if (_musicViewId != null) return _musicViewId;
-    final r = await _dio.get('/UserViews', queryParameters: {'userId': userId});
+    final r = await _dio.get(
+      '/UserViews',
+      queryParameters: {'userId': userId},
+      options: _opts(swr),
+    );
     for (final v in (r.data as Map)['Items'] as List? ?? const []) {
       if (v is Map && v['CollectionType'] == 'music') {
         return _musicViewId = v['Id'] as String?;
@@ -307,10 +337,11 @@ class Jellyfin {
     return null;
   }
 
-  Future<List<Item>> latestAlbums({int limit = 20}) async {
-    final parent = await musicViewId();
+  Future<List<Item>> latestAlbums({int limit = 20, bool swr = false}) async {
+    final parent = await musicViewId(swr: swr);
     final r = await _dio.get(
       '/Items/Latest',
+      options: _opts(swr),
       queryParameters: {
         'userId': userId,
         'ParentId': ?parent,
@@ -322,7 +353,7 @@ class Jellyfin {
     return _list(r.data);
   }
 
-  Future<List<Item>> playlists() => items({
+  Future<List<Item>> playlists({bool swr = false}) => items(swr: swr, {
     'IncludeItemTypes': 'Playlist',
     'Recursive': true,
     'SortBy': 'SortName',
@@ -375,16 +406,17 @@ class Jellyfin {
     data: {'CanEdit': canEdit},
   );
 
-  Future<List<Item>> favoriteAlbums() => items({
+  Future<List<Item>> favoriteAlbums({bool swr = false}) => items(swr: swr, {
     'IncludeItemTypes': 'MusicAlbum',
     'Recursive': true,
     'Filters': 'IsFavorite',
     'SortBy': 'SortName',
   });
 
-  Future<List<Item>> favoriteArtists() async {
+  Future<List<Item>> favoriteArtists({bool swr = false}) async {
     final r = await _dio.get(
       '/Artists',
+      options: _opts(swr),
       queryParameters: {
         'userId': userId,
         'IsFavorite': true,
@@ -396,7 +428,7 @@ class Jellyfin {
     return _list(r.data);
   }
 
-  Future<List<Item>> favoriteTracks() => items({
+  Future<List<Item>> favoriteTracks({bool swr = false}) => items(swr: swr, {
     'IncludeItemTypes': 'Audio',
     'Recursive': true,
     'Filters': 'IsFavorite',
@@ -565,7 +597,8 @@ class Jellyfin {
       final s = await _dio.post('/Audio/$trackId/RemoteSearch/Lyrics/$id');
       final l = Lyrics.fromJson(s.data as Map<String, dynamic>);
       return l.isEmpty ? null : l;
-    } catch (_) {
+    } catch (e) {
+      Diag.d('net', 'server lyrics download failed | $e');
       return null;
     }
   }
@@ -580,7 +613,8 @@ class Jellyfin {
         options: Options(contentType: 'text/plain'),
       );
       return true;
-    } catch (_) {
+    } catch (e) {
+      Diag.w('net', 'lyrics upload failed', e);
       return false;
     }
   }
@@ -650,7 +684,9 @@ class Jellyfin {
           'SupportsMediaControl': false,
         },
       );
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('net', 'capabilities report failed', e);
+    }
   }
 
   Future<void> reportStart(
@@ -685,8 +721,16 @@ class Jellyfin {
           'PlayMethod': 'DirectPlay',
         },
       );
-    } catch (_) {
+      Diag.recovered('report', 'net', 'playback report');
+    } catch (e) {
       // Reporting is best-effort: it never disrupts the music.
+      Diag.changed(
+        'report',
+        DiagLevel.warn,
+        'net',
+        'playback report failed',
+        e,
+      );
     }
   }
 }
