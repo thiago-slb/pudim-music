@@ -108,7 +108,12 @@ class SettingsPage extends ConsumerWidget {
           ),
           _Section(context.l10n.settingsSectionPlayback),
           _AutoplayRow(initial: autoplay),
-          const _NormalizeRow(),
+          _Row(
+            title: context.l10n.soundTitle,
+            subtitle: context.l10n.soundSettingsSubtitle,
+            onTap: () => context.go('/settings/sound'),
+            trailing: Icon(Icons.chevron_right, color: Pm.subdued),
+          ),
           _QualityRow(
             prefKey: 'qWifi',
             title: context.l10n.settingsQualityWifi,
@@ -442,29 +447,6 @@ class _LastfmRowState extends ConsumerState<_LastfmRow> {
       ),
     );
   }
-}
-
-class _NormalizeRow extends ConsumerStatefulWidget {
-  const _NormalizeRow();
-  @override
-  ConsumerState<_NormalizeRow> createState() => _NormalizeRowState();
-}
-
-class _NormalizeRowState extends ConsumerState<_NormalizeRow> {
-  late bool _v = ref.read(playerProvider.notifier).normalize;
-  @override
-  Widget build(BuildContext context) => _Row(
-    title: context.l10n.settingsNormalize,
-    subtitle: context.l10n.settingsNormalizeSubtitle,
-    trailing: Switch(
-      value: _v,
-      activeTrackColor: Pm.accent,
-      onChanged: (v) {
-        setState(() => _v = v);
-        ref.read(playerProvider.notifier).setNormalize(v);
-      },
-    ),
-  );
 }
 
 /// Downloads to the device only on Wi-Fi (Android, background downloader).

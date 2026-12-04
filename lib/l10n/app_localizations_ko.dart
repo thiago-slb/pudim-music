@@ -2547,4 +2547,243 @@ class L10nKo extends L10n {
 
   @override
   String get queueDragHandle => '드래그하여 순서 변경';
+
+  @override
+  String get soundTitle => '사운드';
+
+  @override
+  String get soundSettingsSubtitle => '볼륨 평준화 및 이퀄라이저';
+
+  @override
+  String get soundNormalization => '볼륨 평준화';
+
+  @override
+  String get soundNormOff => '끄기';
+
+  @override
+  String get soundNormTrack => '곡별';
+
+  @override
+  String get soundNormAlbum => '앨범별';
+
+  @override
+  String get soundNormAuto => '자동';
+
+  @override
+  String get soundNormOffHint => '각 곡을 녹음된 음량 그대로 재생합니다.';
+
+  @override
+  String get soundNormTrackHint => 'Jellyfin 분석을 사용해 모든 곡을 같은 음량으로 맞춥니다.';
+
+  @override
+  String get soundNormAlbumHint =>
+      '앨범끼리 음량을 맞추고, 앨범 안의 조용한 부분과 큰 부분은 그대로 유지합니다.';
+
+  @override
+  String get soundNormAutoHint => '앨범을 순서대로 들을 때는 앨범별, 플레이리스트·라디오·셔플에서는 곡별.';
+
+  @override
+  String get soundNormFallback =>
+      'Jellyfin이 아직 분석하지 않은 곡은 분석된 일반적인 곡처럼 7dB 낮게 재생됩니다.';
+
+  @override
+  String get soundPreamp => '프리앰프';
+
+  @override
+  String get soundPreampHint => '평준화된 모든 곡에 더해집니다. 전체가 너무 작게 들리면 올리세요.';
+
+  @override
+  String get soundPreampCapped => '이 기기에서는 원래 음량보다 키울 수 없어 0dB를 넘는 게인은 제한됩니다.';
+
+  @override
+  String get soundEqualizer => '이퀄라이저';
+
+  @override
+  String get soundEqOff => '꺼짐';
+
+  @override
+  String get soundEqUnavailableIos => 'iPhone과 iPad에서는 아직 이퀄라이저를 사용할 수 없습니다.';
+
+  @override
+  String get soundEqUnavailable => '이 기기에서는 이퀄라이저를 사용할 수 없습니다.';
+
+  @override
+  String get soundCastNote =>
+      '캐스트 중에는 볼륨 평준화와 이퀄라이저가 적용되지 않습니다. 소리는 다른 기기에서 나옵니다.';
+
+  @override
+  String get soundSystem => '시스템';
+
+  @override
+  String get soundSystemSettings => '시스템 사운드 설정';
+
+  @override
+  String get soundSystemSettingsHint => '제조사 음향 효과와 공간 음향.';
+
+  @override
+  String get soundSpatial => '공간 음향';
+
+  @override
+  String get soundSpatialOn => '시스템에서 켜짐';
+
+  @override
+  String get soundSpatialOff => '시스템에서 꺼짐';
+
+  @override
+  String get soundSpatialUnavailable => '현재 출력 장치에서는 사용할 수 없음';
+
+  @override
+  String get eqPresets => '프리셋';
+
+  @override
+  String get eqCustom => '사용자 지정';
+
+  @override
+  String get eqPreamp => '프리앰프';
+
+  @override
+  String eqClipWarning(String db) {
+    return '0dB를 넘는 밴드는 소리가 찢어질 수 있습니다. 프리앰프를 $db(으)로 낮추세요.';
+  }
+
+  @override
+  String get eqFixClipping => '조정';
+
+  @override
+  String get eqBassBoost => '저음 강화';
+
+  @override
+  String get eqSurround => '서라운드';
+
+  @override
+  String get eqSurroundHint => '스테레오 음장을 넓힙니다. 헤드폰에서 가장 좋습니다.';
+
+  @override
+  String get eqStrength => '강도';
+
+  @override
+  String get eqSaveProfile => '프로필로 저장';
+
+  @override
+  String get eqProfileName => '프로필 이름';
+
+  @override
+  String get eqRename => '이름 변경';
+
+  @override
+  String get eqDelete => '삭제';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return '\"$name\" 프로필을 삭제할까요?';
+  }
+
+  @override
+  String get eqReset => '초기화';
+
+  @override
+  String get eqResetConfirm =>
+      '이퀄라이저를 플랫으로 되돌리고 프리앰프, 저음 강화, 서라운드를 끌까요? 저장한 프로필은 유지됩니다.';
+
+  @override
+  String get eqProfileSaved => '프로필을 저장했습니다';
+
+  @override
+  String get eqPresetFlat => '플랫';
+
+  @override
+  String get eqPresetBassBoost => '저음 강조';
+
+  @override
+  String get eqPresetBassReducer => '저음 감소';
+
+  @override
+  String get eqPresetTrebleBoost => '고음 강조';
+
+  @override
+  String get eqPresetTrebleReducer => '고음 감소';
+
+  @override
+  String get eqPresetVocal => '보컬';
+
+  @override
+  String get eqPresetRock => '록';
+
+  @override
+  String get eqPresetPop => '팝';
+
+  @override
+  String get eqPresetJazz => '재즈';
+
+  @override
+  String get eqPresetClassical => '클래식';
+
+  @override
+  String get eqPresetElectronic => '일렉트로닉';
+
+  @override
+  String get eqPresetHipHop => '힙합';
+
+  @override
+  String get eqPresetAcoustic => '어쿠스틱';
+
+  @override
+  String get eqPresetPiano => '피아노';
+
+  @override
+  String get eqPresetLoudness => '라우드니스';
+
+  @override
+  String get eqPresetSmallSpeakers => '소형 스피커';
+
+  @override
+  String get eqPresetSpokenWord => '음성';
+
+  @override
+  String get eqPresetLateNight => '심야';
+
+  @override
+  String get loginDiscovered => '내 네트워크의 서버';
+
+  @override
+  String get loginDiscoverRefresh => '다시 찾기';
+
+  @override
+  String get loginDiscovering => '서버를 찾는 중…';
+
+  @override
+  String get loginDiscoverNone => '이 네트워크에서 서버를 찾지 못했습니다.';
+
+  @override
+  String get loginErrBadAddress =>
+      '주소가 올바르지 않은 것 같습니다. jellyfin.example.com 또는 192.168.0.10:8096처럼 입력하세요.';
+
+  @override
+  String get loginErrHostNotFound => '주소를 찾을 수 없습니다. 철자를 확인하세요.';
+
+  @override
+  String get loginErrRefused =>
+      '기기는 응답했지만 해당 포트에서 대기 중인 것이 없습니다. 포트(Jellyfin은 8096)와 서버 실행 여부를 확인하세요.';
+
+  @override
+  String get loginErrTimeout => '서버 응답이 너무 늦습니다. 주소와 연결 상태를 확인하세요.';
+
+  @override
+  String get loginErrTls =>
+      '보안 연결에 실패했습니다(인증서가 잘못되었거나 만료되었거나 자체 서명됨). 인증서를 고치거나 집 네트워크에서는 http://를 사용하세요.';
+
+  @override
+  String get loginErrNotJellyfin =>
+      '응답은 있지만 Jellyfin 서버가 아닙니다. 경로(예: /jellyfin)와 포트를 확인하세요.';
+
+  @override
+  String loginErrServer(int code) {
+    return '서버에 오류가 발생했습니다($code). 잠시 후 다시 시도하세요.';
+  }
+
+  @override
+  String get loginErrForbidden => '이 계정은 로그인할 수 없습니다(비활성화 또는 잠김).';
+
+  @override
+  String get loginErrOffline => '이 기기가 네트워크에 연결되어 있지 않습니다.';
 }

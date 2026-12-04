@@ -2587,4 +2587,254 @@ class L10nEn extends L10n {
 
   @override
   String get queueDragHandle => 'Drag to reorder';
+
+  @override
+  String get soundTitle => 'Sound';
+
+  @override
+  String get soundSettingsSubtitle => 'Volume normalization and equalizer';
+
+  @override
+  String get soundNormalization => 'Volume normalization';
+
+  @override
+  String get soundNormOff => 'Off';
+
+  @override
+  String get soundNormTrack => 'Track';
+
+  @override
+  String get soundNormAlbum => 'Album';
+
+  @override
+  String get soundNormAuto => 'Auto';
+
+  @override
+  String get soundNormOffHint =>
+      'Every song plays at the level it was mastered at.';
+
+  @override
+  String get soundNormTrackHint =>
+      'Every song at the same loudness, using Jellyfin\'s analysis.';
+
+  @override
+  String get soundNormAlbumHint =>
+      'Albums match each other, and each keeps its own quiet and loud moments.';
+
+  @override
+  String get soundNormAutoHint =>
+      'Album when you play an album in order; track in playlists, radio and shuffle.';
+
+  @override
+  String get soundNormFallback =>
+      'Songs Jellyfin hasn\'t analysed yet play 7 dB lower, like a typical analysed song.';
+
+  @override
+  String get soundPreamp => 'Pre-amp';
+
+  @override
+  String get soundPreampHint =>
+      'Added to every normalized song. Raise it if everything sounds too quiet.';
+
+  @override
+  String get soundPreampCapped =>
+      'On this device the level can\'t go above the original: gain above 0 dB is capped.';
+
+  @override
+  String get soundEqualizer => 'Equalizer';
+
+  @override
+  String get soundEqOff => 'Off';
+
+  @override
+  String get soundEqUnavailableIos =>
+      'The equalizer isn\'t available on iPhone and iPad yet.';
+
+  @override
+  String get soundEqUnavailable =>
+      'The equalizer isn\'t available on this device.';
+
+  @override
+  String get soundCastNote =>
+      'While casting, normalization and the equalizer don\'t apply: the sound comes from the other device.';
+
+  @override
+  String get soundSystem => 'System';
+
+  @override
+  String get soundSystemSettings => 'System sound settings';
+
+  @override
+  String get soundSystemSettingsHint =>
+      'Your phone maker\'s sound effects and spatial audio.';
+
+  @override
+  String get soundSpatial => 'Spatial audio';
+
+  @override
+  String get soundSpatialOn => 'On in system settings';
+
+  @override
+  String get soundSpatialOff => 'Off in system settings';
+
+  @override
+  String get soundSpatialUnavailable => 'Not available with the current output';
+
+  @override
+  String get eqPresets => 'Presets';
+
+  @override
+  String get eqCustom => 'Custom';
+
+  @override
+  String get eqPreamp => 'Pre-amp';
+
+  @override
+  String eqClipWarning(String db) {
+    return 'Bands above 0 dB can distort. Lower the pre-amp to $db.';
+  }
+
+  @override
+  String get eqFixClipping => 'Fix';
+
+  @override
+  String get eqBassBoost => 'Bass boost';
+
+  @override
+  String get eqSurround => 'Surround';
+
+  @override
+  String get eqSurroundHint => 'Widens stereo sound; best with headphones.';
+
+  @override
+  String get eqStrength => 'Strength';
+
+  @override
+  String get eqSaveProfile => 'Save as profile';
+
+  @override
+  String get eqProfileName => 'Profile name';
+
+  @override
+  String get eqRename => 'Rename';
+
+  @override
+  String get eqDelete => 'Delete';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return 'Delete the profile \"$name\"?';
+  }
+
+  @override
+  String get eqReset => 'Reset';
+
+  @override
+  String get eqResetConfirm =>
+      'Set the equalizer back to flat with no pre-amp, bass boost or surround? Your saved profiles stay.';
+
+  @override
+  String get eqProfileSaved => 'Profile saved';
+
+  @override
+  String get eqPresetFlat => 'Flat';
+
+  @override
+  String get eqPresetBassBoost => 'Bass boost';
+
+  @override
+  String get eqPresetBassReducer => 'Bass reducer';
+
+  @override
+  String get eqPresetTrebleBoost => 'Treble boost';
+
+  @override
+  String get eqPresetTrebleReducer => 'Treble reducer';
+
+  @override
+  String get eqPresetVocal => 'Vocal';
+
+  @override
+  String get eqPresetRock => 'Rock';
+
+  @override
+  String get eqPresetPop => 'Pop';
+
+  @override
+  String get eqPresetJazz => 'Jazz';
+
+  @override
+  String get eqPresetClassical => 'Classical';
+
+  @override
+  String get eqPresetElectronic => 'Electronic';
+
+  @override
+  String get eqPresetHipHop => 'Hip-hop';
+
+  @override
+  String get eqPresetAcoustic => 'Acoustic';
+
+  @override
+  String get eqPresetPiano => 'Piano';
+
+  @override
+  String get eqPresetLoudness => 'Loudness';
+
+  @override
+  String get eqPresetSmallSpeakers => 'Small speakers';
+
+  @override
+  String get eqPresetSpokenWord => 'Spoken word';
+
+  @override
+  String get eqPresetLateNight => 'Late night';
+
+  @override
+  String get loginDiscovered => 'Servers on your network';
+
+  @override
+  String get loginDiscoverRefresh => 'Search again';
+
+  @override
+  String get loginDiscovering => 'Looking for servers…';
+
+  @override
+  String get loginDiscoverNone => 'No servers found on this network.';
+
+  @override
+  String get loginErrBadAddress =>
+      'That address doesn\'t look valid. Use something like jellyfin.example.com or 192.168.0.10:8096.';
+
+  @override
+  String get loginErrHostNotFound =>
+      'Couldn\'t find that address. Check the spelling.';
+
+  @override
+  String get loginErrRefused =>
+      'The machine answered, but nothing is listening on that port. Check the port (Jellyfin uses 8096) and that the server is running.';
+
+  @override
+  String get loginErrTimeout =>
+      'The server took too long to answer. Check the address and your connection.';
+
+  @override
+  String get loginErrTls =>
+      'The secure connection failed (invalid, expired or self-signed certificate). Fix the certificate or, on your home network, use http://.';
+
+  @override
+  String get loginErrNotJellyfin =>
+      'That address answered, but it isn\'t a Jellyfin server. Check the path (e.g. /jellyfin) and the port.';
+
+  @override
+  String loginErrServer(int code) {
+    return 'The server had an error ($code). Try again in a moment.';
+  }
+
+  @override
+  String get loginErrForbidden =>
+      'This account isn\'t allowed to sign in (disabled or locked out).';
+
+  @override
+  String get loginErrOffline => 'This device has no network connection.';
 }

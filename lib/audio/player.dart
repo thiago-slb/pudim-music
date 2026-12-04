@@ -21,6 +21,9 @@ import '../api/response_cache.dart';
 import 'media_session.dart';
 import 'queue_edit.dart';
 import '../l10n/l10n.dart';
+import 'loudness.dart';
+import 'sound_engine.dart';
+import 'sound_settings.dart';
 
 enum RepeatMode { off, all, one }
 
@@ -162,7 +165,10 @@ bool takeOverCloudState({
 }) => updated > seen && device != me;
 
 class PlayerController extends Notifier<QueueState> {
-  final AudioPlayer audio = AudioPlayer();
+  /// Equalizer, loudness enhancer, bass boost and surround (Settings > Sound). Created before
+  /// [audio]: on Android the player must be built with the effects in its pipeline.
+  late final SoundEngine sound = SoundEngine.create(ref.read(prefsProvider));
+  late final AudioPlayer audio = AudioPlayer(audioPipeline: sound.pipeline);
   final _subs = <StreamSubscription>[];
   Timer? _progressTimer;
   Item? _reported; // track Jellyfin knows is playing
@@ -256,6 +262,14 @@ class PlayerController extends Notifier<QueueState> {
     _userVol = prefs.getDouble('volume') ?? 0.8;
     autoplay = prefs.getBool('autoplay') ?? true;
     _subs.add(audio.playerStateStream.listen(_onPlayerState));
+    // Sound settings apply live, without restarting the track.
+    sound.apply(ref.read(soundProvider).eq);
+    ref.listen(soundProvider, (prev, next) {
+      if (!identical(prev?.eq, next.eq)) sound.apply(next.eq);
+      _ensureAlbumGain(state.current);
+      _applyVolume();
+    });
+    _subs.add(audio.androidAudioSessionIdStream.listen(sound.onSession));
     _subs.add(
       audio.positionDiscontinuityStream.listen((d) {
         if (d.reason == PositionDiscontinuityReason.autoAdvance) {
@@ -327,6 +341,7 @@ class PlayerController extends Notifier<QueueState> {
       _volume.close();
       _remotePos.close();
       audio.dispose();
+      sound.dispose();
     });
     return _restore(prefs.getString(_saveKey));
   }
@@ -396,10 +411,7 @@ class PlayerController extends Notifier<QueueState> {
     for (var i = 0; i < items.length; i++) {
       at.putIfAbsent(items[i].id, () => i);
     }
-    return [
-      for (final t in _unshuffled)
-        ?at.remove(t.id),
-    ];
+    return [for (final t in _unshuffled) ?at.remove(t.id)];
   }
 
   /// Sends the queue and position to the panel, for another device to resume from.
@@ -945,6 +957,8 @@ class PlayerController extends Notifier<QueueState> {
     _npSent = false;
     _scrobbled = false;
     _startedAt = DateTime.now();
+    _ensureAlbumGain(cur);
+    _ensureAlbumGain(state.next); // ready before a gapless change
     _applyVolume();
     if (_out == null) {
       unawaited(audio.setSpeed(cur.isPodcast ? podcastSpeed : 1.0));
@@ -1075,25 +1089,76 @@ class PlayerController extends Notifier<QueueState> {
 
   double get volume => _userVol;
 
-  bool get normalize => ref.read(prefsProvider).getBool('normalize') ?? true;
+  /// Album normalization gains (dB) by album id; null = the album has no analysis or could not
+  /// be read. Fetched once per album and only when the mode needs it.
+  final _albumGain = <String, double?>{};
+  final _albumGainLoading = <String>{};
 
-  void setNormalize(bool v) {
-    ref.read(prefsProvider).setBool('normalize', v);
-    _applyVolume();
+  /// The queue is [t]'s own album played in order from the album (Auto mode uses album gain).
+  bool _inAlbumContext(Item t) =>
+      t.albumId != null &&
+      !state.shuffle &&
+      state.contextRoute == '/album/${t.albumId}';
+
+  bool _wantsAlbumGain(Item t) {
+    final mode = ref.read(soundProvider).mode;
+    return mode == NormalizationMode.album ||
+        (mode == NormalizationMode.auto && _inAlbumContext(t));
   }
 
-  /// How much to lower this track's volume so all of them match (Jellyfin analysis).
-  /// A track without analysis uses a typical value, so it does not end up louder than the others.
-  double get _gain {
+  /// Fetches the album gain of [t] when the mode will use it (the album page already has the
+  /// album, but the queue only keeps tracks).
+  void _ensureAlbumGain(Item? t) {
+    final id = t?.albumId;
+    if (t == null || id == null || id.isEmpty || t.isCatalog || t.isPodcast) {
+      return;
+    }
+    if (_albumGain.containsKey(id) || _albumGainLoading.contains(id)) return;
+    if (!_wantsAlbumGain(t)) return;
+    _albumGainLoading.add(id);
+    unawaited(() async {
+      double? g;
+      try {
+        g = (await _api.item(id)).normalizationGain;
+      } catch (_) {
+        // offline or no permission: falls back to the track gain
+      }
+      _albumGainLoading.remove(id);
+      if (!ref.mounted) return;
+      _albumGain[id] = g;
+      if (state.current?.albumId == id) _applyVolume();
+    }());
+  }
+
+  /// Normalization + equalizer pre-amp for the current track (dB).
+  double get _gainDb {
     final c = state.current;
-    if (!normalize || c == null || c.isPodcast) return 1;
-    return pow(10, (c.normalizationGain ?? -7) / 20).toDouble();
+    final s = ref.read(soundProvider);
+    var db = 0.0;
+    if (c != null && !c.isPodcast) {
+      db = normalizationDb(
+        mode: s.mode,
+        trackDb: c.normalizationGain,
+        albumDb: c.albumId == null ? null : _albumGain[c.albumId],
+        inAlbumContext: _inAlbumContext(c),
+        preampDb: s.preampDb,
+      );
+    }
+    if (s.eq.enabled && sound.hasEqualizer) db += s.eq.preampDb;
+    return db;
   }
 
   void _applyVolume() {
     // on the Chromecast, only when the user changes it
     if (_out != null) return;
-    unawaited(audio.setVolume((_userVol * _gain * _fade).clamp(0.0, 1.0)));
+    final plan = planGain(
+      userVolume: _userVol,
+      fade: _fade,
+      gainDb: _gainDb,
+      backend: sound.backend,
+    );
+    sound.setEnhancer(plan.enhancerDb);
+    unawaited(audio.setVolume(plan.volume));
   }
 
   /// Sleep timer: 1 = normal, 0 = muted (fades down over the last seconds).

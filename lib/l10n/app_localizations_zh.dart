@@ -2517,4 +2517,238 @@ class L10nZh extends L10n {
 
   @override
   String get queueDragHandle => '拖动以重新排序';
+
+  @override
+  String get soundTitle => '声音';
+
+  @override
+  String get soundSettingsSubtitle => '音量标准化和均衡器';
+
+  @override
+  String get soundNormalization => '音量标准化';
+
+  @override
+  String get soundNormOff => '关闭';
+
+  @override
+  String get soundNormTrack => '按曲目';
+
+  @override
+  String get soundNormAlbum => '按专辑';
+
+  @override
+  String get soundNormAuto => '自动';
+
+  @override
+  String get soundNormOffHint => '每首歌按其母带原本的音量播放。';
+
+  @override
+  String get soundNormTrackHint => '根据 Jellyfin 的分析，让所有歌曲音量一致。';
+
+  @override
+  String get soundNormAlbumHint => '专辑之间音量一致，每张专辑保留各自的轻响起伏。';
+
+  @override
+  String get soundNormAutoHint => '按顺序播放专辑时按专辑；播放列表、电台和随机播放时按曲目。';
+
+  @override
+  String get soundNormFallback => 'Jellyfin 尚未分析的歌曲会降低 7 dB 播放，与一般已分析的歌曲相当。';
+
+  @override
+  String get soundPreamp => '前置增益';
+
+  @override
+  String get soundPreampHint => '叠加到所有标准化后的歌曲上。如果整体太小声，请调高。';
+
+  @override
+  String get soundPreampCapped => '此设备上音量不能超过原始电平：高于 0 dB 的增益会被限制。';
+
+  @override
+  String get soundEqualizer => '均衡器';
+
+  @override
+  String get soundEqOff => '已关闭';
+
+  @override
+  String get soundEqUnavailableIos => 'iPhone 和 iPad 暂不支持均衡器。';
+
+  @override
+  String get soundEqUnavailable => '此设备不支持均衡器。';
+
+  @override
+  String get soundCastNote => '投放时音量标准化和均衡器不生效：声音来自另一台设备。';
+
+  @override
+  String get soundSystem => '系统';
+
+  @override
+  String get soundSystemSettings => '系统声音设置';
+
+  @override
+  String get soundSystemSettingsHint => '设备厂商的音效和空间音频。';
+
+  @override
+  String get soundSpatial => '空间音频';
+
+  @override
+  String get soundSpatialOn => '已在系统中开启';
+
+  @override
+  String get soundSpatialOff => '已在系统中关闭';
+
+  @override
+  String get soundSpatialUnavailable => '当前输出设备不可用';
+
+  @override
+  String get eqPresets => '预设';
+
+  @override
+  String get eqCustom => '自定义';
+
+  @override
+  String get eqPreamp => '前置增益';
+
+  @override
+  String eqClipWarning(String db) {
+    return '高于 0 dB 的频段可能失真。请将前置增益降到 $db。';
+  }
+
+  @override
+  String get eqFixClipping => '调整';
+
+  @override
+  String get eqBassBoost => '低音增强';
+
+  @override
+  String get eqSurround => '环绕声';
+
+  @override
+  String get eqSurroundHint => '拓宽立体声声场，戴耳机效果最佳。';
+
+  @override
+  String get eqStrength => '强度';
+
+  @override
+  String get eqSaveProfile => '另存为配置';
+
+  @override
+  String get eqProfileName => '配置名称';
+
+  @override
+  String get eqRename => '重命名';
+
+  @override
+  String get eqDelete => '删除';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return '删除配置“$name”？';
+  }
+
+  @override
+  String get eqReset => '重置';
+
+  @override
+  String get eqResetConfirm => '将均衡器恢复为平直，并关闭前置增益、低音增强和环绕声？已保存的配置会保留。';
+
+  @override
+  String get eqProfileSaved => '配置已保存';
+
+  @override
+  String get eqPresetFlat => '平直';
+
+  @override
+  String get eqPresetBassBoost => '低音增强';
+
+  @override
+  String get eqPresetBassReducer => '低音减弱';
+
+  @override
+  String get eqPresetTrebleBoost => '高音增强';
+
+  @override
+  String get eqPresetTrebleReducer => '高音减弱';
+
+  @override
+  String get eqPresetVocal => '人声';
+
+  @override
+  String get eqPresetRock => '摇滚';
+
+  @override
+  String get eqPresetPop => '流行';
+
+  @override
+  String get eqPresetJazz => '爵士';
+
+  @override
+  String get eqPresetClassical => '古典';
+
+  @override
+  String get eqPresetElectronic => '电子';
+
+  @override
+  String get eqPresetHipHop => '嘻哈';
+
+  @override
+  String get eqPresetAcoustic => '原声';
+
+  @override
+  String get eqPresetPiano => '钢琴';
+
+  @override
+  String get eqPresetLoudness => '响度补偿';
+
+  @override
+  String get eqPresetSmallSpeakers => '小音箱';
+
+  @override
+  String get eqPresetSpokenWord => '人声播客';
+
+  @override
+  String get eqPresetLateNight => '深夜';
+
+  @override
+  String get loginDiscovered => '你网络中的服务器';
+
+  @override
+  String get loginDiscoverRefresh => '重新搜索';
+
+  @override
+  String get loginDiscovering => '正在查找服务器…';
+
+  @override
+  String get loginDiscoverNone => '在此网络中未找到服务器。';
+
+  @override
+  String get loginErrBadAddress =>
+      '该地址似乎无效。请使用类似 jellyfin.example.com 或 192.168.0.10:8096 的地址。';
+
+  @override
+  String get loginErrHostNotFound => '找不到该地址，请检查拼写。';
+
+  @override
+  String get loginErrRefused =>
+      '设备有响应，但该端口没有服务在监听。请检查端口（Jellyfin 使用 8096）以及服务器是否在运行。';
+
+  @override
+  String get loginErrTimeout => '服务器响应超时。请检查地址和网络连接。';
+
+  @override
+  String get loginErrTls => '安全连接失败（证书无效、过期或为自签名）。请修复证书，或在家庭网络中使用 http://。';
+
+  @override
+  String get loginErrNotJellyfin =>
+      '该地址有响应，但不是 Jellyfin 服务器。请检查路径（如 /jellyfin）和端口。';
+
+  @override
+  String loginErrServer(int code) {
+    return '服务器出错（$code）。请稍后重试。';
+  }
+
+  @override
+  String get loginErrForbidden => '此账户不允许登录（已停用或被锁定）。';
+
+  @override
+  String get loginErrOffline => '此设备没有网络连接。';
 }

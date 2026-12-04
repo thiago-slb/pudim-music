@@ -2544,4 +2544,242 @@ class L10nJa extends L10n {
 
   @override
   String get queueDragHandle => 'ドラッグして並べ替え';
+
+  @override
+  String get soundTitle => 'サウンド';
+
+  @override
+  String get soundSettingsSubtitle => '音量の均一化とイコライザー';
+
+  @override
+  String get soundNormalization => '音量の均一化';
+
+  @override
+  String get soundNormOff => 'オフ';
+
+  @override
+  String get soundNormTrack => '曲ごと';
+
+  @override
+  String get soundNormAlbum => 'アルバムごと';
+
+  @override
+  String get soundNormAuto => '自動';
+
+  @override
+  String get soundNormOffHint => '各曲を収録されたままの音量で再生します。';
+
+  @override
+  String get soundNormTrackHint => 'Jellyfin の解析を使い、すべての曲を同じ音量にそろえます。';
+
+  @override
+  String get soundNormAlbumHint => 'アルバム同士の音量をそろえ、各アルバム内の静かな部分と大きな部分はそのまま保ちます。';
+
+  @override
+  String get soundNormAutoHint =>
+      'アルバムを順番に再生するときはアルバムごと、プレイリスト・ラジオ・シャッフルでは曲ごと。';
+
+  @override
+  String get soundNormFallback =>
+      'Jellyfin がまだ解析していない曲は、解析済みの一般的な曲と同じく 7 dB 下げて再生します。';
+
+  @override
+  String get soundPreamp => 'プリアンプ';
+
+  @override
+  String get soundPreampHint => '均一化したすべての曲に加算されます。全体が小さく感じるときは上げてください。';
+
+  @override
+  String get soundPreampCapped => 'この端末では元の音量より大きくできないため、0 dB を超える分は制限されます。';
+
+  @override
+  String get soundEqualizer => 'イコライザー';
+
+  @override
+  String get soundEqOff => 'オフ';
+
+  @override
+  String get soundEqUnavailableIos => 'iPhone と iPad ではまだイコライザーを使えません。';
+
+  @override
+  String get soundEqUnavailable => 'この端末ではイコライザーを使えません。';
+
+  @override
+  String get soundCastNote => 'キャスト中は音量の均一化とイコライザーは効きません。音は相手の機器から出ます。';
+
+  @override
+  String get soundSystem => 'システム';
+
+  @override
+  String get soundSystemSettings => 'システムのサウンド設定';
+
+  @override
+  String get soundSystemSettingsHint => 'メーカー独自の音響効果と空間オーディオ。';
+
+  @override
+  String get soundSpatial => '空間オーディオ';
+
+  @override
+  String get soundSpatialOn => 'システムでオン';
+
+  @override
+  String get soundSpatialOff => 'システムでオフ';
+
+  @override
+  String get soundSpatialUnavailable => '現在の出力先では使えません';
+
+  @override
+  String get eqPresets => 'プリセット';
+
+  @override
+  String get eqCustom => 'カスタム';
+
+  @override
+  String get eqPreamp => 'プリアンプ';
+
+  @override
+  String eqClipWarning(String db) {
+    return '0 dB を超えるバンドは音割れすることがあります。プリアンプを $db に下げてください。';
+  }
+
+  @override
+  String get eqFixClipping => '調整';
+
+  @override
+  String get eqBassBoost => '低音ブースト';
+
+  @override
+  String get eqSurround => 'サラウンド';
+
+  @override
+  String get eqSurroundHint => 'ステレオの広がりを強めます。ヘッドホンでの使用がおすすめです。';
+
+  @override
+  String get eqStrength => '強さ';
+
+  @override
+  String get eqSaveProfile => 'プロファイルとして保存';
+
+  @override
+  String get eqProfileName => 'プロファイル名';
+
+  @override
+  String get eqRename => '名前を変更';
+
+  @override
+  String get eqDelete => '削除';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return 'プロファイル「$name」を削除しますか？';
+  }
+
+  @override
+  String get eqReset => 'リセット';
+
+  @override
+  String get eqResetConfirm =>
+      'イコライザーをフラットに戻し、プリアンプ・低音ブースト・サラウンドもオフにしますか？保存したプロファイルは残ります。';
+
+  @override
+  String get eqProfileSaved => 'プロファイルを保存しました';
+
+  @override
+  String get eqPresetFlat => 'フラット';
+
+  @override
+  String get eqPresetBassBoost => '低音強調';
+
+  @override
+  String get eqPresetBassReducer => '低音カット';
+
+  @override
+  String get eqPresetTrebleBoost => '高音強調';
+
+  @override
+  String get eqPresetTrebleReducer => '高音カット';
+
+  @override
+  String get eqPresetVocal => 'ボーカル';
+
+  @override
+  String get eqPresetRock => 'ロック';
+
+  @override
+  String get eqPresetPop => 'ポップ';
+
+  @override
+  String get eqPresetJazz => 'ジャズ';
+
+  @override
+  String get eqPresetClassical => 'クラシック';
+
+  @override
+  String get eqPresetElectronic => 'エレクトロニック';
+
+  @override
+  String get eqPresetHipHop => 'ヒップホップ';
+
+  @override
+  String get eqPresetAcoustic => 'アコースティック';
+
+  @override
+  String get eqPresetPiano => 'ピアノ';
+
+  @override
+  String get eqPresetLoudness => 'ラウドネス';
+
+  @override
+  String get eqPresetSmallSpeakers => '小型スピーカー';
+
+  @override
+  String get eqPresetSpokenWord => 'トーク';
+
+  @override
+  String get eqPresetLateNight => '深夜';
+
+  @override
+  String get loginDiscovered => 'ネットワーク上のサーバー';
+
+  @override
+  String get loginDiscoverRefresh => 'もう一度探す';
+
+  @override
+  String get loginDiscovering => 'サーバーを探しています…';
+
+  @override
+  String get loginDiscoverNone => 'このネットワークにサーバーは見つかりませんでした。';
+
+  @override
+  String get loginErrBadAddress =>
+      'アドレスが正しくないようです。jellyfin.example.com や 192.168.0.10:8096 のように入力してください。';
+
+  @override
+  String get loginErrHostNotFound => 'そのアドレスが見つかりません。つづりを確認してください。';
+
+  @override
+  String get loginErrRefused =>
+      '機器は応答しましたが、そのポートで待ち受けているものがありません。ポート（Jellyfin は 8096）とサーバーが起動しているかを確認してください。';
+
+  @override
+  String get loginErrTimeout => 'サーバーの応答に時間がかかりすぎました。アドレスと接続を確認してください。';
+
+  @override
+  String get loginErrTls =>
+      '安全な接続に失敗しました（証明書が無効・期限切れ・自己署名）。証明書を直すか、自宅のネットワークでは http:// を使ってください。';
+
+  @override
+  String get loginErrNotJellyfin =>
+      '応答はありましたが Jellyfin サーバーではありません。パス（例: /jellyfin）とポートを確認してください。';
+
+  @override
+  String loginErrServer(int code) {
+    return 'サーバーでエラーが発生しました（$code）。少ししてからもう一度お試しください。';
+  }
+
+  @override
+  String get loginErrForbidden => 'このアカウントはサインインできません（無効またはロック中）。';
+
+  @override
+  String get loginErrOffline => 'この端末はネットワークに接続されていません。';
 }

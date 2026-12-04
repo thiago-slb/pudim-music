@@ -19,6 +19,7 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    - packages/just_audio_media_kit/** # vendored as is
 
 linter:
   # The lint rules applied to this project can be customized in the

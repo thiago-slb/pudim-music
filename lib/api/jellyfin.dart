@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 
 import 'models.dart';
 import 'response_cache.dart';
+import 'server_address.dart';
 
 import 'dart:convert';
 
@@ -25,9 +26,35 @@ class AuthResult {
 
 class JellyfinException implements Exception {
   final String message;
-  JellyfinException(this.message);
+
+  /// Why it failed, when known (the login page words each case differently).
+  final ServerError? cause;
+  JellyfinException(this.message, {this.cause});
+
+  /// Exception with the localized message for [e].
+  factory JellyfinException.from(ServerError e) =>
+      JellyfinException(serverErrorMessage(e), cause: e);
+
   @override
   String toString() => message;
+}
+
+/// Localized message for a server or sign-in failure.
+String serverErrorMessage(ServerError e) {
+  final l = appL10n;
+  return switch (e.kind) {
+    ServerFailure.badAddress => l.loginErrBadAddress,
+    ServerFailure.hostNotFound => l.loginErrHostNotFound,
+    ServerFailure.refused => l.loginErrRefused,
+    ServerFailure.timeout => l.loginErrTimeout,
+    ServerFailure.tls => l.loginErrTls,
+    ServerFailure.notJellyfin => l.loginErrNotJellyfin,
+    ServerFailure.serverError => l.loginErrServer(e.status ?? 500),
+    ServerFailure.badCredentials => l.apiBadCredentials,
+    ServerFailure.forbidden => l.loginErrForbidden,
+    ServerFailure.offline => l.loginErrOffline,
+    ServerFailure.unreachable => l.apiServerUnreachable,
+  };
 }
 
 /// Hand-written Jellyfin client: only the endpoints the app uses.
@@ -110,16 +137,22 @@ class Jellyfin {
         '/Users/AuthenticateByName',
         data: {'Username': user, 'Pw': password},
       );
-      final d = r.data as Map<String, dynamic>;
-      final u = d['User'] as Map<String, dynamic>;
-      token = d['AccessToken'] as String;
-      userId = u['Id'] as String;
-      return AuthResult(token!, userId!, u['Name'] as String? ?? user);
-    } on DioException catch (e) {
-      if (e.response?.statusCode == 401) {
-        throw JellyfinException(appL10n.apiBadCredentials);
+      final d = r.data;
+      final u = d is Map ? d['User'] : null;
+      final tok = d is Map ? d['AccessToken'] : null;
+      final id = u is Map ? u['Id'] : null;
+      if (tok is! String || id is! String) {
+        // 200 with something that is not a Jellyfin sign-in answer (e.g. a proxy's HTML page)
+        throw JellyfinException.from(
+          const ServerError(ServerFailure.notJellyfin),
+        );
       }
-      throw JellyfinException(appL10n.apiServerUnreachable);
+      token = tok;
+      userId = id;
+      final name = (u as Map)['Name'];
+      return AuthResult(tok, id, name is String ? name : user);
+    } on DioException catch (e) {
+      throw JellyfinException.from(classifyDioError(e, auth: true));
     }
   }
 
@@ -144,7 +177,7 @@ class Jellyfin {
       if (e.response?.statusCode == 401) {
         throw JellyfinException(appL10n.apiQuickConnectOff);
       }
-      throw JellyfinException(appL10n.apiServerUnreachable);
+      throw JellyfinException.from(classifyDioError(e));
     }
   }
 

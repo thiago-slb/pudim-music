@@ -11,6 +11,7 @@ import '../widgets/actions.dart';
 import '../widgets/common.dart';
 import '../../features/jam/jam_sheet.dart';
 import '../widgets/sleep_speed.dart';
+import '../widgets/eq_button.dart';
 import '../widgets/cast_button.dart';
 
 /// Player bar in the footer: track on the left, controls in the center, extras on the right.
@@ -279,6 +280,7 @@ class _ExtrasState extends ConsumerState<_Extras> {
         ),
         const SpeedButton(),
         const SleepTimerButton(),
+        const EqualizerButton(),
         const JamButton(),
         const CastButton(),
         IconBtn(

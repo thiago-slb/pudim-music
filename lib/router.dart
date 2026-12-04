@@ -16,6 +16,8 @@ import 'features/recap/recap_page.dart';
 import 'features/search/search_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/settings/storage_page.dart';
+import 'features/settings/sound_page.dart';
+import 'features/settings/equalizer_page.dart';
 import 'state/session.dart';
 import 'ui/mobile/mobile_shell.dart';
 import 'ui/mobile/now_playing_page.dart';
@@ -186,6 +188,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/settings/storage',
             pageBuilder: (_, s) => page(const StoragePage(), s),
+          ),
+          GoRoute(
+            path: '/settings/sound',
+            pageBuilder: (_, s) => page(const SoundPage(), s),
+          ),
+          GoRoute(
+            path: '/settings/sound/eq',
+            pageBuilder: (_, s) => page(const EqualizerPage(), s),
           ),
         ],
       ),
