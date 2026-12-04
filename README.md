@@ -18,7 +18,9 @@ The interface is available in **Portuguese (Brazil)**, **English**, **Spanish**,
 - Queue with drag to reorder, shuffle, repeat, autoplay (Jellyfin instant mix) and "Smart Shuffle" recommendations
 - Artist radio and instant mixes
 - Synced lyrics (from Jellyfin), full screen or in the side panel
-- Offline downloads of albums and playlists, with automatic offline mode when the connection drops
+- Offline downloads of albums and playlists, with automatic offline mode when the connection drops. On Android they
+  run in the background with a progress notification (pause, resume, cancel), keep going with the app closed and
+  after a reboot, and can be limited to Wi-Fi
 - Create, edit and add to playlists; favorites
 - Gapless playback, volume normalization (Jellyfin's analysis) and streaming quality per connection (original or
   transcoded, separate for Wi-Fi and mobile data)

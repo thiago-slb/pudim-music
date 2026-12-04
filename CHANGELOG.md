@@ -3,6 +3,14 @@
 Build numbers are the `appBuild` in `lib/version.dart` (the Android `versionCode`). Builds are
 published to the extras server and installed by the in-app updater; see [docs/updates.md](docs/updates.md).
 
+## Build 36
+- Downloads to the device no longer get stuck: they had no timeouts (a stalled connection held
+  the queue forever), and downloads left from last time did not resume when the app opened.
+- Android: downloads run in the background for real. They keep going with the app closed and
+  the screen off, resume after a reboot or when the network is back, and show a notification
+  with progress, Pause / Resume and Cancel. New setting: download on Wi-Fi only (on by default).
+  Low storage and sign-in problems show a notice with Retry.
+
 ## Build 35
 - Android Auto and voice. "Ok Google, play … on Pudim" (in the car, or Google Assistant on the
   phone) now plays artists, albums, playlists and genres, not only song titles, and understands
