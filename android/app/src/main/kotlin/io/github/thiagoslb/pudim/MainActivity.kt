@@ -43,6 +43,8 @@ class MainActivity : AudioServiceActivity() {
             }
         }
         // Token and widget channels: PudimApp registers them on every engine (Android Auto too).
+        // Music-reactive effects (AudioFx.kt): needs the Activity for the permission prompt.
+        flutterEngine.plugins.add(AudioFxPlugin())
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
