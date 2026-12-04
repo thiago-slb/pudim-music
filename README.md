@@ -26,7 +26,8 @@ The interface is available in **Portuguese (Brazil)**, **English**, **Spanish**,
 - Playback reporting to Jellyfin (play counts, resume, "recently played")
 - OS media controls: Android notification and lock screen, Windows media keys and overlay (SMTC)
 - Android home-screen widget
-- Android Auto and CarPlay: browse your library and play from the car
+- Android Auto and CarPlay: browse your library and play from the car (see [In the car](#in-the-car))
+- Voice: "Ok Google, play … on Pudim" in the car and on the phone
 - Chromecast: cast from phone or desktop to any Google Cast device on the same Wi-Fi
 - Sign in with password or Quick Connect
 - Several accounts and servers saved on the device, switch in one tap
@@ -48,6 +49,43 @@ The extras server is a separate service that speaks the `/api/player/*` HTTP API
 Jellyfin token. The open-source implementation is **[pudim-server](https://github.com/thiago-slb/pudim-server)**
 (GPL-3.0, Python, Docker image included); it covers everything above except downloads into the library and weekly
 discovery, which depend on a separate download pipeline. The app is a complete Jellyfin player without it.
+
+## In the car
+
+**Android Auto** shows four tabs:
+
+- **Home**: shuffle your liked songs, recently played, your "made for you" mixes and recent albums
+- **Made for you**: the generated playlists (daylist, weekly discovery, release radar, weekly mix, Blends)
+- **Playlists**: all your playlists
+- **Library**: liked songs, favorite artists, all artists, recent albums, genres and downloaded songs
+
+Albums, playlists, genres and liked songs start with a **Shuffle** row; artists have **Shuffle** and **Radio**
+(Jellyfin's instant mix). The search screen groups results under Artists, Albums, Playlists and Songs. The player
+shows the queue ("Up next") and Like, Shuffle and Repeat buttons. When you are signed out, the server does not
+answer or nothing matches, the car shows a message instead of staying silent. If Android Auto starts the app in
+the background, your saved sign-in is used: you stay signed in until you sign out.
+
+**Voice.** Say "Ok Google, play … on Pudim" in the car, or ask Google Assistant on the phone. Requests work in
+English and Portuguese. Some examples:
+
+| Say | Plays |
+|---|---|
+| "Play Dream Theater on Pudim" | Dream Theater, shuffled (an exact name wins: artist, then album, playlist, genre, song) |
+| "Play the album Images and Words on Pudim" | The album, in order |
+| "Play Pull Me Under by Dream Theater on Pudim" | That song, then similar songs |
+| "Play my playlist Road Trip on Pudim" / "Toca minha playlist Viagem no Pudim" | The playlist |
+| "Play my liked songs on Pudim" / "Toca minhas curtidas no Pudim" | Liked songs, shuffled |
+| "Play new music on Pudim" / "Toca os lançamentos no Pudim" | Release radar (or the latest albums) |
+| "Play my mix on Pudim" / "Toca feito para mim no Pudim" | Your first "made for you" playlist |
+| "Play something like Djavan on Pudim" / "Toca rádio de Djavan no Pudim" | An instant mix |
+| "Shuffle Pink Floyd on Pudim" | Pink Floyd, shuffled |
+| "Play rock on Pudim" | The genre, shuffled |
+| "Play relaxing music on Pudim" / "Toca música relaxante no Pudim" | Matching genres from your library |
+| "Play music from the 90s on Pudim" / "Toca músicas dos anos 80 no Pudim" | Songs from that decade (album year) |
+| "Play music on Pudim" | Picks up where you left off, otherwise your liked songs |
+
+Next, previous, pause, resume, shuffle and repeat work by voice as with any media app. Accents and capitals do
+not matter. Tip: Google may hear "Pudim" as something else; say it **POO-dim**.
 
 ## Comparison with other Jellyfin music clients
 

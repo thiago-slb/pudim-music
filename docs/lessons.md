@@ -89,3 +89,17 @@ which build.
 
 **Rule.** Do not change CompanyName/ProductName (Windows) or the application id (Android) of a
 published build without a migration: the id change installs a second app, the folder change loses data.
+
+## Signed out after the car started the app (builds before 34)
+
+**Symptom.** Music played in the morning; in the afternoon the car played nothing, and opening the
+app on the phone showed the sign-in screen.
+
+**Cause.** When Android Auto starts Pudim in the background, audio_service creates the Flutter
+engine without MainActivity, so channels registered in `configureFlutterEngine` (the token's
+`pudim/token`) do not exist yet. `TokenStore.read` caught the `MissingPluginException` and
+returned null, which the session treated as "no account".
+
+**Guard.** `packages/pudim_engine_hook` runs a hook from `PudimApp` on every engine, before Dart
+starts, and registers the token and widget channels there. `TokenStore.read` returns null only
+when no token is saved; a read failure throws and the session retries instead of signing out.
