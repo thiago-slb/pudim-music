@@ -637,5 +637,11 @@
   "dlCancel": "Anuluj",
   "dlRetry": "Ponów",
   "settingsDownloadWifiOnly": "Pobieraj tylko przez Wi-Fi",
-  "settingsDownloadWifiOnlySubtitle": "Pobieranie do słuchania offline czeka na sieć Wi-Fi"
+  "settingsDownloadWifiOnlySubtitle": "Pobieranie do słuchania offline czeka na sieć Wi-Fi",
+  "homeBecauseTitle": "Jeśli lubisz…",
+  "homeBecauseOverline": "Bo słuchasz",
+  "homeMixLike": "{name} i podobni artyści",
+  "homeMixRadio": "Podobni artyści bez przerwy",
+  "artistDiscoverSimilar": "Odkryj podobnych artystów",
+  "similarNotInLibrary": "Poza twoją biblioteką"
 }

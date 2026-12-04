@@ -2423,4 +2423,24 @@ class L10nRu extends L10n {
   @override
   String get settingsDownloadWifiOnlySubtitle =>
       'Загрузки для офлайн-прослушивания ждут сеть Wi-Fi';
+
+  @override
+  String get homeBecauseTitle => 'Если вам нравится…';
+
+  @override
+  String get homeBecauseOverline => 'Потому что вы слушаете';
+
+  @override
+  String homeMixLike(String name) {
+    return '$name и похожие исполнители';
+  }
+
+  @override
+  String get homeMixRadio => 'Похожие исполнители без остановки';
+
+  @override
+  String get artistDiscoverSimilar => 'Откройте похожих исполнителей';
+
+  @override
+  String get similarNotInLibrary => 'Нет в вашей медиатеке';
 }

@@ -637,5 +637,11 @@
   "dlCancel": "Annuleren",
   "dlRetry": "Opnieuw",
   "settingsDownloadWifiOnly": "Alleen via wifi downloaden",
-  "settingsDownloadWifiOnlySubtitle": "Downloads voor offline luisteren wachten op wifi"
+  "settingsDownloadWifiOnlySubtitle": "Downloads voor offline luisteren wachten op wifi",
+  "homeBecauseTitle": "Als je houdt van…",
+  "homeBecauseOverline": "Omdat je luistert naar",
+  "homeMixLike": "{name} en vergelijkbare artiesten",
+  "homeMixRadio": "Vergelijkbare artiesten, nonstop",
+  "artistDiscoverSimilar": "Vergelijkbare artiesten ontdekken",
+  "similarNotInLibrary": "Niet in je bibliotheek"
 }

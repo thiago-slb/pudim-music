@@ -2401,4 +2401,24 @@ class L10nFr extends L10n {
   @override
   String get settingsDownloadWifiOnlySubtitle =>
       'Les téléchargements hors ligne attendent un réseau Wi-Fi';
+
+  @override
+  String get homeBecauseTitle => 'Si vous aimez…';
+
+  @override
+  String get homeBecauseOverline => 'Parce que vous écoutez';
+
+  @override
+  String homeMixLike(String name) {
+    return '$name et artistes similaires';
+  }
+
+  @override
+  String get homeMixRadio => 'Artistes similaires, sans arrêt';
+
+  @override
+  String get artistDiscoverSimilar => 'Découvrir des artistes similaires';
+
+  @override
+  String get similarNotInLibrary => 'Absent de votre bibliothèque';
 }

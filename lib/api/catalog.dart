@@ -1350,3 +1350,72 @@ extension PudimExtrasApi on Catalog {
         if (at != null) 'timestamp': at.millisecondsSinceEpoch ~/ 1000,
       });
 }
+
+/// Artists similar to one artist: the ones in the library first, then ones to discover (catalog
+/// artists, opened on the catalog page where they can be downloaded).
+class SimilarArtists {
+  final List<Item> library, discover;
+  const SimilarArtists(this.library, this.discover);
+  static const empty = SimilarArtists([], []);
+
+  factory SimilarArtists.fromJson(Map<String, dynamic> d) => SimilarArtists(
+    [
+      for (final a in (d['library'] as List? ?? const []))
+        if (a is Map && a['id'] is String && a['name'] is String)
+          Item(
+            id: a['id'] as String,
+            name: a['name'] as String,
+            kind: ItemKind.artist,
+          ),
+    ],
+    [
+      for (final a in (d['discover'] as List? ?? const []))
+        if (a is Map<String, dynamic> && a['deezer_id'] != null)
+          Item.fromCatalog(a),
+    ],
+  );
+}
+
+/// One "Se você gosta de X" seed: the artist, its two playlists and its similar artists.
+class BecauseSlot {
+  final Item seed;
+  final String? likeId, radioId;
+  final SimilarArtists similar;
+  const BecauseSlot(this.seed, this.likeId, this.radioId, this.similar);
+
+  static BecauseSlot? fromJson(Map<String, dynamic> j) {
+    final s = j['seed'];
+    if (s is! Map || s['id'] is! String || s['name'] is! String) return null;
+    return BecauseSlot(
+      Item(
+        id: s['id'] as String,
+        name: s['name'] as String,
+        kind: ItemKind.artist,
+      ),
+      j['like'] as String?,
+      j['radio'] as String?,
+      SimilarArtists.fromJson({
+        'library': j['similar'],
+        'discover': j['discover'],
+      }),
+    );
+  }
+}
+
+extension SimilarApi on Catalog {
+  /// The account's daily "Se você gosta de X" seeds (built by the panel).
+  Future<List<BecauseSlot>> because() async {
+    final d = await _get('/api/player/because');
+    return [
+      for (final s in (d['slots'] as List? ?? const []))
+        if (s is Map<String, dynamic>) ?BecauseSlot.fromJson(s),
+    ];
+  }
+
+  Future<void> runBecause() => _send('POST', '/api/player/because');
+
+  Future<SimilarArtists> similarArtists(String artistId, String name) async =>
+      SimilarArtists.fromJson(
+        await _get('/api/player/similar', {'id': artistId, 'name': name}),
+      );
+}

@@ -2349,4 +2349,24 @@ class L10nJa extends L10n {
 
   @override
   String get settingsDownloadWifiOnlySubtitle => 'オフライン再生用のダウンロードはWi-Fiを待ちます';
+
+  @override
+  String get homeBecauseTitle => 'こんなアーティストが好きなら…';
+
+  @override
+  String get homeBecauseOverline => 'よく聴いているアーティスト';
+
+  @override
+  String homeMixLike(String name) {
+    return '$nameと似ているアーティスト';
+  }
+
+  @override
+  String get homeMixRadio => '似ているアーティストをノンストップで';
+
+  @override
+  String get artistDiscoverSimilar => '似ているアーティストを見つける';
+
+  @override
+  String get similarNotInLibrary => 'ライブラリにありません';
 }

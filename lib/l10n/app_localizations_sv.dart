@@ -2390,4 +2390,24 @@ class L10nSv extends L10n {
   @override
   String get settingsDownloadWifiOnlySubtitle =>
       'Nedladdningar för offlinelyssning väntar på wifi';
+
+  @override
+  String get homeBecauseTitle => 'Om du gillar…';
+
+  @override
+  String get homeBecauseOverline => 'Eftersom du lyssnar på';
+
+  @override
+  String homeMixLike(String name) {
+    return '$name och liknande artister';
+  }
+
+  @override
+  String get homeMixRadio => 'Liknande artister, nonstop';
+
+  @override
+  String get artistDiscoverSimilar => 'Upptäck liknande artister';
+
+  @override
+  String get similarNotInLibrary => 'Inte i ditt bibliotek';
 }

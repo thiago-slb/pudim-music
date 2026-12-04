@@ -25,6 +25,8 @@ bool isGeneratedPlaylist(String name) =>
     name == 'Radar de Novidades' ||
     name.startsWith('daylist · ') ||
     name.startsWith('Blend · ') ||
+    name.startsWith('Se você gosta de ') ||
+    name.startsWith('Rádio de ') ||
     name.startsWith('Spotify · ') ||
     name.endsWith('_automatic');
 

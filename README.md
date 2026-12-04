@@ -43,6 +43,8 @@ The interface is available in **Portuguese (Brazil)**, **English**, **Spanish**,
 - Blend: a shared playlist with a taste match score
 - Collaborative playlists ("added by" on each song)
 - Auto mixes: weekly discovery, release radar, daylist
+- "If you like X" and "X radio" mixes every day from artists you play, "Fans also like" on artist and album pages
+  (library artists first, then similar artists to discover and download)
 - Yearly recap with shareable cards
 - Concerts, podcasts and Last.fm scrobbling
 - Requesting downloads into the library and automatic app updates
@@ -57,7 +59,8 @@ discovery, which depend on a separate download pipeline. The app is a complete J
 **Android Auto** shows four tabs:
 
 - **Home**: shuffle your liked songs, recently played, your "made for you" mixes and recent albums
-- **Made for you**: the generated playlists (daylist, weekly discovery, release radar, weekly mix, Blends)
+- **Made for you**: the generated playlists (daylist, weekly discovery, release radar, weekly mix, Blends, "If you
+  like X" and "X radio")
 - **Playlists**: all your playlists
 - **Library**: liked songs, favorite artists, all artists, recent albums, genres and downloaded songs
 
@@ -79,7 +82,8 @@ English and Portuguese. Some examples:
 | "Play my liked songs on Pudim" / "Toca minhas curtidas no Pudim" | Liked songs, shuffled |
 | "Play new music on Pudim" / "Toca os lançamentos no Pudim" | Release radar (or the latest albums) |
 | "Play my mix on Pudim" / "Toca feito para mim no Pudim" | Your first "made for you" playlist |
-| "Play something like Djavan on Pudim" / "Toca rádio de Djavan no Pudim" | An instant mix |
+| "Play something like Djavan on Pudim" / "Toca rádio de Djavan no Pudim" | Djavan's radio from the extras server (similar artists from your library), otherwise an instant mix |
+| "Play artists like Alcest on Pudim" / "Toca artistas parecidos com Pitty no Pudim" | The same radio |
 | "Shuffle Pink Floyd on Pudim" | Pink Floyd, shuffled |
 | "Play rock on Pudim" | The genre, shuffled |
 | "Play relaxing music on Pudim" / "Toca música relaxante no Pudim" | Matching genres from your library |
@@ -135,7 +139,7 @@ not matter. Tip: Google may hear "Pudim" as something else; say it **POO-dim**.
 9. DLNA/UPnP only.
 10. Google Cast described as early stage.
 11. Artist radio plus internet radio stations.
-12. Needs the optional Pudim extras server (Last.fm; weekly discovery, release radar, daylist, Blend; chat, Jam, collaborative playlists).
+12. Needs the optional Pudim extras server (Last.fm; weekly discovery, release radar, daylist, Blend, "If you like X"; chat, Jam, collaborative playlists).
 13. Through the Jellyfin server's Last.fm plugin, not the client.
 14. Through the AudioMuse integration.
 15. The smart playlist editor is Navidrome-only.

@@ -863,6 +863,9 @@ class MediaSession extends BaseAudioHandler with SeekHandler {
         if (made.isEmpty) return false;
         return _playPlaylist(api, c, made.first);
       case VoiceIntentKind.radio:
+        // The panel's "Rádio de X" (similar artists from the library) beats Jellyfin's instant mix.
+        final mix = similarMixFor(await api.playlists(), intent.term);
+        if (mix != null) return _playPlaylist(api, c, mix);
         final pick = await _searchAll(api, intent.term);
         if (pick == null) return false;
         return _playRadio(api, c, pick.pick.item.id, pick.pick.item.name);

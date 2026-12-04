@@ -637,5 +637,11 @@
   "dlCancel": "Abbrechen",
   "dlRetry": "Erneut versuchen",
   "settingsDownloadWifiOnly": "Nur über WLAN herunterladen",
-  "settingsDownloadWifiOnlySubtitle": "Downloads zum Offline-Hören warten auf ein WLAN"
+  "settingsDownloadWifiOnlySubtitle": "Downloads zum Offline-Hören warten auf ein WLAN",
+  "homeBecauseTitle": "Wenn du … magst",
+  "homeBecauseOverline": "Weil du hörst",
+  "homeMixLike": "{name} und ähnliche Künstler",
+  "homeMixRadio": "Ähnliche Künstler, nonstop",
+  "artistDiscoverSimilar": "Ähnliche Künstler entdecken",
+  "similarNotInLibrary": "Nicht in deiner Bibliothek"
 }

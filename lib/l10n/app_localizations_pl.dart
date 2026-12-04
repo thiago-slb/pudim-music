@@ -2423,4 +2423,24 @@ class L10nPl extends L10n {
   @override
   String get settingsDownloadWifiOnlySubtitle =>
       'Pobieranie do słuchania offline czeka na sieć Wi-Fi';
+
+  @override
+  String get homeBecauseTitle => 'Jeśli lubisz…';
+
+  @override
+  String get homeBecauseOverline => 'Bo słuchasz';
+
+  @override
+  String homeMixLike(String name) {
+    return '$name i podobni artyści';
+  }
+
+  @override
+  String get homeMixRadio => 'Podobni artyści bez przerwy';
+
+  @override
+  String get artistDiscoverSimilar => 'Odkryj podobnych artystów';
+
+  @override
+  String get similarNotInLibrary => 'Poza twoją biblioteką';
 }

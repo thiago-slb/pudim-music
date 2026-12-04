@@ -2386,4 +2386,24 @@ class L10nPt extends L10n {
   @override
   String get settingsDownloadWifiOnlySubtitle =>
       'Downloads para ouvir sem internet esperam uma rede Wi-Fi';
+
+  @override
+  String get homeBecauseTitle => 'Se você gosta de…';
+
+  @override
+  String get homeBecauseOverline => 'Porque você ouve';
+
+  @override
+  String homeMixLike(String name) {
+    return '$name e artistas parecidos';
+  }
+
+  @override
+  String get homeMixRadio => 'Artistas parecidos, sem parar';
+
+  @override
+  String get artistDiscoverSimilar => 'Descobrir artistas parecidos';
+
+  @override
+  String get similarNotInLibrary => 'Fora da sua biblioteca';
 }

@@ -3950,6 +3950,42 @@ abstract class L10n {
   /// In pt, this message translates to:
   /// **'Downloads para ouvir sem internet esperam uma rede Wi-Fi'**
   String get settingsDownloadWifiOnlySubtitle;
+
+  /// No description provided for @homeBecauseTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Se você gosta de…'**
+  String get homeBecauseTitle;
+
+  /// No description provided for @homeBecauseOverline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Porque você ouve'**
+  String get homeBecauseOverline;
+
+  /// No description provided for @homeMixLike.
+  ///
+  /// In pt, this message translates to:
+  /// **'{name} e artistas parecidos'**
+  String homeMixLike(String name);
+
+  /// No description provided for @homeMixRadio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Artistas parecidos, sem parar'**
+  String get homeMixRadio;
+
+  /// No description provided for @artistDiscoverSimilar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descobrir artistas parecidos'**
+  String get artistDiscoverSimilar;
+
+  /// No description provided for @similarNotInLibrary.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fora da sua biblioteca'**
+  String get similarNotInLibrary;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

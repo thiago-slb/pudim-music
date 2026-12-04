@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../api/models.dart';
 import '../../audio/player.dart';
+import '../../state/similar.dart';
 import '../../state/library.dart';
 import '../../state/offline.dart';
 import '../../state/session.dart';
@@ -236,6 +237,23 @@ class AlbumPage extends ConsumerWidget {
                       items: d.more,
                       onShowAll: () =>
                           context.go('/artist/${a.mainArtist!.id}'),
+                    ),
+                  if (a.mainArtist != null && a.mainArtist!.id.isNotEmpty)
+                    Shelf(
+                      title: context.l10n.artistFansAlsoLike,
+                      items:
+                          ref
+                              .watch(
+                                similarArtistsProvider((
+                                  a.mainArtist!.id,
+                                  a.mainArtist!.name,
+                                )),
+                              )
+                              .value
+                              ?.library
+                              .take(12)
+                              .toList() ??
+                          const [],
                     ),
                 ],
               ),

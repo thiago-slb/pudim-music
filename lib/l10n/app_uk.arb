@@ -637,5 +637,11 @@
   "dlCancel": "Скасувати",
   "dlRetry": "Повторити",
   "settingsDownloadWifiOnly": "Завантажувати лише через Wi-Fi",
-  "settingsDownloadWifiOnlySubtitle": "Завантаження для офлайн-прослуховування чекають на Wi-Fi"
+  "settingsDownloadWifiOnlySubtitle": "Завантаження для офлайн-прослуховування чекають на Wi-Fi",
+  "homeBecauseTitle": "Якщо вам подобається…",
+  "homeBecauseOverline": "Бо ви слухаєте",
+  "homeMixLike": "{name} і схожі виконавці",
+  "homeMixRadio": "Схожі виконавці без зупинки",
+  "artistDiscoverSimilar": "Відкрийте схожих виконавців",
+  "similarNotInLibrary": "Немає у вашій медіатеці"
 }
