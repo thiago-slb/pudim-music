@@ -626,5 +626,16 @@
   "carRadio": "ラジオ",
   "carSignIn": "車で聴くにはスマホでPudimにログインしてください",
   "carNotFound": "「{query}」が見つかりません",
-  "carServerDown": "音楽サーバーが応答しません"
+  "carServerDown": "音楽サーバーが応答しません",
+  "dlErrorTitle": "ダウンロードが停止しました",
+  "dlSignIn": "ダウンロードを続けるにはPudimに再ログインしてください",
+  "dlLowStorage": "空き容量が不足しています。容量を空けてください",
+  "dlWaitingWifi": "Wi-Fiを待っています",
+  "dlPaused": "一時停止中",
+  "dlPause": "一時停止",
+  "dlResume": "再開",
+  "dlCancel": "キャンセル",
+  "dlRetry": "再試行",
+  "settingsDownloadWifiOnly": "Wi-Fi接続時のみダウンロード",
+  "settingsDownloadWifiOnlySubtitle": "オフライン再生用のダウンロードはWi-Fiを待ちます"
 }

@@ -2383,4 +2383,38 @@ class L10nUk extends L10n {
 
   @override
   String get carServerDown => 'Музичний сервер не відповідає';
+
+  @override
+  String get dlErrorTitle => 'Завантаження зупинено';
+
+  @override
+  String get dlSignIn => 'Увійдіть у Pudim знову, щоб продовжити завантаження';
+
+  @override
+  String get dlLowStorage => 'Мало місця: звільніть місце, щоб продовжити';
+
+  @override
+  String get dlWaitingWifi => 'Очікування Wi-Fi для завантаження';
+
+  @override
+  String get dlPaused => 'Призупинено';
+
+  @override
+  String get dlPause => 'Пауза';
+
+  @override
+  String get dlResume => 'Продовжити';
+
+  @override
+  String get dlCancel => 'Скасувати';
+
+  @override
+  String get dlRetry => 'Повторити';
+
+  @override
+  String get settingsDownloadWifiOnly => 'Завантажувати лише через Wi-Fi';
+
+  @override
+  String get settingsDownloadWifiOnlySubtitle =>
+      'Завантаження для офлайн-прослуховування чекають на Wi-Fi';
 }

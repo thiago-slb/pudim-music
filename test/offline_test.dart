@@ -75,4 +75,44 @@ void main() {
       }
     });
   });
+
+  group('background downloader hand-off', () {
+    test('queue.json carries the id, name and cover of each track', () {
+      final t = Item(
+        id: 't1',
+        name: 'Song',
+        kind: ItemKind.track,
+        albumId: 'al1',
+        albumPrimaryTag: 'tag',
+        artists: const [NameId('a1', 'Artist')],
+      );
+      expect(nativeQueue([t]), [
+        {'id': 't1', 'n': 'Song', 'ar': 'Artist', 'img': 'al1'},
+      ]);
+    });
+
+    test(
+      'finished files are picked up, skipped ones dropped, the rest stays',
+      () {
+        final q = [track('a'), track('b'), track('c')];
+        final r = reconcile(
+          queue: q,
+          exists: (id) => id == 'a',
+          skipped: {'b'},
+        );
+        expect(r.done.map((t) => t.id), ['a']);
+        expect(r.dropped.map((t) => t.id), ['b']);
+      },
+    );
+
+    test('Cancel from the notification drops everything not downloaded', () {
+      final r = reconcile(
+        queue: [track('a'), track('b')],
+        exists: (id) => id == 'a',
+        cancelled: true,
+      );
+      expect(r.done.map((t) => t.id), ['a']);
+      expect(r.dropped.map((t) => t.id), ['b']);
+    });
+  });
 }

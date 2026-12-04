@@ -626,5 +626,16 @@
   "carRadio": "Radyo",
   "carSignIn": "Arabada dinlemek için telefonunda Pudim'e giriş yap",
   "carNotFound": "\"{query}\" bulunamadı",
-  "carServerDown": "Müzik sunucusu yanıt vermedi"
+  "carServerDown": "Müzik sunucusu yanıt vermedi",
+  "dlErrorTitle": "İndirmeler durdu",
+  "dlSignIn": "İndirmeye devam etmek için Pudim'e tekrar giriş yap",
+  "dlLowStorage": "Depolama az: devam etmek için yer aç",
+  "dlWaitingWifi": "İndirmek için Wi-Fi bekleniyor",
+  "dlPaused": "Duraklatıldı",
+  "dlPause": "Duraklat",
+  "dlResume": "Devam et",
+  "dlCancel": "İptal",
+  "dlRetry": "Tekrar dene",
+  "settingsDownloadWifiOnly": "Yalnızca Wi-Fi'de indir",
+  "settingsDownloadWifiOnlySubtitle": "Çevrimdışı dinleme indirmeleri Wi-Fi bekler"
 }

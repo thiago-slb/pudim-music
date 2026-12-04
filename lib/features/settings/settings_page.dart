@@ -11,6 +11,7 @@ import '../../audio/player.dart';
 import '../../state/app_theme.dart';
 import '../../state/updater.dart';
 import '../../state/locale.dart';
+import '../../state/offline.dart';
 import '../../state/session.dart';
 import '../../ui/responsive.dart';
 import '../../ui/theme.dart';
@@ -113,6 +114,7 @@ class SettingsPage extends ConsumerWidget {
             title: context.l10n.settingsQualityWifi,
             subtitle: context.l10n.settingsQualityWifiSubtitle,
           ),
+          if (Platform.isAndroid) const _WifiDownloadsRow(),
           if (Platform.isAndroid || Platform.isIOS)
             _QualityRow(
               prefKey: 'qMobile',
@@ -454,6 +456,30 @@ class _NormalizeRowState extends ConsumerState<_NormalizeRow> {
       onChanged: (v) {
         setState(() => _v = v);
         ref.read(playerProvider.notifier).setNormalize(v);
+      },
+    ),
+  );
+}
+
+/// Downloads to the device only on Wi-Fi (Android, background downloader).
+class _WifiDownloadsRow extends ConsumerStatefulWidget {
+  const _WifiDownloadsRow();
+  @override
+  ConsumerState<_WifiDownloadsRow> createState() => _WifiDownloadsRowState();
+}
+
+class _WifiDownloadsRowState extends ConsumerState<_WifiDownloadsRow> {
+  late bool _v = ref.read(offlineProvider.notifier).wifiOnly;
+  @override
+  Widget build(BuildContext context) => _Row(
+    title: context.l10n.settingsDownloadWifiOnly,
+    subtitle: context.l10n.settingsDownloadWifiOnlySubtitle,
+    trailing: Switch(
+      value: _v,
+      activeTrackColor: Pm.accent,
+      onChanged: (v) {
+        setState(() => _v = v);
+        ref.read(offlineProvider.notifier).setWifiOnly(v);
       },
     ),
   );

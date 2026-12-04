@@ -626,5 +626,16 @@
   "carRadio": "电台",
   "carSignIn": "请在手机上登录 Pudim 以在车上收听",
   "carNotFound": "找不到“{query}”",
-  "carServerDown": "音乐服务器没有响应"
+  "carServerDown": "音乐服务器没有响应",
+  "dlErrorTitle": "下载已停止",
+  "dlSignIn": "请重新登录 Pudim 以继续下载",
+  "dlLowStorage": "存储空间不足：请释放空间后继续",
+  "dlWaitingWifi": "正在等待 Wi-Fi 下载",
+  "dlPaused": "已暂停",
+  "dlPause": "暂停",
+  "dlResume": "继续",
+  "dlCancel": "取消",
+  "dlRetry": "重试",
+  "settingsDownloadWifiOnly": "仅在 Wi-Fi 下下载",
+  "settingsDownloadWifiOnlySubtitle": "离线收听的下载会等待 Wi-Fi 网络"
 }

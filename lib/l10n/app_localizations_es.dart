@@ -2361,4 +2361,40 @@ class L10nEs extends L10n {
 
   @override
   String get carServerDown => 'El servidor de música no respondió';
+
+  @override
+  String get dlErrorTitle => 'Las descargas se detuvieron';
+
+  @override
+  String get dlSignIn =>
+      'Vuelve a iniciar sesión en Pudim para seguir descargando';
+
+  @override
+  String get dlLowStorage =>
+      'Poco espacio: libera espacio para seguir descargando';
+
+  @override
+  String get dlWaitingWifi => 'Esperando Wi-Fi para descargar';
+
+  @override
+  String get dlPaused => 'En pausa';
+
+  @override
+  String get dlPause => 'Pausar';
+
+  @override
+  String get dlResume => 'Reanudar';
+
+  @override
+  String get dlCancel => 'Cancelar';
+
+  @override
+  String get dlRetry => 'Reintentar';
+
+  @override
+  String get settingsDownloadWifiOnly => 'Descargar solo con Wi-Fi';
+
+  @override
+  String get settingsDownloadWifiOnlySubtitle =>
+      'Las descargas para escuchar sin conexión esperan una red Wi-Fi';
 }

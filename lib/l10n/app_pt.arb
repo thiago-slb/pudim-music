@@ -1601,5 +1601,16 @@
       }
     }
   },
-  "carServerDown": "O servidor de música não respondeu"
+  "carServerDown": "O servidor de música não respondeu",
+  "dlErrorTitle": "Os downloads pararam",
+  "dlSignIn": "Entre no Pudim de novo para continuar baixando",
+  "dlLowStorage": "Pouco espaço livre: libere espaço para continuar baixando",
+  "dlWaitingWifi": "Esperando Wi-Fi para baixar",
+  "dlPaused": "Pausado",
+  "dlPause": "Pausar",
+  "dlResume": "Continuar",
+  "dlCancel": "Cancelar",
+  "dlRetry": "Tentar de novo",
+  "settingsDownloadWifiOnly": "Baixar só no Wi-Fi",
+  "settingsDownloadWifiOnlySubtitle": "Downloads para ouvir sem internet esperam uma rede Wi-Fi"
 }

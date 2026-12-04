@@ -2316,4 +2316,37 @@ class L10nJa extends L10n {
 
   @override
   String get carServerDown => '音楽サーバーが応答しません';
+
+  @override
+  String get dlErrorTitle => 'ダウンロードが停止しました';
+
+  @override
+  String get dlSignIn => 'ダウンロードを続けるにはPudimに再ログインしてください';
+
+  @override
+  String get dlLowStorage => '空き容量が不足しています。容量を空けてください';
+
+  @override
+  String get dlWaitingWifi => 'Wi-Fiを待っています';
+
+  @override
+  String get dlPaused => '一時停止中';
+
+  @override
+  String get dlPause => '一時停止';
+
+  @override
+  String get dlResume => '再開';
+
+  @override
+  String get dlCancel => 'キャンセル';
+
+  @override
+  String get dlRetry => '再試行';
+
+  @override
+  String get settingsDownloadWifiOnly => 'Wi-Fi接続時のみダウンロード';
+
+  @override
+  String get settingsDownloadWifiOnlySubtitle => 'オフライン再生用のダウンロードはWi-Fiを待ちます';
 }

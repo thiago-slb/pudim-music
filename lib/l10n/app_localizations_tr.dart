@@ -2348,4 +2348,38 @@ class L10nTr extends L10n {
 
   @override
   String get carServerDown => 'Müzik sunucusu yanıt vermedi';
+
+  @override
+  String get dlErrorTitle => 'İndirmeler durdu';
+
+  @override
+  String get dlSignIn => 'İndirmeye devam etmek için Pudim\'e tekrar giriş yap';
+
+  @override
+  String get dlLowStorage => 'Depolama az: devam etmek için yer aç';
+
+  @override
+  String get dlWaitingWifi => 'İndirmek için Wi-Fi bekleniyor';
+
+  @override
+  String get dlPaused => 'Duraklatıldı';
+
+  @override
+  String get dlPause => 'Duraklat';
+
+  @override
+  String get dlResume => 'Devam et';
+
+  @override
+  String get dlCancel => 'İptal';
+
+  @override
+  String get dlRetry => 'Tekrar dene';
+
+  @override
+  String get settingsDownloadWifiOnly => 'Yalnızca Wi-Fi\'de indir';
+
+  @override
+  String get settingsDownloadWifiOnlySubtitle =>
+      'Çevrimdışı dinleme indirmeleri Wi-Fi bekler';
 }

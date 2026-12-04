@@ -2389,4 +2389,38 @@ class L10nRu extends L10n {
 
   @override
   String get carServerDown => 'Музыкальный сервер не отвечает';
+
+  @override
+  String get dlErrorTitle => 'Загрузки остановлены';
+
+  @override
+  String get dlSignIn => 'Войдите в Pudim снова, чтобы продолжить загрузку';
+
+  @override
+  String get dlLowStorage => 'Мало места: освободите место, чтобы продолжить';
+
+  @override
+  String get dlWaitingWifi => 'Ожидание Wi-Fi для загрузки';
+
+  @override
+  String get dlPaused => 'Приостановлено';
+
+  @override
+  String get dlPause => 'Пауза';
+
+  @override
+  String get dlResume => 'Продолжить';
+
+  @override
+  String get dlCancel => 'Отмена';
+
+  @override
+  String get dlRetry => 'Повторить';
+
+  @override
+  String get settingsDownloadWifiOnly => 'Загружать только по Wi-Fi';
+
+  @override
+  String get settingsDownloadWifiOnlySubtitle =>
+      'Загрузки для офлайн-прослушивания ждут сеть Wi-Fi';
 }

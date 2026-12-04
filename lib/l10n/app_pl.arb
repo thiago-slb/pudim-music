@@ -626,5 +626,16 @@
   "carRadio": "Radio",
   "carSignIn": "Zaloguj się do Pudim w telefonie, aby słuchać w samochodzie",
   "carNotFound": "Nie znaleziono „{query}”",
-  "carServerDown": "Serwer muzyki nie odpowiada"
+  "carServerDown": "Serwer muzyki nie odpowiada",
+  "dlErrorTitle": "Pobieranie zatrzymane",
+  "dlSignIn": "Zaloguj się ponownie do Pudim, aby kontynuować pobieranie",
+  "dlLowStorage": "Mało miejsca: zwolnij miejsce, aby kontynuować",
+  "dlWaitingWifi": "Czekam na Wi-Fi",
+  "dlPaused": "Wstrzymano",
+  "dlPause": "Wstrzymaj",
+  "dlResume": "Wznów",
+  "dlCancel": "Anuluj",
+  "dlRetry": "Ponów",
+  "settingsDownloadWifiOnly": "Pobieraj tylko przez Wi-Fi",
+  "settingsDownloadWifiOnlySubtitle": "Pobieranie do słuchania offline czeka na sieć Wi-Fi"
 }

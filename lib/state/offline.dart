@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -113,12 +114,18 @@ class OfflineNotifier extends Notifier<OfflineState> {
     // Back to the app: resume right away instead of waiting for the next try.
     final life = AppLifecycleListener(
       onResume: () {
-        if (_queue.isNotEmpty) _pump();
+        if (_native) {
+          unawaited(_sync());
+          _watch();
+        } else if (_queue.isNotEmpty) {
+          _pump();
+        }
       },
     );
     ref.onDispose(() {
       life.dispose();
       _retry?.cancel();
+      _poll?.cancel();
     });
     _init();
     return const OfflineState();
@@ -191,15 +198,33 @@ class OfflineNotifier extends Notifier<OfflineState> {
         // Pending ones are kept in the index with the track data.
         final pend = (j['pending'] as Map? ?? const {});
         final pending = <String, double>{};
+        final finished = <String, Item>{};
         for (final id in missing) {
           final raw = pend[id];
           if (raw is Map<String, dynamic>) {
-            _queue.add(Item.fromStore(raw));
-            pending[id] = 0;
+            final t = Item.fromStore(raw);
+            // Downloaded in the background while the app was closed.
+            if (File(_audio(id)).existsSync()) {
+              finished[id] = t;
+            } else {
+              _queue.add(t);
+              pending[id] = 0;
+            }
           }
         }
-        state = state.copyWith(pending: pending);
-        _pump();
+        state = state.copyWith(
+          pending: pending,
+          tracks: {...state.tracks, ...finished},
+        );
+        if (finished.isNotEmpty) await _saveIndex();
+        if (_native) {
+          await _sync();
+          // The downloader keeps its own schedule (WorkManager); this only makes sure it exists,
+          // without undoing a pause from the notification.
+          if (_queue.isNotEmpty) unawaited(_startNative(resume: false));
+        } else {
+          _pump();
+        }
       }
     } catch (_) {
       // Corrupted index: start empty (the files stay and get overwritten).
@@ -209,7 +234,14 @@ class OfflineNotifier extends Notifier<OfflineState> {
   Future<void> _saveIndex() async {
     await _folder();
     final pend = {for (final t in _queue) t.id: t.toStore()};
-    await _index.writeAsString(
+    if (_native) {
+      await _atomicWrite(
+        File('${_dir!.path}${Platform.pathSeparator}queue.json'),
+        jsonEncode(nativeQueue(_queue)),
+      );
+    }
+    await _atomicWrite(
+      _index,
       jsonEncode({
         'tracks': {
           for (final e in state.tracks.entries) e.key: e.value.toStore(),
@@ -221,6 +253,13 @@ class OfflineNotifier extends Notifier<OfflineState> {
         'pending': pend,
       }),
     );
+  }
+
+  /// Write then rename: the background downloader never reads half a file.
+  static Future<void> _atomicWrite(File f, String text) async {
+    final tmp = File('${f.path}.tmp');
+    await tmp.writeAsString(text, flush: true);
+    await tmp.rename(f.path);
   }
 
   /// Stores an album/playlist/liked songs on the device (and downloads what is missing).
@@ -318,6 +357,7 @@ class OfflineNotifier extends Notifier<OfflineState> {
   }
 
   Future<void> _pump() async {
+    if (_native) return _startNative();
     if (_working) return;
     _working = true;
     _retry?.cancel();
@@ -382,6 +422,131 @@ class OfflineNotifier extends Notifier<OfflineState> {
     } finally {
       _working = false;
     }
+  }
+
+  // ---------- Android: background downloader (Downloads.kt) ----------
+
+  /// On Android the files are downloaded by WorkManager (keeps going with the app closed, the
+  /// screen off and after a reboot); this side keeps the index and picks the files up.
+  static bool get _native => Platform.isAndroid;
+  static const _ch = MethodChannel('pudim/downloads');
+  Timer? _poll;
+
+  /// Download only on Wi-Fi (on by default, like the big apps).
+  bool get wifiOnly => ref.read(prefsProvider).getBool('dlWifiOnly') ?? true;
+
+  Future<void> setWifiOnly(bool v) async {
+    await ref.read(prefsProvider).setBool('dlWifiOnly', v);
+    if (_native && _queue.isNotEmpty) await _startNative(replace: true);
+  }
+
+  Future<void> _startNative({bool replace = false, bool resume = true}) async {
+    try {
+      await _folder();
+      await _saveIndex(); // writes queue.json
+      final p = ref.read(prefsProvider);
+      final l = appL10n;
+      await Notify.askPermission();
+      await _ch.invokeMethod('start', {
+        'dir': _dir!.path,
+        'lan': p.getString('lanUrl') ?? '',
+        'wan': p.getString('wanUrl') ?? '',
+        'account': p.getString('account') ?? '',
+        'deviceId': p.getString('deviceId') ?? '',
+        'wifiOnly': wifiOnly,
+        'replace': replace,
+        'resume': resume,
+        'strings': {
+          'channel': l.stateOfflineProgressTitle,
+          'progressTitle': l.stateOfflineProgressTitle,
+          // Placeholders the downloader fills in (keeps each language's word order).
+          'progressBody': l.stateOfflineProgressBody(111111, 222222, '§n'),
+          'doneTitle': l.stateOfflineDoneTitle,
+          'doneOne': l.stateOfflineDoneBody(1),
+          'doneMany': l.stateOfflineDoneBody(333333),
+          'errorTitle': l.dlErrorTitle,
+          'signIn': l.dlSignIn,
+          'lowStorage': l.dlLowStorage,
+          'waitingWifi': l.dlWaitingWifi,
+          'paused': l.dlPaused,
+          'pause': l.dlPause,
+          'resume': l.dlResume,
+          'cancel': l.dlCancel,
+          'retry': l.dlRetry,
+        },
+      });
+    } catch (_) {}
+    _watch();
+  }
+
+  /// While the app is open, follows the downloader every second.
+  void _watch() {
+    if (_queue.isEmpty || (_poll?.isActive ?? false)) return;
+    _poll = Timer.periodic(const Duration(seconds: 1), (_) async {
+      await _sync();
+      if (_queue.isEmpty) _poll?.cancel();
+    });
+  }
+
+  /// Picks up what the downloader finished, skipped or was told to cancel.
+  Future<void> _sync() async {
+    if (_dir == null) return;
+    final sep = Platform.pathSeparator;
+    Set<String> skipped = const {};
+    Map<String, dynamic>? progress;
+    try {
+      final f = File('${_dir!.path}${sep}dl_skipped.json');
+      if (f.existsSync()) {
+        skipped = {
+          for (final x in jsonDecode(f.readAsStringSync()) as List) '$x',
+        };
+      }
+    } catch (_) {}
+    try {
+      final f = File('${_dir!.path}${sep}dl_progress.json');
+      if (f.existsSync()) {
+        progress = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+      }
+    } catch (_) {}
+    final cancelFile = File('${_dir!.path}${sep}dl_cancelled');
+    final cancelled = cancelFile.existsSync();
+    final r = reconcile(
+      queue: _queue,
+      exists: (id) => File(_audio(id)).existsSync(),
+      skipped: skipped,
+      cancelled: cancelled,
+    );
+    if (cancelled) {
+      try {
+        cancelFile.deleteSync();
+      } catch (_) {}
+    }
+    final covers = {
+      for (final t in r.done)
+        if (t.imageItemId != null &&
+            !state.covers.contains(t.imageItemId) &&
+            File(_cover(t.imageItemId!)).existsSync())
+          t.imageItemId!,
+    };
+    final changed = r.done.isNotEmpty || r.dropped.isNotEmpty;
+    if (changed) {
+      final gone = {
+        for (final t in [...r.done, ...r.dropped]) t.id,
+      };
+      _queue.removeWhere((t) => gone.contains(t.id));
+    }
+    final pending = {for (final t in _queue) t.id: state.pending[t.id] ?? 0.0};
+    final cur = progress?['current'];
+    final frac = progress?['fraction'];
+    if (cur is String && frac is num && pending.containsKey(cur)) {
+      pending[cur] = frac.toDouble();
+    }
+    state = state.copyWith(
+      pending: pending,
+      tracks: {...state.tracks, for (final t in r.done) t.id: t},
+      covers: {...state.covers, ...covers},
+    );
+    if (changed) await _saveIndex();
   }
 
   void _notifyProgress() {
@@ -457,6 +622,11 @@ class OfflineNotifier extends Notifier<OfflineState> {
   /// Deletes everything that was downloaded.
   Future<void> clearAll() async {
     _queue.clear();
+    if (_native) {
+      try {
+        await _ch.invokeMethod('cancel');
+      } catch (_) {}
+    }
     final d = await _folder();
     await for (final f in d.list()) {
       try {
@@ -474,3 +644,28 @@ final offlineProvider = NotifierProvider<OfflineNotifier, OfflineState>(
 
 /// Outcome of one download: what the queue does next.
 enum DownloadResult { ok, network, denied, serverError, gone }
+
+/// What the background downloader needs per track (queue.json).
+List<Map<String, Object?>> nativeQueue(List<Item> queue) => [
+  for (final t in queue)
+    {'id': t.id, 'n': t.name, 'ar': t.artistLine, 'img': t.imageItemId},
+];
+
+/// Splits the queue into tracks the downloader finished (the file is there) and tracks to drop
+/// (skipped by the downloader, or everything when the notification's Cancel was tapped).
+({List<Item> done, List<Item> dropped}) reconcile({
+  required List<Item> queue,
+  required bool Function(String id) exists,
+  Set<String> skipped = const {},
+  bool cancelled = false,
+}) {
+  final done = <Item>[], dropped = <Item>[];
+  for (final t in queue) {
+    if (exists(t.id)) {
+      done.add(t);
+    } else if (cancelled || skipped.contains(t.id)) {
+      dropped.add(t);
+    }
+  }
+  return (done: done, dropped: dropped);
+}

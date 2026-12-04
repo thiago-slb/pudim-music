@@ -2351,4 +2351,39 @@ class L10nPt extends L10n {
 
   @override
   String get carServerDown => 'O servidor de música não respondeu';
+
+  @override
+  String get dlErrorTitle => 'Os downloads pararam';
+
+  @override
+  String get dlSignIn => 'Entre no Pudim de novo para continuar baixando';
+
+  @override
+  String get dlLowStorage =>
+      'Pouco espaço livre: libere espaço para continuar baixando';
+
+  @override
+  String get dlWaitingWifi => 'Esperando Wi-Fi para baixar';
+
+  @override
+  String get dlPaused => 'Pausado';
+
+  @override
+  String get dlPause => 'Pausar';
+
+  @override
+  String get dlResume => 'Continuar';
+
+  @override
+  String get dlCancel => 'Cancelar';
+
+  @override
+  String get dlRetry => 'Tentar de novo';
+
+  @override
+  String get settingsDownloadWifiOnly => 'Baixar só no Wi-Fi';
+
+  @override
+  String get settingsDownloadWifiOnlySubtitle =>
+      'Downloads para ouvir sem internet esperam uma rede Wi-Fi';
 }
