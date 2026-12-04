@@ -163,8 +163,10 @@ class AndroidSoundEngine implements SoundEngine {
   AndroidSoundEngine(this._prefs) {
     _probe = _cachedProbe();
     final p = _probe;
-    if (p == null || p['equalizer'] is Map) _eq = AndroidEqualizer();
-    if (p == null || p['loudness'] != false) _le = AndroidLoudnessEnhancer();
+    // No saved probe means ensureProbe() failed or timed out at startup: leave the pipeline effects
+    // out for this run rather than risk a device that can't create them stopping playback.
+    if (p != null && p['equalizer'] is Map) _eq = AndroidEqualizer();
+    if (p != null && p['loudness'] != false) _le = AndroidLoudnessEnhancer();
     pipeline = _eq == null && _le == null
         ? null
         : AudioPipeline(androidAudioEffects: [?_eq, ?_le]);
@@ -174,6 +176,18 @@ class AndroidSoundEngine implements SoundEngine {
       _applyEq();
     });
     unawaited(_refreshProbe());
+  }
+
+  /// Runs the device probe once before the player exists (called from main), so even the first
+  /// launch after an update knows which effects this device can create. Capped at 2 s.
+  static Future<void> ensureProbe(SharedPreferences prefs) async {
+    if (prefs.getString(probeKey) != null) return;
+    try {
+      final r = await _ch.invokeMapMethod<String, dynamic>('probe').timeout(const Duration(seconds: 2));
+      if (r != null) await prefs.setString(probeKey, jsonEncode(r));
+    } catch (e) {
+      debugPrint('sound: startup probe failed: $e');
+    }
   }
 
   Map<String, dynamic>? _cachedProbe() {

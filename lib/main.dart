@@ -10,6 +10,7 @@ import 'package:just_audio_media_kit/just_audio_media_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:window_manager/legacy.dart';
 
+import 'audio/sound_engine.dart';
 import 'audio/windows_media_controls.dart';
 import 'router.dart';
 import 'l10n/l10n.dart';
@@ -39,6 +40,8 @@ Future<void> main() async {
   // Before reading settings: an older Windows build may have kept them in another folder.
   await migrateLegacyData();
   final prefs = await SharedPreferences.getInstance();
+  // Which audio effects this phone can create, before the player is built (sound_engine.dart).
+  if (Platform.isAndroid) await AndroidSoundEngine.ensureProbe(prefs);
   // Notification and Android Auto strings before the first screen.
   final saved = prefs.getString('locale');
   appL10n = lookupL10n(
