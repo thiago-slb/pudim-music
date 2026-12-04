@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../api/jellyfin.dart';
 import '../api/models.dart';
 import 'player.dart';
+import 'voice_search.dart';
 import '../l10n/l10n.dart';
 
 /// Phone media session: notification, lock screen, Bluetooth headphones, widget
@@ -546,7 +547,8 @@ class MediaSession extends BaseAudioHandler with SeekHandler {
     );
   }
 
-  /// Search typed or spoken in the car: songs; tapping one plays the results from it.
+  /// Search typed or spoken in the car: artists, albums and playlists (browsable), then songs
+  /// (tapping one plays the results from it).
   @override
   Future<List<MediaItem>> search(
     String query, [
@@ -560,13 +562,39 @@ class MediaSession extends BaseAudioHandler with SeekHandler {
     await _allowCovers(api);
     try {
       final ctx = 'search:$q';
-      return [for (final t in await _tracksOf(ctx, api, c)) _track(ctx, t, c)];
+      final r = await Future.wait([
+        _quiet(api.searchArtists(q, limit: 5)),
+        _quiet(api.search(q, 'MusicAlbum', limit: 8)),
+        _quiet(api.search(q, 'Playlist', limit: 5)),
+        _tracksOf(ctx, api, c),
+      ]);
+      return [
+        for (final a in r[0])
+          _folder(
+            _named('ar:${a.id}', a.name),
+            a.name,
+            art: api.imageUrl(a.imageItemId),
+          ),
+        for (final a in r[1]) _album(a, api),
+        for (final p in r[2])
+          _folder(
+            _named('pl:${p.id}', p.name),
+            p.name,
+            art: api.imageUrl(p.imageItemId),
+          ),
+        for (final t in r[3]) _track(ctx, t, c),
+      ];
     } catch (_) {
       return const [];
     }
   }
 
-  /// "Ok Google, play … on Pudim".
+  /// One failed search must not hide the others.
+  static Future<List<Item>> _quiet(Future<List<Item>> f) =>
+      f.catchError((Object _) => const <Item>[]);
+
+  /// "Ok Google, play … on Pudim". Google says (focus extra) whether it heard an artist, an album,
+  /// a song or a playlist; without it everything is searched and the best name wins (voice_search).
   @override
   Future<void> playFromSearch(
     String query, [
@@ -576,13 +604,117 @@ class MediaSession extends BaseAudioHandler with SeekHandler {
     if (c == null) return;
     final api = await c.apiReady();
     if (api == null) return;
-    if (query.trim().isEmpty) {
+    final req = VoiceRequest.parse(query, extras);
+    if (req.term.isEmpty) {
       if (c.queue.current != null) return play();
       final liked = await api.favoriteTracks();
       return c.shufflePlay(liked, contextName: appL10n.commonLikedSongs);
     }
-    final found = await api.search(query, 'Audio', limit: 30);
-    if (found.isEmpty) return;
-    await c.playList(found, contextName: appL10n.audioSearchContext(query));
+    switch (req.focus) {
+      case VoiceFocus.artist:
+        final a = bestOf(
+          await api.searchArtists(req.term, limit: 10),
+          req.term,
+        );
+        if (a != null) return _playArtist(api, c, a);
+      case VoiceFocus.album:
+        final a = bestOf(
+          await api.search(req.term, 'MusicAlbum', limit: 20),
+          req.term,
+          artist: req.artist,
+        );
+        if (a != null) return _playAlbum(api, c, a);
+      case VoiceFocus.playlist:
+        final p = bestOf(
+          await _quiet(api.search(req.term, 'Playlist', limit: 20)),
+          req.term,
+        );
+        if (p != null) return _playPlaylist(api, c, p);
+      case VoiceFocus.song:
+        final songs = await api.search(req.term, 'Audio', limit: 30);
+        final t = bestOf(songs, req.term, artist: req.artist);
+        if (t != null) return _playSong(api, c, t, query);
+      case VoiceFocus.any:
+        break;
+    }
+    // No focus, or the focused search found nothing: everything at once.
+    final by = splitBy(req.query);
+    final r = await Future.wait([
+      _quiet(api.searchArtists(req.query, limit: 10)),
+      _quiet(api.search(req.query, 'MusicAlbum', limit: 20)),
+      _quiet(api.search(req.query, 'Playlist', limit: 10)),
+      _quiet(api.search(req.query, 'Audio', limit: 30)),
+      if (by != null) _quiet(api.search(by.$1, 'Audio', limit: 30)),
+    ]);
+    if (by != null) {
+      // "Song by Artist": the song from that artist, if there is one.
+      final t = bestOf(r[4], by.$1, artist: by.$2);
+      if (t != null &&
+          nameScore(t.name, by.$1) >= nearExact &&
+          nameScore(t.artistLine, by.$2) >= nearExact) {
+        return _playSong(api, c, t, query);
+      }
+    }
+    final pick = pickBest(
+      req.query,
+      artists: r[0],
+      albums: r[1],
+      playlists: r[2],
+      songs: r[3],
+    );
+    if (pick == null) return;
+    switch (pick.kind) {
+      case ItemKind.artist:
+        return _playArtist(api, c, pick.item);
+      case ItemKind.album:
+        return _playAlbum(api, c, pick.item);
+      case ItemKind.playlist:
+        return _playPlaylist(api, c, pick.item);
+      default:
+        final songs = r[3];
+        final i = songs.indexWhere((t) => t.id == pick.item.id);
+        if (i < 0) return _playSong(api, c, pick.item, query);
+        await c.playList(
+          songs,
+          start: i,
+          contextName: appL10n.audioSearchContext(query),
+        );
+    }
+  }
+
+  Future<void> _playArtist(Jellyfin api, PlayerController c, Item a) async =>
+      c.shufflePlay(
+        await api.artistAllTracks(a.id),
+        contextName: a.name,
+        contextRoute: '/artist/${a.id}',
+      );
+
+  Future<void> _playAlbum(Jellyfin api, PlayerController c, Item a) async =>
+      c.playList(
+        await api.albumTracks(a.id),
+        contextName: a.name,
+        contextRoute: '/album/${a.id}',
+        shuffle: false,
+      );
+
+  Future<void> _playPlaylist(Jellyfin api, PlayerController c, Item p) async =>
+      c.playList(
+        await api.playlistTracks(p.id),
+        contextName: p.name,
+        contextRoute: '/playlist/${p.id}',
+      );
+
+  /// The song, then similar ones (Jellyfin's instant mix).
+  Future<void> _playSong(
+    Jellyfin api,
+    PlayerController c,
+    Item t,
+    String query,
+  ) async {
+    final mix = await _quiet(api.instantMix(t.id, limit: 40));
+    await c.playList([
+      t,
+      ...mix.where((x) => x.id != t.id),
+    ], contextName: appL10n.audioSearchContext(query));
   }
 }
