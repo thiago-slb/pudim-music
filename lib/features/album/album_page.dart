@@ -178,23 +178,24 @@ class AlbumPage extends ConsumerWidget {
                 ),
               ],
             ),
-            PageBody(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (!multiDisc)
-                    TrackTable(
-                      tracks: d.tracks,
-                      contextName: a.name,
-                      contextRoute: route,
-                      showAlbum: false,
-                      showCover: false,
-                      useTrackNumbers: true,
-                    )
-                  else
-                    for (final disc
-                        in d.tracks.map((t) => t.disc ?? 1).toSet()) ...[
-                      Padding(
+            // Lazy track list (long albums and box sets build only the rows on screen).
+            PageSlivers(
+              body: true,
+              slivers: [
+                if (!multiDisc)
+                  TrackTable.sliver(
+                    tracks: d.tracks,
+                    contextName: a.name,
+                    contextRoute: route,
+                    showAlbum: false,
+                    showCover: false,
+                    useTrackNumbers: true,
+                  )
+                else
+                  for (final disc
+                      in d.tracks.map((t) => t.disc ?? 1).toSet()) ...[
+                    SliverToBoxAdapter(
+                      child: Padding(
                         padding: const EdgeInsets.fromLTRB(16, 16, 0, 8),
                         child: Row(
                           children: [
@@ -214,49 +215,56 @@ class AlbumPage extends ConsumerWidget {
                           ],
                         ),
                       ),
-                      TrackTable(
-                        tracks: d.tracks
-                            .where((t) => (t.disc ?? 1) == disc)
-                            .toList(),
-                        // A track on one disc plays the whole album from it.
-                        playTracks: d.tracks,
-                        contextName: a.name,
-                        contextRoute: route,
-                        showAlbum: false,
-                        showCover: false,
-                        useTrackNumbers: true,
-                        showHeader: disc == d.tracks.first.disc,
-                      ),
+                    ),
+                    TrackTable.sliver(
+                      tracks: d.tracks
+                          .where((t) => (t.disc ?? 1) == disc)
+                          .toList(),
+                      // A track on one disc plays the whole album from it.
+                      playTracks: d.tracks,
+                      contextName: a.name,
+                      contextRoute: route,
+                      showAlbum: false,
+                      showCover: false,
+                      useTrackNumbers: true,
+                      showHeader: disc == d.tracks.first.disc,
+                    ),
+                  ],
+                SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 32),
+                      if (d.more.isNotEmpty)
+                        Shelf(
+                          title: context.l10n.albumMoreFrom(
+                            a.mainArtist?.name ?? '',
+                          ),
+                          items: d.more,
+                          onShowAll: () =>
+                              context.go('/artist/${a.mainArtist!.id}'),
+                        ),
+                      if (a.mainArtist != null && a.mainArtist!.id.isNotEmpty)
+                        Shelf(
+                          title: context.l10n.artistFansAlsoLike,
+                          items:
+                              ref
+                                  .watch(
+                                    similarArtistsProvider((
+                                      a.mainArtist!.id,
+                                      a.mainArtist!.name,
+                                    )),
+                                  )
+                                  .value
+                                  ?.library
+                                  .take(12)
+                                  .toList() ??
+                              const [],
+                        ),
                     ],
-                  const SizedBox(height: 32),
-                  if (d.more.isNotEmpty)
-                    Shelf(
-                      title: context.l10n.albumMoreFrom(
-                        a.mainArtist?.name ?? '',
-                      ),
-                      items: d.more,
-                      onShowAll: () =>
-                          context.go('/artist/${a.mainArtist!.id}'),
-                    ),
-                  if (a.mainArtist != null && a.mainArtist!.id.isNotEmpty)
-                    Shelf(
-                      title: context.l10n.artistFansAlsoLike,
-                      items:
-                          ref
-                              .watch(
-                                similarArtistsProvider((
-                                  a.mainArtist!.id,
-                                  a.mainArtist!.name,
-                                )),
-                              )
-                              .value
-                              ?.library
-                              .take(12)
-                              .toList() ??
-                          const [],
-                    ),
-                ],
-              ),
+                  ),
+                ),
+              ],
             ),
           ],
         );

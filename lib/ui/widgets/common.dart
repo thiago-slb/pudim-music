@@ -55,9 +55,13 @@ class Cover extends ConsumerWidget {
     final saved = it == null || type != 'Primary'
         ? null
         : ref.read(offlineProvider.notifier).coverFile(it.imageItemId);
+    // Decoded at the size it is drawn (offline covers are 600 px files; a 40 px row thumbnail
+    // would otherwise hold a full-size bitmap). Width only, so the aspect ratio is kept; never
+    // scaled up.
+    final px = (size * MediaQuery.devicePixelRatioOf(context)).ceil();
     final img = saved != null
-        ? Image.file(
-            saved,
+        ? Image(
+            image: ResizeImage(FileImage(saved), width: px),
             width: size,
             height: size,
             fit: BoxFit.cover,
@@ -67,7 +71,7 @@ class Cover extends ConsumerWidget {
         : url == null
         ? placeholder
         : Image(
-            image: DiskImage(url),
+            image: ResizeImage(DiskImage(url), width: px),
             width: size,
             height: size,
             fit: BoxFit.cover,

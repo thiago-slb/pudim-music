@@ -234,15 +234,18 @@ class CatalogListPage extends ConsumerWidget {
                 if (!_isAlbum) _SavePlaylistButton(n, a),
               ],
             ),
-            PageBody(
-              child: TrackTable(
-                tracks: d.tracks,
-                contextName: a.name,
-                contextRoute: route,
-                showAlbum: !_isAlbum,
-                showCover: !_isAlbum,
-                useTrackNumbers: false,
-              ),
+            PageSlivers(
+              body: true,
+              slivers: [
+                TrackTable.sliver(
+                  tracks: d.tracks,
+                  contextName: a.name,
+                  contextRoute: route,
+                  showAlbum: !_isAlbum,
+                  showCover: !_isAlbum,
+                  useTrackNumbers: false,
+                ),
+              ],
             ),
           ],
         );
