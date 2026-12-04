@@ -3,6 +3,10 @@
 Build numbers are the `appBuild` in `lib/version.dart` (the Android `versionCode`). Builds are
 published to the extras server and installed by the in-app updater; see [docs/updates.md](docs/updates.md).
 
+## Build 38
+- Android: fixed the release app closing right after opening (builds 36 and 37). R8 removed a constructor that
+  WorkManager, used by background downloads, creates by reflection; the release build now keeps those classes.
+
 ## Build 37
 - "If you like X" and "X radio": every day the extras server picks three artists you play a lot and builds two
   playlists for each from similar artists in your library (Deezer's related artists, their related artists and
