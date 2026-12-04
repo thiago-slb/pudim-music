@@ -3,6 +3,28 @@
 Build numbers are the `appBuild` in `lib/version.dart` (the Android `versionCode`). Builds are
 published to the extras server and installed by the in-app updater; see [docs/updates.md](docs/updates.md).
 
+## Build 35
+- Android Auto and voice. "Ok Google, play … on Pudim" (in the car, or Google Assistant on the
+  phone) now plays artists, albums, playlists and genres, not only song titles, and understands
+  requests like "my liked songs", "new music", "my mix", "something like X", "shuffle X", "my
+  playlist X", "the 90s" and moods ("relaxing music"), in English and Portuguese. Google's
+  artist / album / song / playlist / genre hints are used when it sends them.
+- The car has four tabs (Home, Made for you, Playlists, Library), Shuffle and Radio rows on
+  artists, albums, playlists and genres, search results grouped by type, and a message when
+  you are signed out, the server does not answer or nothing matched.
+
+## Build 34
+- Stays signed in when Android Auto starts the app in the background. The token's native
+  channel only existed once the app's screen opened; started by the car, the app could not read
+  the token, came up signed out, and the next time it was opened showed the sign-in screen.
+
+## Build 33
+- Home: the All / Music / Podcasts chips scroll sideways, so the chat and downloads icons on the
+  right always fit on narrow phones.
+
+## Build 32
+- Google Play build (`--dart-define=PUDIM_STORE=play`): the in-app updater is off.
+
 ## Build 31
 - Glass theme: the little bars under the cover became a visualization panel (Waves, Swirl, Bars,
   Nebula, original drawings in the theme's colors; decorative, not driven by the audio). A tap
