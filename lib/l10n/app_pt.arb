@@ -1587,5 +1587,19 @@
   "visualsBars": "Barras",
   "visualsNebula": "Nebulosa",
   "stateNotifyChatChannel": "Conversas",
-  "stateNotifyChatChannelDesc": "Mensagens e convites para Jam"
+  "stateNotifyChatChannelDesc": "Mensagens e convites para Jam",
+  "carMadeForYou": "Feito para você",
+  "carGenres": "Gêneros",
+  "carAllArtists": "Todos os artistas",
+  "carRadio": "Rádio",
+  "carSignIn": "Entre no Pudim pelo celular para ouvir no carro",
+  "carNotFound": "Nada encontrado para \"{query}\"",
+  "@carNotFound": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "carServerDown": "O servidor de música não respondeu"
 }

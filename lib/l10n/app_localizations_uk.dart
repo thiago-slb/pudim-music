@@ -2360,4 +2360,27 @@ class L10nUk extends L10n {
   @override
   String get stateNotifyChatChannelDesc =>
       'Повідомлення в чаті та запрошення до Jam';
+
+  @override
+  String get carMadeForYou => 'Створено для вас';
+
+  @override
+  String get carGenres => 'Жанри';
+
+  @override
+  String get carAllArtists => 'Усі виконавці';
+
+  @override
+  String get carRadio => 'Радіо';
+
+  @override
+  String get carSignIn => 'Увійдіть у Pudim на телефоні, щоб слухати в машині';
+
+  @override
+  String carNotFound(String query) {
+    return 'Нічого не знайдено за запитом «$query»';
+  }
+
+  @override
+  String get carServerDown => 'Музичний сервер не відповідає';
 }

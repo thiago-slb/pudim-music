@@ -2328,4 +2328,27 @@ class L10nEn extends L10n {
 
   @override
   String get stateNotifyChatChannelDesc => 'Chat messages and Jam invites';
+
+  @override
+  String get carMadeForYou => 'Made for you';
+
+  @override
+  String get carGenres => 'Genres';
+
+  @override
+  String get carAllArtists => 'All artists';
+
+  @override
+  String get carRadio => 'Radio';
+
+  @override
+  String get carSignIn => 'Sign in to Pudim on your phone to listen in the car';
+
+  @override
+  String carNotFound(String query) {
+    return 'Couldn\'t find \"$query\"';
+  }
+
+  @override
+  String get carServerDown => 'The music server didn\'t answer';
 }

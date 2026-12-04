@@ -619,5 +619,12 @@
   "visualsBars": "Staplar",
   "visualsNebula": "Nebulosa",
   "stateNotifyChatChannel": "Meddelanden",
-  "stateNotifyChatChannelDesc": "Chattmeddelanden och Jam-inbjudningar"
+  "stateNotifyChatChannelDesc": "Chattmeddelanden och Jam-inbjudningar",
+  "carMadeForYou": "Skapat för dig",
+  "carGenres": "Genrer",
+  "carAllArtists": "Alla artister",
+  "carRadio": "Radio",
+  "carSignIn": "Logga in i Pudim på telefonen för att lyssna i bilen",
+  "carNotFound": "Hittade inget för ”{query}”",
+  "carServerDown": "Musikservern svarar inte"
 }

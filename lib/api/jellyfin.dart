@@ -448,6 +448,54 @@ class Jellyfin {
         'Limit': limit,
       });
 
+  /// Music genres (all, or matching [term]).
+  Future<List<Item>> genres({String? term, int limit = 200}) async {
+    final r = await _dio.get(
+      '/MusicGenres',
+      queryParameters: {
+        'userId': userId,
+        'searchTerm': ?term,
+        'SortBy': 'SortName',
+        'Limit': limit,
+        'Fields': _fields,
+      },
+    );
+    return _list(r.data);
+  }
+
+  /// Songs of a genre in random order.
+  Future<List<Item>> genreTracks(String genreId, {int limit = 100}) => items({
+    'GenreIds': genreId,
+    'IncludeItemTypes': 'Audio',
+    'Recursive': true,
+    'SortBy': 'Random',
+    'Limit': limit,
+  });
+
+  /// Songs released in [years] (album year), in random order.
+  Future<List<Item>> yearTracks(List<int> years, {int limit = 100}) => items({
+    'Years': years.join(','),
+    'IncludeItemTypes': 'Audio',
+    'Recursive': true,
+    'SortBy': 'Random',
+    'Limit': limit,
+  });
+
+  /// Album artists in name order, a page at a time (the car's "All artists").
+  Future<List<Item>> albumArtists({int start = 0, int limit = 100}) async {
+    final r = await _dio.get(
+      '/Artists/AlbumArtists',
+      queryParameters: {
+        'userId': userId,
+        'SortBy': 'SortName',
+        'StartIndex': start,
+        'Limit': limit,
+        'Fields': _fields,
+      },
+    );
+    return _list(r.data);
+  }
+
   Future<List<Item>> searchArtists(String term, {int limit = 12}) async {
     final r = await _dio.get(
       '/Artists',

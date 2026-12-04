@@ -619,5 +619,12 @@
   "visualsBars": "频谱条",
   "visualsNebula": "星云",
   "stateNotifyChatChannel": "消息",
-  "stateNotifyChatChannelDesc": "聊天消息和 Jam 邀请"
+  "stateNotifyChatChannelDesc": "聊天消息和 Jam 邀请",
+  "carMadeForYou": "为你推荐",
+  "carGenres": "流派",
+  "carAllArtists": "所有艺人",
+  "carRadio": "电台",
+  "carSignIn": "请在手机上登录 Pudim 以在车上收听",
+  "carNotFound": "找不到“{query}”",
+  "carServerDown": "音乐服务器没有响应"
 }

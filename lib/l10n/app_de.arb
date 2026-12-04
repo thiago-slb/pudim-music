@@ -619,5 +619,12 @@
   "visualsBars": "Balken",
   "visualsNebula": "Nebel",
   "stateNotifyChatChannel": "Nachrichten",
-  "stateNotifyChatChannelDesc": "Chatnachrichten und Jam-Einladungen"
+  "stateNotifyChatChannelDesc": "Chatnachrichten und Jam-Einladungen",
+  "carMadeForYou": "Für dich gemacht",
+  "carGenres": "Genres",
+  "carAllArtists": "Alle Künstler",
+  "carRadio": "Radio",
+  "carSignIn": "Melde dich auf dem Handy bei Pudim an, um im Auto zu hören",
+  "carNotFound": "Nichts gefunden für „{query}“",
+  "carServerDown": "Der Musikserver antwortet nicht"
 }

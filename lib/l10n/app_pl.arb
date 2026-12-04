@@ -619,5 +619,12 @@
   "visualsBars": "Słupki",
   "visualsNebula": "Mgławica",
   "stateNotifyChatChannel": "Wiadomości",
-  "stateNotifyChatChannelDesc": "Wiadomości na czacie i zaproszenia do Jam"
+  "stateNotifyChatChannelDesc": "Wiadomości na czacie i zaproszenia do Jam",
+  "carMadeForYou": "Stworzone dla ciebie",
+  "carGenres": "Gatunki",
+  "carAllArtists": "Wszyscy wykonawcy",
+  "carRadio": "Radio",
+  "carSignIn": "Zaloguj się do Pudim w telefonie, aby słuchać w samochodzie",
+  "carNotFound": "Nie znaleziono „{query}”",
+  "carServerDown": "Serwer muzyki nie odpowiada"
 }

@@ -33,6 +33,11 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- "Play X on Pudim" from Google Assistant on the phone (MainActivity hands it to the player). -->
+            <intent-filter>
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
         </activity>
         <!-- Push (chat, Jam invites): icon and channel of the notifications Firebase shows with the app closed. -->
         <meta-data android:name="com.google.firebase.messaging.default_notification_icon"

@@ -2293,4 +2293,27 @@ class L10nJa extends L10n {
 
   @override
   String get stateNotifyChatChannelDesc => 'チャットのメッセージとJamへの招待';
+
+  @override
+  String get carMadeForYou => 'あなたにおすすめ';
+
+  @override
+  String get carGenres => 'ジャンル';
+
+  @override
+  String get carAllArtists => 'すべてのアーティスト';
+
+  @override
+  String get carRadio => 'ラジオ';
+
+  @override
+  String get carSignIn => '車で聴くにはスマホでPudimにログインしてください';
+
+  @override
+  String carNotFound(String query) {
+    return '「$query」が見つかりません';
+  }
+
+  @override
+  String get carServerDown => '音楽サーバーが応答しません';
 }

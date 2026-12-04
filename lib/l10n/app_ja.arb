@@ -619,5 +619,12 @@
   "visualsBars": "バー",
   "visualsNebula": "星雲",
   "stateNotifyChatChannel": "メッセージ",
-  "stateNotifyChatChannelDesc": "チャットのメッセージとJamへの招待"
+  "stateNotifyChatChannelDesc": "チャットのメッセージとJamへの招待",
+  "carMadeForYou": "あなたにおすすめ",
+  "carGenres": "ジャンル",
+  "carAllArtists": "すべてのアーティスト",
+  "carRadio": "ラジオ",
+  "carSignIn": "車で聴くにはスマホでPudimにログインしてください",
+  "carNotFound": "「{query}」が見つかりません",
+  "carServerDown": "音楽サーバーが応答しません"
 }

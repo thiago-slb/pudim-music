@@ -619,5 +619,12 @@
   "visualsBars": "Полосы",
   "visualsNebula": "Туманность",
   "stateNotifyChatChannel": "Сообщения",
-  "stateNotifyChatChannelDesc": "Сообщения в чате и приглашения в Jam"
+  "stateNotifyChatChannelDesc": "Сообщения в чате и приглашения в Jam",
+  "carMadeForYou": "Создано для вас",
+  "carGenres": "Жанры",
+  "carAllArtists": "Все исполнители",
+  "carRadio": "Радио",
+  "carSignIn": "Войдите в Pudim на телефоне, чтобы слушать в машине",
+  "carNotFound": "Ничего не найдено по запросу «{query}»",
+  "carServerDown": "Музыкальный сервер не отвечает"
 }
