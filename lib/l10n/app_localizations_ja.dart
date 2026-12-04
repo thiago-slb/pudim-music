@@ -2369,4 +2369,58 @@ class L10nJa extends L10n {
 
   @override
   String get similarNotInLibrary => 'ライブラリにありません';
+
+  @override
+  String get queueRemoved => 'キューから削除しました';
+
+  @override
+  String get queueUndo => '元に戻す';
+
+  @override
+  String get queueClear => 'キューをクリア';
+
+  @override
+  String get queueClearQueued => 'クリア';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count曲をキューから削除しました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'キューをプレイリストとして保存';
+
+  @override
+  String queueSaved(String name) {
+    return 'キューを「$name」として保存しました';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'キューを「$name」として保存しました。ライブラリにない$count曲は除外されました',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => '開く';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateStringのキュー';
+  }
+
+  @override
+  String get queueDragHandle => 'ドラッグして並べ替え';
 }

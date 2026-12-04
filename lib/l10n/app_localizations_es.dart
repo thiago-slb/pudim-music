@@ -2417,4 +2417,62 @@ class L10nEs extends L10n {
 
   @override
   String get similarNotInLibrary => 'Fuera de tu biblioteca';
+
+  @override
+  String get queueRemoved => 'Quitada de la cola';
+
+  @override
+  String get queueUndo => 'Deshacer';
+
+  @override
+  String get queueClear => 'Vaciar cola';
+
+  @override
+  String get queueClearQueued => 'Vaciar';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count canciones quitadas de la cola',
+      one: '1 canción quitada de la cola',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Guardar cola como playlist';
+
+  @override
+  String queueSaved(String name) {
+    return 'Cola guardada como $name';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Cola guardada como $name. $count canciones que no están en tu biblioteca quedaron fuera',
+      one:
+          'Cola guardada como $name. 1 canción que no está en tu biblioteca quedó fuera',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Abrir';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Cola del $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Arrastra para reordenar';
 }

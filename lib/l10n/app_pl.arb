@@ -643,5 +643,16 @@
   "homeMixLike": "{name} i podobni artyści",
   "homeMixRadio": "Podobni artyści bez przerwy",
   "artistDiscoverSimilar": "Odkryj podobnych artystów",
-  "similarNotInLibrary": "Poza twoją biblioteką"
+  "similarNotInLibrary": "Poza twoją biblioteką",
+  "queueRemoved": "Usunięto z kolejki",
+  "queueUndo": "Cofnij",
+  "queueClear": "Wyczyść kolejkę",
+  "queueClearQueued": "Wyczyść",
+  "queueClearedCount": "{count, plural, one{Usunięto 1 utwór z kolejki} few{Usunięto {count} utwory z kolejki} many{Usunięto {count} utworów z kolejki} other{Usunięto {count} utworu z kolejki}}",
+  "queueSaveAsPlaylist": "Zapisz kolejkę jako playlistę",
+  "queueSaved": "Kolejka zapisana jako {name}",
+  "queueSavedPartial": "{count, plural, one{Kolejka zapisana jako {name}. Pominięto 1 utwór spoza biblioteki} few{Kolejka zapisana jako {name}. Pominięto {count} utwory spoza biblioteki} many{Kolejka zapisana jako {name}. Pominięto {count} utworów spoza biblioteki} other{Kolejka zapisana jako {name}. Pominięto {count} utworu spoza biblioteki}}",
+  "queueOpen": "Otwórz",
+  "queuePlaylistName": "Kolejka z {date}",
+  "queueDragHandle": "Przeciągnij, aby zmienić kolejność"
 }

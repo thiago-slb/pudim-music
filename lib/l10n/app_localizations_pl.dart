@@ -2443,4 +2443,67 @@ class L10nPl extends L10n {
 
   @override
   String get similarNotInLibrary => 'Poza twoją biblioteką';
+
+  @override
+  String get queueRemoved => 'Usunięto z kolejki';
+
+  @override
+  String get queueUndo => 'Cofnij';
+
+  @override
+  String get queueClear => 'Wyczyść kolejkę';
+
+  @override
+  String get queueClearQueued => 'Wyczyść';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Usunięto $count utworu z kolejki',
+      many: 'Usunięto $count utworów z kolejki',
+      few: 'Usunięto $count utwory z kolejki',
+      one: 'Usunięto 1 utwór z kolejki',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Zapisz kolejkę jako playlistę';
+
+  @override
+  String queueSaved(String name) {
+    return 'Kolejka zapisana jako $name';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Kolejka zapisana jako $name. Pominięto $count utworu spoza biblioteki',
+      many:
+          'Kolejka zapisana jako $name. Pominięto $count utworów spoza biblioteki',
+      few:
+          'Kolejka zapisana jako $name. Pominięto $count utwory spoza biblioteki',
+      one: 'Kolejka zapisana jako $name. Pominięto 1 utwór spoza biblioteki',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Otwórz';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Kolejka z $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Przeciągnij, aby zmienić kolejność';
 }

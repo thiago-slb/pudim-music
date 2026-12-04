@@ -643,5 +643,16 @@
   "homeMixLike": "{name}と似ているアーティスト",
   "homeMixRadio": "似ているアーティストをノンストップで",
   "artistDiscoverSimilar": "似ているアーティストを見つける",
-  "similarNotInLibrary": "ライブラリにありません"
+  "similarNotInLibrary": "ライブラリにありません",
+  "queueRemoved": "キューから削除しました",
+  "queueUndo": "元に戻す",
+  "queueClear": "キューをクリア",
+  "queueClearQueued": "クリア",
+  "queueClearedCount": "{count, plural, other{{count}曲をキューから削除しました}}",
+  "queueSaveAsPlaylist": "キューをプレイリストとして保存",
+  "queueSaved": "キューを「{name}」として保存しました",
+  "queueSavedPartial": "{count, plural, other{キューを「{name}」として保存しました。ライブラリにない{count}曲は除外されました}}",
+  "queueOpen": "開く",
+  "queuePlaylistName": "{date}のキュー",
+  "queueDragHandle": "ドラッグして並べ替え"
 }

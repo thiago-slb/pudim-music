@@ -2443,4 +2443,68 @@ class L10nRu extends L10n {
 
   @override
   String get similarNotInLibrary => 'Нет в вашей медиатеке';
+
+  @override
+  String get queueRemoved => 'Удалено из очереди';
+
+  @override
+  String get queueUndo => 'Отменить';
+
+  @override
+  String get queueClear => 'Очистить очередь';
+
+  @override
+  String get queueClearQueued => 'Очистить';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count трека удалено из очереди',
+      many: '$count треков удалено из очереди',
+      few: '$count трека удалено из очереди',
+      one: '$count трек удалён из очереди',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Сохранить очередь как плейлист';
+
+  @override
+  String queueSaved(String name) {
+    return 'Очередь сохранена как «$name»';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Очередь сохранена как «$name». $count трека не из медиатеки пропущено',
+      many:
+          'Очередь сохранена как «$name». $count треков не из медиатеки пропущено',
+      few:
+          'Очередь сохранена как «$name». $count трека не из медиатеки пропущено',
+      one:
+          'Очередь сохранена как «$name». $count трек не из медиатеки пропущен',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Открыть';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Очередь от $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Перетащите, чтобы изменить порядок';
 }

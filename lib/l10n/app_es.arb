@@ -643,5 +643,16 @@
   "homeMixLike": "{name} y artistas similares",
   "homeMixRadio": "Artistas similares, sin parar",
   "artistDiscoverSimilar": "Descubrir artistas similares",
-  "similarNotInLibrary": "Fuera de tu biblioteca"
+  "similarNotInLibrary": "Fuera de tu biblioteca",
+  "queueRemoved": "Quitada de la cola",
+  "queueUndo": "Deshacer",
+  "queueClear": "Vaciar cola",
+  "queueClearQueued": "Vaciar",
+  "queueClearedCount": "{count, plural, =1{1 canción quitada de la cola} other{{count} canciones quitadas de la cola}}",
+  "queueSaveAsPlaylist": "Guardar cola como playlist",
+  "queueSaved": "Cola guardada como {name}",
+  "queueSavedPartial": "{count, plural, =1{Cola guardada como {name}. 1 canción que no está en tu biblioteca quedó fuera} other{Cola guardada como {name}. {count} canciones que no están en tu biblioteca quedaron fuera}}",
+  "queueOpen": "Abrir",
+  "queuePlaylistName": "Cola del {date}",
+  "queueDragHandle": "Arrastra para reordenar"
 }

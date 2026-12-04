@@ -2406,4 +2406,61 @@ class L10nPt extends L10n {
 
   @override
   String get similarNotInLibrary => 'Fora da sua biblioteca';
+
+  @override
+  String get queueRemoved => 'Removida da fila';
+
+  @override
+  String get queueUndo => 'Desfazer';
+
+  @override
+  String get queueClear => 'Limpar fila';
+
+  @override
+  String get queueClearQueued => 'Limpar';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count músicas removidas da fila',
+      one: '1 música removida da fila',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Salvar fila como playlist';
+
+  @override
+  String queueSaved(String name) {
+    return 'Fila salva como $name';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Fila salva como $name. $count músicas fora da biblioteca ficaram de fora',
+      one: 'Fila salva como $name. 1 música fora da biblioteca ficou de fora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Abrir';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Fila de $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Arrastar para reordenar';
 }

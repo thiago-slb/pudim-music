@@ -2402,4 +2402,62 @@ class L10nTr extends L10n {
 
   @override
   String get similarNotInLibrary => 'Kitaplığında yok';
+
+  @override
+  String get queueRemoved => 'Sıradan kaldırıldı';
+
+  @override
+  String get queueUndo => 'Geri al';
+
+  @override
+  String get queueClear => 'Sırayı temizle';
+
+  @override
+  String get queueClearQueued => 'Temizle';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count şarkı sıradan kaldırıldı',
+      one: '1 şarkı sıradan kaldırıldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Sırayı çalma listesi olarak kaydet';
+
+  @override
+  String queueSaved(String name) {
+    return 'Sıra $name olarak kaydedildi';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Sıra $name olarak kaydedildi. Kitaplığında olmayan $count şarkı dahil edilmedi',
+      one:
+          'Sıra $name olarak kaydedildi. Kitaplığında olmayan 1 şarkı dahil edilmedi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Aç';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString sırası';
+  }
+
+  @override
+  String get queueDragHandle => 'Yeniden sıralamak için sürükle';
 }

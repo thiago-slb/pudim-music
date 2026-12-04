@@ -2417,4 +2417,62 @@ class L10nIt extends L10n {
 
   @override
   String get similarNotInLibrary => 'Non nella tua libreria';
+
+  @override
+  String get queueRemoved => 'Rimosso dalla coda';
+
+  @override
+  String get queueUndo => 'Annulla';
+
+  @override
+  String get queueClear => 'Svuota coda';
+
+  @override
+  String get queueClearQueued => 'Svuota';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count brani rimossi dalla coda',
+      one: '1 brano rimosso dalla coda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Salva coda come playlist';
+
+  @override
+  String queueSaved(String name) {
+    return 'Coda salvata come $name';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Coda salvata come $name. $count brani non presenti nella tua libreria sono stati esclusi',
+      one:
+          'Coda salvata come $name. 1 brano non presente nella tua libreria è stato escluso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Apri';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Coda del $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Trascina per riordinare';
 }

@@ -168,12 +168,18 @@ Future<void> addToPlaylistSheet(
 }
 
 /// Asks for the name and creates the playlist (with the tracks, if any); opens its page.
-Future<void> newPlaylistDialog(
+/// [initialName] comes filled in and selected (typing replaces it). With [open] false the page is
+/// not opened and nothing is shown on success: the caller gets the new playlist's (id, name).
+Future<(String, String)?> newPlaylistDialog(
   BuildContext context,
   WidgetRef ref, {
   List<Item> tracks = const [],
+  String initialName = '',
+  bool open = true,
 }) async {
-  final ctl = TextEditingController();
+  final ctl = TextEditingController(
+    text: initialName,
+  )..selection = TextSelection(baseOffset: 0, extentOffset: initialName.length);
   final name = await showDialog<String>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -197,23 +203,28 @@ Future<void> newPlaylistDialog(
       ],
     ),
   );
-  if (name == null || name.isEmpty || !context.mounted) return;
+  if (name == null || name.isEmpty || !context.mounted) return null;
   try {
     final ids = [
       for (final t in tracks)
         if (!t.isCatalog && !t.isPodcast) t.id,
     ];
-    final pid = await ref.read(apiProvider).createPlaylist(name, ids);
+    final api = ref.read(apiProvider);
+    // Long lists (a whole queue) go in batches: the first ones create it, the rest are added.
+    final pid = await api.createPlaylist(name, ids.take(200).toList());
+    if (ids.length > 200) await api.addToPlaylist(pid, ids.sublist(200));
     if (ids.isNotEmpty) {
       ref.read(catalogProvider).collabAdded(pid, ids).catchError((_) {});
     }
     ref.invalidate(libraryProvider);
-    if (context.mounted) {
+    if (open && context.mounted) {
       toast(context, context.l10n.playlistCreated(name));
       context.go('/playlist/$pid');
     }
+    return (pid, name);
   } catch (e) {
     if (context.mounted) toast(context, _err(e));
+    return null;
   }
 }
 

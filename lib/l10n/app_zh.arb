@@ -643,5 +643,16 @@
   "homeMixLike": "{name}和相似艺人",
   "homeMixRadio": "相似艺人，不间断",
   "artistDiscoverSimilar": "发现相似艺人",
-  "similarNotInLibrary": "不在你的资料库中"
+  "similarNotInLibrary": "不在你的资料库中",
+  "queueRemoved": "已从播放队列中移除",
+  "queueUndo": "撤销",
+  "queueClear": "清空播放队列",
+  "queueClearQueued": "清空",
+  "queueClearedCount": "{count, plural, other{已从播放队列中移除 {count} 首歌曲}}",
+  "queueSaveAsPlaylist": "将播放队列保存为歌单",
+  "queueSaved": "播放队列已保存为“{name}”",
+  "queueSavedPartial": "{count, plural, other{播放队列已保存为“{name}”。{count} 首不在资料库中的歌曲未包含在内}}",
+  "queueOpen": "打开",
+  "queuePlaylistName": "{date} 的播放队列",
+  "queueDragHandle": "拖动以重新排序"
 }

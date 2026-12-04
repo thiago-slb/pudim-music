@@ -70,8 +70,9 @@ QueueEditResult moveInQueue(
   final p = to.clamp(st.index + 1, n - 1);
   final boundary = st.index + 1 + mLeft;
   final nowManual = p < boundary || (p == boundary && (manual ?? wasManual));
-  if (p == from && nowManual == wasManual)
+  if (p == from && nowManual == wasManual) {
     return QueueEditResult(st, unshuffled);
+  }
   final q = List<Item>.of(st.queue);
   final t = q.removeAt(from);
   q.insert(p, t);

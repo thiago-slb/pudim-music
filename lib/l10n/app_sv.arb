@@ -643,5 +643,16 @@
   "homeMixLike": "{name} och liknande artister",
   "homeMixRadio": "Liknande artister, nonstop",
   "artistDiscoverSimilar": "Upptäck liknande artister",
-  "similarNotInLibrary": "Inte i ditt bibliotek"
+  "similarNotInLibrary": "Inte i ditt bibliotek",
+  "queueRemoved": "Borttagen från kön",
+  "queueUndo": "Ångra",
+  "queueClear": "Rensa kön",
+  "queueClearQueued": "Rensa",
+  "queueClearedCount": "{count, plural, =1{1 låt borttagen från kön} other{{count} låtar borttagna från kön}}",
+  "queueSaveAsPlaylist": "Spara kön som spellista",
+  "queueSaved": "Kön sparad som {name}",
+  "queueSavedPartial": "{count, plural, =1{Kön sparad som {name}. 1 låt som inte finns i ditt bibliotek utelämnades} other{Kön sparad som {name}. {count} låtar som inte finns i ditt bibliotek utelämnades}}",
+  "queueOpen": "Öppna",
+  "queuePlaylistName": "Kö från {date}",
+  "queueDragHandle": "Dra för att ändra ordning"
 }

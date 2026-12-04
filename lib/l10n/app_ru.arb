@@ -643,5 +643,16 @@
   "homeMixLike": "{name} и похожие исполнители",
   "homeMixRadio": "Похожие исполнители без остановки",
   "artistDiscoverSimilar": "Откройте похожих исполнителей",
-  "similarNotInLibrary": "Нет в вашей медиатеке"
+  "similarNotInLibrary": "Нет в вашей медиатеке",
+  "queueRemoved": "Удалено из очереди",
+  "queueUndo": "Отменить",
+  "queueClear": "Очистить очередь",
+  "queueClearQueued": "Очистить",
+  "queueClearedCount": "{count, plural, one{{count} трек удалён из очереди} few{{count} трека удалено из очереди} many{{count} треков удалено из очереди} other{{count} трека удалено из очереди}}",
+  "queueSaveAsPlaylist": "Сохранить очередь как плейлист",
+  "queueSaved": "Очередь сохранена как «{name}»",
+  "queueSavedPartial": "{count, plural, one{Очередь сохранена как «{name}». {count} трек не из медиатеки пропущен} few{Очередь сохранена как «{name}». {count} трека не из медиатеки пропущено} many{Очередь сохранена как «{name}». {count} треков не из медиатеки пропущено} other{Очередь сохранена как «{name}». {count} трека не из медиатеки пропущено}}",
+  "queueOpen": "Открыть",
+  "queuePlaylistName": "Очередь от {date}",
+  "queueDragHandle": "Перетащите, чтобы изменить порядок"
 }

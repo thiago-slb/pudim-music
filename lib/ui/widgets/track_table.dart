@@ -185,6 +185,10 @@ class TrackRow extends ConsumerStatefulWidget {
   final int? queueIndex;
   final String? playlistId;
   final String? addedBy;
+
+  /// Phone queue: handle that drags the row (shown at the end). Long press then drags too
+  /// (the list's own listener), so it no longer opens the menu; the "⋯" button still does.
+  final Widget? dragHandle;
   const TrackRow({
     super.key,
     required this.track,
@@ -196,6 +200,7 @@ class TrackRow extends ConsumerStatefulWidget {
     this.queueIndex,
     this.playlistId,
     this.addedBy,
+    this.dragHandle,
   });
 
   @override
@@ -409,7 +414,7 @@ class _TrackRowState extends ConsumerState<TrackRow> {
         onTap: isCurrent
             ? () => ref.read(playerProvider.notifier).togglePlay()
             : widget.onPlay,
-        onLongPress: menu,
+        onLongPress: widget.dragHandle == null ? menu : null,
         child: Container(
           height: 30,
           color: isCurrent ? Pm.accent.withValues(alpha: 0.15) : null,
@@ -426,6 +431,7 @@ class _TrackRowState extends ConsumerState<TrackRow> {
               ),
               const SizedBox(width: 8),
               Text(time, style: TextStyle(color: color, fontSize: 13)),
+              ?widget.dragHandle,
             ],
           ),
         ),
@@ -435,7 +441,7 @@ class _TrackRowState extends ConsumerState<TrackRow> {
       onTap: isCurrent
           ? () => ref.read(playerProvider.notifier).togglePlay()
           : widget.onPlay,
-      onLongPress: menu,
+      onLongPress: widget.dragHandle == null ? menu : null,
       child: Container(
         height: 44,
         padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -500,6 +506,7 @@ class _TrackRowState extends ConsumerState<TrackRow> {
                 child: Icon(Icons.more_vert, color: Pm.muted, size: 18),
               ),
             ),
+            ?widget.dragHandle,
           ],
         ),
       ),
@@ -515,14 +522,16 @@ class _TrackRowState extends ConsumerState<TrackRow> {
       onTap: isCurrent
           ? () => ref.read(playerProvider.notifier).togglePlay()
           : widget.onPlay,
-      onLongPress: () => showItemMenu(
-        context,
-        ref,
-        t,
-        Offset.zero,
-        queueIndex: widget.queueIndex,
-        playlistId: widget.playlistId,
-      ),
+      onLongPress: widget.dragHandle != null
+          ? null
+          : () => showItemMenu(
+              context,
+              ref,
+              t,
+              Offset.zero,
+              queueIndex: widget.queueIndex,
+              playlistId: widget.playlistId,
+            ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         child: Row(
@@ -604,6 +613,7 @@ class _TrackRowState extends ConsumerState<TrackRow> {
                 playlistId: widget.playlistId,
               ),
             ),
+            ?widget.dragHandle,
           ],
         ),
       ),

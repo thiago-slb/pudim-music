@@ -1625,5 +1625,48 @@
         "type": "String"
       }
     }
-  }
+  },
+  "queueRemoved": "Removida da fila",
+  "queueUndo": "Desfazer",
+  "queueClear": "Limpar fila",
+  "queueClearQueued": "Limpar",
+  "queueClearedCount": "{count, plural, =1{1 música removida da fila} other{{count} músicas removidas da fila}}",
+  "@queueClearedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueSaveAsPlaylist": "Salvar fila como playlist",
+  "queueSaved": "Fila salva como {name}",
+  "@queueSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "queueSavedPartial": "{count, plural, =1{Fila salva como {name}. 1 música fora da biblioteca ficou de fora} other{Fila salva como {name}. {count} músicas fora da biblioteca ficaram de fora}}",
+  "@queueSavedPartial": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOpen": "Abrir",
+  "queuePlaylistName": "Fila de {date}",
+  "@queuePlaylistName": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "queueDragHandle": "Arrastar para reordenar"
 }

@@ -643,5 +643,16 @@
   "homeMixLike": "{name} and similar artists",
   "homeMixRadio": "Similar artists, non-stop",
   "artistDiscoverSimilar": "Discover similar artists",
-  "similarNotInLibrary": "Not in your library"
+  "similarNotInLibrary": "Not in your library",
+  "queueRemoved": "Removed from queue",
+  "queueUndo": "Undo",
+  "queueClear": "Clear queue",
+  "queueClearQueued": "Clear",
+  "queueClearedCount": "{count, plural, =1{1 song removed from the queue} other{{count} songs removed from the queue}}",
+  "queueSaveAsPlaylist": "Save queue as playlist",
+  "queueSaved": "Queue saved as {name}",
+  "queueSavedPartial": "{count, plural, =1{Queue saved as {name}. 1 song not in your library was left out} other{Queue saved as {name}. {count} songs not in your library were left out}}",
+  "queueOpen": "Open",
+  "queuePlaylistName": "Queue from {date}",
+  "queueDragHandle": "Drag to reorder"
 }

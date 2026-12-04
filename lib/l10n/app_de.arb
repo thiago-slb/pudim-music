@@ -643,5 +643,16 @@
   "homeMixLike": "{name} und ähnliche Künstler",
   "homeMixRadio": "Ähnliche Künstler, nonstop",
   "artistDiscoverSimilar": "Ähnliche Künstler entdecken",
-  "similarNotInLibrary": "Nicht in deiner Bibliothek"
+  "similarNotInLibrary": "Nicht in deiner Bibliothek",
+  "queueRemoved": "Aus der Warteschlange entfernt",
+  "queueUndo": "Rückgängig",
+  "queueClear": "Warteschlange leeren",
+  "queueClearQueued": "Leeren",
+  "queueClearedCount": "{count, plural, =1{1 Song aus der Warteschlange entfernt} other{{count} Songs aus der Warteschlange entfernt}}",
+  "queueSaveAsPlaylist": "Warteschlange als Playlist speichern",
+  "queueSaved": "Warteschlange als {name} gespeichert",
+  "queueSavedPartial": "{count, plural, =1{Warteschlange als {name} gespeichert. 1 Song, der nicht in deiner Mediathek ist, wurde ausgelassen} other{Warteschlange als {name} gespeichert. {count} Songs, die nicht in deiner Mediathek sind, wurden ausgelassen}}",
+  "queueOpen": "Öffnen",
+  "queuePlaylistName": "Warteschlange vom {date}",
+  "queueDragHandle": "Zum Neuordnen ziehen"
 }

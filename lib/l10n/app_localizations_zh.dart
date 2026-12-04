@@ -2345,4 +2345,58 @@ class L10nZh extends L10n {
 
   @override
   String get similarNotInLibrary => '不在你的资料库中';
+
+  @override
+  String get queueRemoved => '已从播放队列中移除';
+
+  @override
+  String get queueUndo => '撤销';
+
+  @override
+  String get queueClear => '清空播放队列';
+
+  @override
+  String get queueClearQueued => '清空';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已从播放队列中移除 $count 首歌曲',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => '将播放队列保存为歌单';
+
+  @override
+  String queueSaved(String name) {
+    return '播放队列已保存为“$name”';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '播放队列已保存为“$name”。$count 首不在资料库中的歌曲未包含在内',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => '打开';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString 的播放队列';
+  }
+
+  @override
+  String get queueDragHandle => '拖动以重新排序';
 }

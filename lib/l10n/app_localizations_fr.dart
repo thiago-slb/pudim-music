@@ -2421,4 +2421,63 @@ class L10nFr extends L10n {
 
   @override
   String get similarNotInLibrary => 'Absent de votre bibliothèque';
+
+  @override
+  String get queueRemoved => 'Retiré de la file d\'attente';
+
+  @override
+  String get queueUndo => 'Annuler';
+
+  @override
+  String get queueClear => 'Vider la file d\'attente';
+
+  @override
+  String get queueClearQueued => 'Vider';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres retirés de la file d\'attente',
+      one: '1 titre retiré de la file d\'attente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist =>
+      'Enregistrer la file d\'attente comme playlist';
+
+  @override
+  String queueSaved(String name) {
+    return 'File d\'attente enregistrée sous $name';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'File d\'attente enregistrée sous $name. $count titres absents de votre bibliothèque ont été ignorés',
+      one:
+          'File d\'attente enregistrée sous $name. 1 titre absent de votre bibliothèque a été ignoré',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Ouvrir';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'File d\'attente du $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Faire glisser pour réorganiser';
 }

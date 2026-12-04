@@ -2418,4 +2418,62 @@ class L10nNl extends L10n {
 
   @override
   String get similarNotInLibrary => 'Niet in je bibliotheek';
+
+  @override
+  String get queueRemoved => 'Uit de wachtrij verwijderd';
+
+  @override
+  String get queueUndo => 'Ongedaan maken';
+
+  @override
+  String get queueClear => 'Wachtrij wissen';
+
+  @override
+  String get queueClearQueued => 'Wissen';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nummers uit de wachtrij verwijderd',
+      one: '1 nummer uit de wachtrij verwijderd',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Wachtrij opslaan als playlist';
+
+  @override
+  String queueSaved(String name) {
+    return 'Wachtrij opgeslagen als $name';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Wachtrij opgeslagen als $name. $count nummers die niet in je bibliotheek staan, zijn weggelaten',
+      one:
+          'Wachtrij opgeslagen als $name. 1 nummer dat niet in je bibliotheek staat, is weggelaten',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Openen';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Wachtrij van $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Sleep om te herschikken';
 }

@@ -2372,4 +2372,58 @@ class L10nKo extends L10n {
 
   @override
   String get similarNotInLibrary => '보관함에 없음';
+
+  @override
+  String get queueRemoved => '대기열에서 삭제됨';
+
+  @override
+  String get queueUndo => '실행 취소';
+
+  @override
+  String get queueClear => '대기열 지우기';
+
+  @override
+  String get queueClearQueued => '지우기';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '대기열에서 $count곡 삭제됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => '대기열을 플레이리스트로 저장';
+
+  @override
+  String queueSaved(String name) {
+    return '대기열을 $name(으)로 저장함';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '대기열을 $name(으)로 저장함. 보관함에 없는 $count곡은 제외됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => '열기';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString 대기열';
+  }
+
+  @override
+  String get queueDragHandle => '드래그하여 순서 변경';
 }
