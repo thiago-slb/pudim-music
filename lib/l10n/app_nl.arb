@@ -619,5 +619,12 @@
   "visualsBars": "Balken",
   "visualsNebula": "Nevel",
   "stateNotifyChatChannel": "Berichten",
-  "stateNotifyChatChannelDesc": "Chatberichten en Jam-uitnodigingen"
+  "stateNotifyChatChannelDesc": "Chatberichten en Jam-uitnodigingen",
+  "carMadeForYou": "Voor jou gemaakt",
+  "carGenres": "Genres",
+  "carAllArtists": "Alle artiesten",
+  "carRadio": "Radio",
+  "carSignIn": "Log op je telefoon in bij Pudim om in de auto te luisteren",
+  "carNotFound": "Niets gevonden voor \"{query}\"",
+  "carServerDown": "De muziekserver reageert niet"
 }

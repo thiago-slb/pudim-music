@@ -619,5 +619,12 @@
   "visualsBars": "막대",
   "visualsNebula": "성운",
   "stateNotifyChatChannel": "메시지",
-  "stateNotifyChatChannelDesc": "채팅 메시지와 Jam 초대"
+  "stateNotifyChatChannelDesc": "채팅 메시지와 Jam 초대",
+  "carMadeForYou": "나를 위한 추천",
+  "carGenres": "장르",
+  "carAllArtists": "모든 아티스트",
+  "carRadio": "라디오",
+  "carSignIn": "차에서 들으려면 휴대폰에서 Pudim에 로그인하세요",
+  "carNotFound": "\"{query}\"을(를) 찾을 수 없습니다",
+  "carServerDown": "음악 서버가 응답하지 않습니다"
 }

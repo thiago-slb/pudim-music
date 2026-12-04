@@ -2296,4 +2296,27 @@ class L10nKo extends L10n {
 
   @override
   String get stateNotifyChatChannelDesc => '채팅 메시지와 Jam 초대';
+
+  @override
+  String get carMadeForYou => '나를 위한 추천';
+
+  @override
+  String get carGenres => '장르';
+
+  @override
+  String get carAllArtists => '모든 아티스트';
+
+  @override
+  String get carRadio => '라디오';
+
+  @override
+  String get carSignIn => '차에서 들으려면 휴대폰에서 Pudim에 로그인하세요';
+
+  @override
+  String carNotFound(String query) {
+    return '\"$query\"을(를) 찾을 수 없습니다';
+  }
+
+  @override
+  String get carServerDown => '음악 서버가 응답하지 않습니다';
 }

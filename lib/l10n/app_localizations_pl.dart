@@ -2364,4 +2364,28 @@ class L10nPl extends L10n {
   @override
   String get stateNotifyChatChannelDesc =>
       'Wiadomości na czacie i zaproszenia do Jam';
+
+  @override
+  String get carMadeForYou => 'Stworzone dla ciebie';
+
+  @override
+  String get carGenres => 'Gatunki';
+
+  @override
+  String get carAllArtists => 'Wszyscy wykonawcy';
+
+  @override
+  String get carRadio => 'Radio';
+
+  @override
+  String get carSignIn =>
+      'Zaloguj się do Pudim w telefonie, aby słuchać w samochodzie';
+
+  @override
+  String carNotFound(String query) {
+    return 'Nie znaleziono „$query”';
+  }
+
+  @override
+  String get carServerDown => 'Serwer muzyki nie odpowiada';
 }

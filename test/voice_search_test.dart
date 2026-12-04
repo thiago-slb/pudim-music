@@ -155,4 +155,123 @@ void main() {
       expect(splitBy('Dream Theater'), isNull);
     });
   });
+
+  group('parseIntent', () {
+    VoiceIntentKind k(String q) => parseIntent(q).kind;
+
+    test('generic requests resume', () {
+      for (final q in [
+        '',
+        'music',
+        'some music',
+        'play music on Pudim',
+        'música',
+        'toca uma música',
+      ]) {
+        expect(k(q), VoiceIntentKind.resume, reason: q);
+      }
+    });
+
+    test('liked songs, in English and Portuguese', () {
+      for (final q in [
+        'my liked songs',
+        'my favorites',
+        'Músicas curtidas',
+        'minhas favoritas',
+      ]) {
+        expect(k(q), VoiceIntentKind.liked, reason: q);
+      }
+    });
+
+    test('new releases and made-for-me', () {
+      expect(k('new music'), VoiceIntentKind.newReleases);
+      expect(k('lançamentos'), VoiceIntentKind.newReleases);
+      expect(k('Radar de Novidades'), VoiceIntentKind.newReleases);
+      expect(k('my mix'), VoiceIntentKind.madeForMe);
+      expect(k('feito para mim'), VoiceIntentKind.madeForMe);
+      expect(k('descobertas da semana'), VoiceIntentKind.madeForMe);
+    });
+
+    test('radio / something like X', () {
+      for (final (q, term) in [
+        ('something like Dream Theater', 'dream theater'),
+        ('Dream Theater radio', 'dream theater'),
+        ('rádio de Caetano Veloso', 'caetano veloso'),
+        ('algo parecido com Djavan', 'djavan'),
+        ('songs similar to Metropolis', 'metropolis'),
+      ]) {
+        final i = parseIntent(q);
+        expect(i.kind, VoiceIntentKind.radio, reason: q);
+        expect(i.term, term, reason: q);
+      }
+    });
+
+    test('shuffle X', () {
+      final i = parseIntent('shuffle Dream Theater');
+      expect(i.kind, VoiceIntentKind.shuffle);
+      expect(i.term, 'dream theater');
+      expect(parseIntent('Pink Floyd on shuffle').term, 'pink floyd');
+      expect(k('aleatório Djavan'), VoiceIntentKind.shuffle);
+      expect(k('shuffle my liked songs'), VoiceIntentKind.liked);
+    });
+
+    test('playlist X', () {
+      final i = parseIntent('my playlist Road Trip');
+      expect(i.kind, VoiceIntentKind.playlist);
+      expect(i.term, 'road trip');
+      expect(parseIntent('minha playlist de viagem').term, 'viagem');
+      expect(parseIntent('road trip playlist').term, 'road trip');
+    });
+
+    test('years and decades', () {
+      expect(parseIntent('music from the 90s').years.first, 1990);
+      expect(parseIntent('music from the 90s').years.length, 10);
+      expect(parseIntent('eighties').years.first, 1980);
+      expect(parseIntent('músicas dos anos 2000').years.first, 2000);
+      expect(parseIntent('anos 70').years.last, 1979);
+      expect(parseIntent('songs from 1999').years, [1999]);
+    });
+
+    test('moods map to genres', () {
+      final i = parseIntent('relaxing music');
+      expect(i.kind, VoiceIntentKind.mood);
+      expect(i.genres, contains('Chill'));
+      expect(k('música relaxante'), VoiceIntentKind.mood);
+      expect(k('something for a party'), VoiceIntentKind.mood);
+    });
+
+    test('names and genres stay a search, without the filler words', () {
+      final i = parseIntent('play Dream Theater on Pudim');
+      expect(i.kind, VoiceIntentKind.search);
+      expect(i.term, 'dream theater');
+      expect(parseIntent('some rock music').term, 'rock');
+      expect(parseIntent('Beyoncé').term, 'beyonce');
+    });
+  });
+
+  test('VoiceRequest reads the genre focus', () {
+    final r = VoiceRequest.parse('jazz', {
+      'android.intent.extra.focus': 'vnd.android.cursor.item/genre',
+      'android.intent.extra.genre': 'Jazz',
+    });
+    expect(r.focus, VoiceFocus.genre);
+    expect(r.term, 'Jazz');
+  });
+
+  test('madeForYouOf keeps the Home order and skips other playlists', () {
+    final pls = [
+      for (final n in [
+        'Road trip',
+        'Radar de Novidades',
+        'daylist · cowpunk',
+        'Descobertas da semana',
+      ])
+        _it(n, ItemKind.playlist),
+    ];
+    expect(madeForYouOf(pls).map((p) => p.name), [
+      'daylist · cowpunk',
+      'Descobertas da semana',
+      'Radar de Novidades',
+    ]);
+  });
 }

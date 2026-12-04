@@ -2269,4 +2269,27 @@ class L10nZh extends L10n {
 
   @override
   String get stateNotifyChatChannelDesc => '聊天消息和 Jam 邀请';
+
+  @override
+  String get carMadeForYou => '为你推荐';
+
+  @override
+  String get carGenres => '流派';
+
+  @override
+  String get carAllArtists => '所有艺人';
+
+  @override
+  String get carRadio => '电台';
+
+  @override
+  String get carSignIn => '请在手机上登录 Pudim 以在车上收听';
+
+  @override
+  String carNotFound(String query) {
+    return '找不到“$query”';
+  }
+
+  @override
+  String get carServerDown => '音乐服务器没有响应';
 }

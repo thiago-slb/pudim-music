@@ -2324,4 +2324,28 @@ class L10nTr extends L10n {
 
   @override
   String get stateNotifyChatChannelDesc => 'Sohbet mesajları ve Jam davetleri';
+
+  @override
+  String get carMadeForYou => 'Senin için';
+
+  @override
+  String get carGenres => 'Türler';
+
+  @override
+  String get carAllArtists => 'Tüm sanatçılar';
+
+  @override
+  String get carRadio => 'Radyo';
+
+  @override
+  String get carSignIn =>
+      'Arabada dinlemek için telefonunda Pudim\'e giriş yap';
+
+  @override
+  String carNotFound(String query) {
+    return '\"$query\" bulunamadı';
+  }
+
+  @override
+  String get carServerDown => 'Müzik sunucusu yanıt vermedi';
 }

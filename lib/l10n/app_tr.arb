@@ -619,5 +619,12 @@
   "visualsBars": "Çubuklar",
   "visualsNebula": "Bulutsu",
   "stateNotifyChatChannel": "Mesajlar",
-  "stateNotifyChatChannelDesc": "Sohbet mesajları ve Jam davetleri"
+  "stateNotifyChatChannelDesc": "Sohbet mesajları ve Jam davetleri",
+  "carMadeForYou": "Senin için",
+  "carGenres": "Türler",
+  "carAllArtists": "Tüm sanatçılar",
+  "carRadio": "Radyo",
+  "carSignIn": "Arabada dinlemek için telefonunda Pudim'e giriş yap",
+  "carNotFound": "\"{query}\" bulunamadı",
+  "carServerDown": "Müzik sunucusu yanıt vermedi"
 }

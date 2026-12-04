@@ -2332,4 +2332,28 @@ class L10nSv extends L10n {
   @override
   String get stateNotifyChatChannelDesc =>
       'Chattmeddelanden och Jam-inbjudningar';
+
+  @override
+  String get carMadeForYou => 'Skapat för dig';
+
+  @override
+  String get carGenres => 'Genrer';
+
+  @override
+  String get carAllArtists => 'Alla artister';
+
+  @override
+  String get carRadio => 'Radio';
+
+  @override
+  String get carSignIn =>
+      'Logga in i Pudim på telefonen för att lyssna i bilen';
+
+  @override
+  String carNotFound(String query) {
+    return 'Hittade inget för ”$query”';
+  }
+
+  @override
+  String get carServerDown => 'Musikservern svarar inte';
 }

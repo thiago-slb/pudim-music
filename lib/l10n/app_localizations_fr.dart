@@ -2342,4 +2342,28 @@ class L10nFr extends L10n {
   @override
   String get stateNotifyChatChannelDesc =>
       'Messages du chat et invitations à une Jam';
+
+  @override
+  String get carMadeForYou => 'Conçu pour toi';
+
+  @override
+  String get carGenres => 'Genres';
+
+  @override
+  String get carAllArtists => 'Tous les artistes';
+
+  @override
+  String get carRadio => 'Radio';
+
+  @override
+  String get carSignIn =>
+      'Connecte-toi à Pudim sur ton téléphone pour écouter en voiture';
+
+  @override
+  String carNotFound(String query) {
+    return 'Aucun résultat pour « $query »';
+  }
+
+  @override
+  String get carServerDown => 'Le serveur de musique ne répond pas';
 }

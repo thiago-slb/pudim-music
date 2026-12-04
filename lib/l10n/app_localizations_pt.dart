@@ -2328,4 +2328,27 @@ class L10nPt extends L10n {
 
   @override
   String get stateNotifyChatChannelDesc => 'Mensagens e convites para Jam';
+
+  @override
+  String get carMadeForYou => 'Feito para você';
+
+  @override
+  String get carGenres => 'Gêneros';
+
+  @override
+  String get carAllArtists => 'Todos os artistas';
+
+  @override
+  String get carRadio => 'Rádio';
+
+  @override
+  String get carSignIn => 'Entre no Pudim pelo celular para ouvir no carro';
+
+  @override
+  String carNotFound(String query) {
+    return 'Nada encontrado para \"$query\"';
+  }
+
+  @override
+  String get carServerDown => 'O servidor de música não respondeu';
 }

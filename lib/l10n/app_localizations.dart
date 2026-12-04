@@ -3842,6 +3842,48 @@ abstract class L10n {
   /// In pt, this message translates to:
   /// **'Mensagens e convites para Jam'**
   String get stateNotifyChatChannelDesc;
+
+  /// No description provided for @carMadeForYou.
+  ///
+  /// In pt, this message translates to:
+  /// **'Feito para você'**
+  String get carMadeForYou;
+
+  /// No description provided for @carGenres.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gêneros'**
+  String get carGenres;
+
+  /// No description provided for @carAllArtists.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos os artistas'**
+  String get carAllArtists;
+
+  /// No description provided for @carRadio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rádio'**
+  String get carRadio;
+
+  /// No description provided for @carSignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre no Pudim pelo celular para ouvir no carro'**
+  String get carSignIn;
+
+  /// No description provided for @carNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada encontrado para \"{query}\"'**
+  String carNotFound(String query);
+
+  /// No description provided for @carServerDown.
+  ///
+  /// In pt, this message translates to:
+  /// **'O servidor de música não respondeu'**
+  String get carServerDown;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

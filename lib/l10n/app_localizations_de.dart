@@ -2342,4 +2342,28 @@ class L10nDe extends L10n {
   @override
   String get stateNotifyChatChannelDesc =>
       'Chatnachrichten und Jam-Einladungen';
+
+  @override
+  String get carMadeForYou => 'Für dich gemacht';
+
+  @override
+  String get carGenres => 'Genres';
+
+  @override
+  String get carAllArtists => 'Alle Künstler';
+
+  @override
+  String get carRadio => 'Radio';
+
+  @override
+  String get carSignIn =>
+      'Melde dich auf dem Handy bei Pudim an, um im Auto zu hören';
+
+  @override
+  String carNotFound(String query) {
+    return 'Nichts gefunden für „$query“';
+  }
+
+  @override
+  String get carServerDown => 'Der Musikserver antwortet nicht';
 }
