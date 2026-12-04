@@ -3,6 +3,11 @@
 Build numbers are the `appBuild` in `lib/version.dart` (the Android `versionCode`). Builds are
 published to the extras server and installed by the in-app updater; see [docs/updates.md](docs/updates.md).
 
+## Build 40
+- Home: tapping a card in "Recommended radios" opens the radio's page (its songs, the play button, shuffle and the
+  usual menus) instead of starting it right away, like every other card. The play button on the card still plays
+  it directly, and the page shows the same songs that play.
+
 ## Build 39
 - Faster start: LAN and remote addresses are probed at the same time and the first one that answers is used; with no
   network the app opens offline right away. Home and Your Library open from the device's copy and refresh in the

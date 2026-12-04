@@ -12,6 +12,7 @@ import 'features/lyrics/lyrics_page.dart';
 import 'ui/widgets/scroll_memory.dart';
 import 'features/catalog/album_picker_page.dart';
 import 'features/playlist/playlist_page.dart';
+import 'features/playlist/radio_page.dart';
 import 'features/recap/recap_page.dart';
 import 'features/search/search_page.dart';
 import 'features/settings/settings_page.dart';
@@ -127,6 +128,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                 s,
               );
             },
+          ),
+          GoRoute(
+            path: '/radio/:id',
+            pageBuilder: (_, s) => page(
+              RadioPage(
+                s.pathParameters['id']!,
+                s.uri.queryParameters['name'] ?? '',
+              ),
+              s,
+            ),
           ),
           GoRoute(
             path: '/collection/tracks',
