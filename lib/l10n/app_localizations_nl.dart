@@ -2418,4 +2418,75 @@ class L10nNl extends L10n {
 
   @override
   String get similarNotInLibrary => 'Niet in je bibliotheek';
+
+  @override
+  String get fxTitle => 'Effecten';
+
+  @override
+  String get fxFollowMusic => 'Muziek volgen';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Analyseert elk nummer op dit apparaat om de effecten op de beat te laten lopen. Gedownloade nummers worden uit het bestand gelezen; andere gebruiken een lichte kopie (ongeveer 2 MB).';
+
+  @override
+  String get fxLiveAudio => 'Live-audio';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Reageert in realtime op het geluid dat Pudim afspeelt. Android noemt dit microfoontoestemming, maar Pudim leest alleen zijn eigen geluid: er wordt niets opgenomen of verstuurd.';
+
+  @override
+  String get fxStatusBeat => 'Gesynchroniseerd op de beat';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Gesynchroniseerd op de beat ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Volgt de live-audio';
+
+  @override
+  String get fxStatusAnalyzing => 'Nummer analyseren…';
+
+  @override
+  String get fxStatusTempo => 'Geschat tempo';
+
+  @override
+  String get fxLimitCasting =>
+      'Casten naar een ander apparaat: de effecten volgen een geschat tempo.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Batterijbesparing staat aan: geen analyse, lichtere effecten.';
+
+  @override
+  String get fxLimitUnsupported =>
+      'Dit nummer kan hier niet worden geanalyseerd.';
+
+  @override
+  String get fxLimitFailed => 'Kon dit nummer niet analyseren.';
+
+  @override
+  String get fxLimitLive =>
+      'Live-audio is nu niet beschikbaar; de analyse van het nummer wordt gebruikt.';
+
+  @override
+  String get fxCalm =>
+      'Beweging beperken staat aan: de effecten blijven rustig.';
+
+  @override
+  String get fxLiveDenied =>
+      'Zonder de toestemming gebruiken de effecten de analyse van het nummer.';
+
+  @override
+  String get fxLiveBlocked =>
+      'De toestemming is geblokkeerd. Je kunt die toestaan in de systeeminstellingen.';
+
+  @override
+  String get fxOpenSettings => 'Instellingen openen';
+
+  @override
+  String get lyricsBackToCurrent => 'Terug naar huidige regel';
 }

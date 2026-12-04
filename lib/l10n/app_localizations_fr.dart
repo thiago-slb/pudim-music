@@ -2421,4 +2421,74 @@ class L10nFr extends L10n {
 
   @override
   String get similarNotInLibrary => 'Absent de votre bibliothèque';
+
+  @override
+  String get fxTitle => 'Effets';
+
+  @override
+  String get fxFollowMusic => 'Suivre la musique';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Analyse chaque morceau sur cet appareil pour caler les effets sur le rythme. Les morceaux téléchargés sont lus depuis le fichier ; les autres utilisent une copie légère (environ 2 Mo).';
+
+  @override
+  String get fxLiveAudio => 'Audio en direct';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Réagit en temps réel au son joué par Pudim. Android appelle cela l’autorisation du micro, mais Pudim ne lit que son propre son : rien n’est enregistré ni envoyé.';
+
+  @override
+  String get fxStatusBeat => 'Synchronisé sur le rythme';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Synchronisé sur le rythme ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Suit l’audio en direct';
+
+  @override
+  String get fxStatusAnalyzing => 'Analyse du morceau…';
+
+  @override
+  String get fxStatusTempo => 'Tempo estimé';
+
+  @override
+  String get fxLimitCasting =>
+      'Diffusion vers un autre appareil : les effets suivent un tempo estimé.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Économiseur de batterie activé : pas d’analyse et des effets plus légers.';
+
+  @override
+  String get fxLimitUnsupported => 'Ce titre ne peut pas être analysé ici.';
+
+  @override
+  String get fxLimitFailed => 'Impossible d’analyser ce morceau.';
+
+  @override
+  String get fxLimitLive =>
+      'L’audio en direct n’est pas disponible pour l’instant ; utilisation de l’analyse du morceau.';
+
+  @override
+  String get fxCalm =>
+      'Réduire les animations est activé : les effets restent calmes.';
+
+  @override
+  String get fxLiveDenied =>
+      'Sans l’autorisation, les effets utilisent l’analyse du morceau.';
+
+  @override
+  String get fxLiveBlocked =>
+      'L’autorisation est bloquée. Tu peux l’accorder dans les réglages du système.';
+
+  @override
+  String get fxOpenSettings => 'Ouvrir les réglages';
+
+  @override
+  String get lyricsBackToCurrent => 'Revenir à la ligne en cours';
 }

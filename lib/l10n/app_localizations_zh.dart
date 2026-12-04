@@ -2345,4 +2345,68 @@ class L10nZh extends L10n {
 
   @override
   String get similarNotInLibrary => '不在你的资料库中';
+
+  @override
+  String get fxTitle => '效果';
+
+  @override
+  String get fxFollowMusic => '跟随音乐';
+
+  @override
+  String get fxFollowMusicHint =>
+      '在此设备上分析每首歌曲，让效果卡准节拍。已下载的歌曲直接读取文件；其他歌曲使用轻量副本（约 2 MB）。';
+
+  @override
+  String get fxLiveAudio => '实时音频';
+
+  @override
+  String get fxLiveAudioHint =>
+      '实时响应 Pudim 正在播放的声音。Android 将其称为麦克风权限，但 Pudim 只读取自己的声音：不会录制或发送任何内容。';
+
+  @override
+  String get fxStatusBeat => '已与节拍同步';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return '已与节拍同步（$bpm BPM）';
+  }
+
+  @override
+  String get fxStatusLive => '正在跟随实时音频';
+
+  @override
+  String get fxStatusAnalyzing => '正在分析歌曲…';
+
+  @override
+  String get fxStatusTempo => '估计节奏';
+
+  @override
+  String get fxLimitCasting => '正在投放到其他设备：效果跟随估计节奏。';
+
+  @override
+  String get fxLimitPowerSave => '省电模式已开启：不进行分析，效果更轻量。';
+
+  @override
+  String get fxLimitUnsupported => '此曲目无法在此分析。';
+
+  @override
+  String get fxLimitFailed => '无法分析这首歌曲。';
+
+  @override
+  String get fxLimitLive => '实时音频暂不可用，正在使用歌曲分析。';
+
+  @override
+  String get fxCalm => '已开启“减少动态效果”：效果保持平静。';
+
+  @override
+  String get fxLiveDenied => '没有该权限时，效果将使用歌曲分析。';
+
+  @override
+  String get fxLiveBlocked => '权限已被阻止。你可以在系统设置中允许。';
+
+  @override
+  String get fxOpenSettings => '打开设置';
+
+  @override
+  String get lyricsBackToCurrent => '回到当前行';
 }

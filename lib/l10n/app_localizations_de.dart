@@ -2422,4 +2422,75 @@ class L10nDe extends L10n {
 
   @override
   String get similarNotInLibrary => 'Nicht in deiner Bibliothek';
+
+  @override
+  String get fxTitle => 'Effekte';
+
+  @override
+  String get fxFollowMusic => 'Der Musik folgen';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Analysiert jeden Song auf diesem Gerät, damit die Effekte im Takt bleiben. Heruntergeladene Songs werden aus der Datei gelesen, andere über eine leichte Kopie (etwa 2 MB).';
+
+  @override
+  String get fxLiveAudio => 'Live-Audio';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Reagiert in Echtzeit auf den Klang, den Pudim abspielt. Android nennt das Mikrofonberechtigung, aber Pudim liest nur seinen eigenen Klang: Nichts wird aufgenommen oder gesendet.';
+
+  @override
+  String get fxStatusBeat => 'Im Takt synchronisiert';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Im Takt synchronisiert ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Folgt dem Live-Audio';
+
+  @override
+  String get fxStatusAnalyzing => 'Song wird analysiert…';
+
+  @override
+  String get fxStatusTempo => 'Geschätztes Tempo';
+
+  @override
+  String get fxLimitCasting =>
+      'Wiedergabe auf einem anderen Gerät: Die Effekte folgen einem geschätzten Tempo.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Energiesparmodus an: keine Analyse, leichtere Effekte.';
+
+  @override
+  String get fxLimitUnsupported =>
+      'Dieser Titel kann hier nicht analysiert werden.';
+
+  @override
+  String get fxLimitFailed => 'Dieser Song konnte nicht analysiert werden.';
+
+  @override
+  String get fxLimitLive =>
+      'Live-Audio ist gerade nicht verfügbar; die Song-Analyse wird verwendet.';
+
+  @override
+  String get fxCalm =>
+      '„Bewegung reduzieren“ ist an: Die Effekte bleiben ruhig.';
+
+  @override
+  String get fxLiveDenied =>
+      'Ohne die Berechtigung nutzen die Effekte die Song-Analyse.';
+
+  @override
+  String get fxLiveBlocked =>
+      'Die Berechtigung ist blockiert. Du kannst sie in den Systemeinstellungen erlauben.';
+
+  @override
+  String get fxOpenSettings => 'Einstellungen öffnen';
+
+  @override
+  String get lyricsBackToCurrent => 'Zur aktuellen Zeile';
 }

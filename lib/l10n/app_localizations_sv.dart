@@ -2410,4 +2410,73 @@ class L10nSv extends L10n {
 
   @override
   String get similarNotInLibrary => 'Inte i ditt bibliotek';
+
+  @override
+  String get fxTitle => 'Effekter';
+
+  @override
+  String get fxFollowMusic => 'Följ musiken';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Analyserar varje låt på den här enheten så att effekterna följer takten. Nedladdade låtar läses från filen; andra använder en lätt kopia (cirka 2 MB).';
+
+  @override
+  String get fxLiveAudio => 'Liveljud';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Reagerar i realtid på ljudet som Pudim spelar. Android kallar det mikrofonbehörighet, men Pudim läser bara sitt eget ljud: inget spelas in eller skickas.';
+
+  @override
+  String get fxStatusBeat => 'Synkat med takten';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Synkat med takten ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Följer liveljudet';
+
+  @override
+  String get fxStatusAnalyzing => 'Analyserar låten…';
+
+  @override
+  String get fxStatusTempo => 'Uppskattat tempo';
+
+  @override
+  String get fxLimitCasting =>
+      'Castar till en annan enhet: effekterna följer ett uppskattat tempo.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Batterisparläget är på: ingen analys och lättare effekter.';
+
+  @override
+  String get fxLimitUnsupported => 'Det här spåret kan inte analyseras här.';
+
+  @override
+  String get fxLimitFailed => 'Kunde inte analysera den här låten.';
+
+  @override
+  String get fxLimitLive =>
+      'Liveljud är inte tillgängligt just nu; låtanalysen används.';
+
+  @override
+  String get fxCalm => 'Minska rörelse är på: effekterna förblir lugna.';
+
+  @override
+  String get fxLiveDenied =>
+      'Utan behörigheten använder effekterna låtanalysen.';
+
+  @override
+  String get fxLiveBlocked =>
+      'Behörigheten är blockerad. Du kan tillåta den i systeminställningarna.';
+
+  @override
+  String get fxOpenSettings => 'Öppna inställningar';
+
+  @override
+  String get lyricsBackToCurrent => 'Tillbaka till aktuell rad';
 }
