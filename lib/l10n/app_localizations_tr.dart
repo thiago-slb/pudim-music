@@ -2834,4 +2834,72 @@ class L10nTr extends L10n {
 
   @override
   String get loginErrOffline => 'Bu cihazın ağ bağlantısı yok.';
+
+  @override
+  String get fxTitle => 'Efektler';
+
+  @override
+  String get fxFollowMusic => 'Müziği takip et';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Efektleri ritme oturtmak için her şarkıyı bu cihazda analiz eder. İndirilen şarkılar dosyadan okunur; diğerleri hafif bir kopya kullanır (yaklaşık 2 MB).';
+
+  @override
+  String get fxLiveAudio => 'Canlı ses';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Pudim’in çaldığı sese gerçek zamanlı tepki verir. Android buna mikrofon izni der, ancak Pudim yalnızca kendi sesini okur: hiçbir şey kaydedilmez veya gönderilmez.';
+
+  @override
+  String get fxStatusBeat => 'Ritimle senkronize';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Ritimle senkronize ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Canlı sesi takip ediyor';
+
+  @override
+  String get fxStatusAnalyzing => 'Şarkı analiz ediliyor…';
+
+  @override
+  String get fxStatusTempo => 'Tahmini tempo';
+
+  @override
+  String get fxLimitCasting =>
+      'Başka bir cihaza yayın yapılıyor: efektler tahmini bir tempoyu takip ediyor.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Pil tasarrufu açık: analiz yok, efektler daha hafif.';
+
+  @override
+  String get fxLimitUnsupported => 'Bu parça burada analiz edilemiyor.';
+
+  @override
+  String get fxLimitFailed => 'Bu şarkı analiz edilemedi.';
+
+  @override
+  String get fxLimitLive =>
+      'Canlı ses şu anda kullanılamıyor; şarkı analizi kullanılıyor.';
+
+  @override
+  String get fxCalm => 'Hareketi azalt açık: efektler sakin kalır.';
+
+  @override
+  String get fxLiveDenied => 'İzin olmadan efektler şarkı analizini kullanır.';
+
+  @override
+  String get fxLiveBlocked =>
+      'İzin engellendi. Sistem ayarlarından izin verebilirsin.';
+
+  @override
+  String get fxOpenSettings => 'Ayarları aç';
+
+  @override
+  String get lyricsBackToCurrent => 'Geçerli satıra dön';
 }

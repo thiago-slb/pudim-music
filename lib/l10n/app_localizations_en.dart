@@ -2837,4 +2837,73 @@ class L10nEn extends L10n {
 
   @override
   String get loginErrOffline => 'This device has no network connection.';
+
+  @override
+  String get fxTitle => 'Effects';
+
+  @override
+  String get fxFollowMusic => 'Follow the music';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Analyzes each song on this device to sync the effects to the beat. Downloaded songs are read from the file; others use a light copy (about 2 MB).';
+
+  @override
+  String get fxLiveAudio => 'Live audio';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Reacts in real time to the sound Pudim plays. Android calls this the microphone permission, but Pudim only reads its own sound: nothing is recorded or sent.';
+
+  @override
+  String get fxStatusBeat => 'Synced to the beat';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Synced to the beat ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Following the live audio';
+
+  @override
+  String get fxStatusAnalyzing => 'Analyzing the song…';
+
+  @override
+  String get fxStatusTempo => 'Estimated tempo';
+
+  @override
+  String get fxLimitCasting =>
+      'Casting to another device: the effects follow an estimated tempo.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Battery saver is on: no analysis, and the effects run lighter.';
+
+  @override
+  String get fxLimitUnsupported => 'This track can\'t be analyzed here.';
+
+  @override
+  String get fxLimitFailed => 'Couldn\'t analyze this song.';
+
+  @override
+  String get fxLimitLive =>
+      'Live audio isn\'t available right now; using the song analysis.';
+
+  @override
+  String get fxCalm => 'Reduce motion is on: the effects stay calm.';
+
+  @override
+  String get fxLiveDenied =>
+      'Without the permission, the effects use the song analysis.';
+
+  @override
+  String get fxLiveBlocked =>
+      'The permission is blocked. You can allow it in the system settings.';
+
+  @override
+  String get fxOpenSettings => 'Open settings';
+
+  @override
+  String get lyricsBackToCurrent => 'Back to current line';
 }

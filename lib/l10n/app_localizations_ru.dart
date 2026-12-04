@@ -2887,4 +2887,73 @@ class L10nRu extends L10n {
 
   @override
   String get loginErrOffline => 'У устройства нет подключения к сети.';
+
+  @override
+  String get fxTitle => 'Эффекты';
+
+  @override
+  String get fxFollowMusic => 'Следовать за музыкой';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Анализирует каждый трек на этом устройстве, чтобы эффекты попадали в бит. Скачанные треки читаются из файла, остальные — через облегчённую копию (около 2 МБ).';
+
+  @override
+  String get fxLiveAudio => 'Звук в реальном времени';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Реагирует в реальном времени на звук, который играет Pudim. Android называет это разрешением на микрофон, но Pudim читает только собственный звук: ничего не записывается и не отправляется.';
+
+  @override
+  String get fxStatusBeat => 'Синхронизировано с битом';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Синхронизировано с битом ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Следует за звуком в реальном времени';
+
+  @override
+  String get fxStatusAnalyzing => 'Анализ трека…';
+
+  @override
+  String get fxStatusTempo => 'Примерный темп';
+
+  @override
+  String get fxLimitCasting =>
+      'Трансляция на другое устройство: эффекты следуют примерному темпу.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Включена экономия заряда: без анализа, эффекты облегчены.';
+
+  @override
+  String get fxLimitUnsupported => 'Этот трек нельзя проанализировать здесь.';
+
+  @override
+  String get fxLimitFailed => 'Не удалось проанализировать этот трек.';
+
+  @override
+  String get fxLimitLive =>
+      'Звук в реальном времени сейчас недоступен; используется анализ трека.';
+
+  @override
+  String get fxCalm =>
+      'Включено уменьшение движения: эффекты остаются спокойными.';
+
+  @override
+  String get fxLiveDenied => 'Без разрешения эффекты используют анализ трека.';
+
+  @override
+  String get fxLiveBlocked =>
+      'Разрешение заблокировано. Его можно выдать в настройках системы.';
+
+  @override
+  String get fxOpenSettings => 'Открыть настройки';
+
+  @override
+  String get lyricsBackToCurrent => 'К текущей строке';
 }

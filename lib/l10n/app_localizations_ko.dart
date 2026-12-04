@@ -2786,4 +2786,68 @@ class L10nKo extends L10n {
 
   @override
   String get loginErrOffline => '이 기기가 네트워크에 연결되어 있지 않습니다.';
+
+  @override
+  String get fxTitle => '효과';
+
+  @override
+  String get fxFollowMusic => '음악 따라가기';
+
+  @override
+  String get fxFollowMusicHint =>
+      '이 기기에서 각 곡을 분석해 효과를 비트에 맞춥니다. 다운로드한 곡은 파일에서 읽고, 나머지는 가벼운 사본(약 2MB)을 사용합니다.';
+
+  @override
+  String get fxLiveAudio => '실시간 오디오';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Pudim이 재생하는 소리에 실시간으로 반응합니다. Android에서는 마이크 권한으로 표시되지만 Pudim은 자신의 소리만 읽으며 아무것도 녹음하거나 전송하지 않습니다.';
+
+  @override
+  String get fxStatusBeat => '비트에 동기화됨';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return '비트에 동기화됨($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => '실시간 오디오를 따라가는 중';
+
+  @override
+  String get fxStatusAnalyzing => '곡 분석 중…';
+
+  @override
+  String get fxStatusTempo => '추정 템포';
+
+  @override
+  String get fxLimitCasting => '다른 기기로 전송 중: 효과가 추정 템포를 따릅니다.';
+
+  @override
+  String get fxLimitPowerSave => '절전 모드 켜짐: 분석 없이 효과가 가벼워집니다.';
+
+  @override
+  String get fxLimitUnsupported => '이 트랙은 여기서 분석할 수 없습니다.';
+
+  @override
+  String get fxLimitFailed => '이 곡을 분석하지 못했습니다.';
+
+  @override
+  String get fxLimitLive => '지금은 실시간 오디오를 사용할 수 없어 곡 분석을 사용합니다.';
+
+  @override
+  String get fxCalm => '동작 줄이기가 켜져 있어 효과가 차분하게 유지됩니다.';
+
+  @override
+  String get fxLiveDenied => '권한이 없으면 효과는 곡 분석을 사용합니다.';
+
+  @override
+  String get fxLiveBlocked => '권한이 차단되었습니다. 시스템 설정에서 허용할 수 있습니다.';
+
+  @override
+  String get fxOpenSettings => '설정 열기';
+
+  @override
+  String get lyricsBackToCurrent => '현재 줄로 돌아가기';
 }

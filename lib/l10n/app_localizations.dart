@@ -4688,6 +4688,126 @@ abstract class L10n {
   /// In pt, this message translates to:
   /// **'Este aparelho está sem conexão com a rede.'**
   String get loginErrOffline;
+
+  /// No description provided for @fxTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Efeitos'**
+  String get fxTitle;
+
+  /// No description provided for @fxFollowMusic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acompanhar a música'**
+  String get fxFollowMusic;
+
+  /// No description provided for @fxFollowMusicHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Analisa cada música neste aparelho para sincronizar os efeitos com a batida. Músicas baixadas são lidas do arquivo; as outras usam uma cópia leve (cerca de 2 MB).'**
+  String get fxFollowMusicHint;
+
+  /// No description provided for @fxLiveAudio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Áudio ao vivo'**
+  String get fxLiveAudio;
+
+  /// No description provided for @fxLiveAudioHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reage em tempo real ao som que o Pudim toca. O Android chama isso de permissão do microfone, mas o Pudim só lê o próprio som: nada é gravado nem enviado.'**
+  String get fxLiveAudioHint;
+
+  /// No description provided for @fxStatusBeat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizado com a batida'**
+  String get fxStatusBeat;
+
+  /// No description provided for @fxStatusBeatBpm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizado com a batida ({bpm} BPM)'**
+  String fxStatusBeatBpm(int bpm);
+
+  /// No description provided for @fxStatusLive.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seguindo o áudio ao vivo'**
+  String get fxStatusLive;
+
+  /// No description provided for @fxStatusAnalyzing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Analisando a música…'**
+  String get fxStatusAnalyzing;
+
+  /// No description provided for @fxStatusTempo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ritmo estimado'**
+  String get fxStatusTempo;
+
+  /// No description provided for @fxLimitCasting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Transmitindo para outro aparelho: os efeitos seguem um ritmo estimado.'**
+  String get fxLimitCasting;
+
+  /// No description provided for @fxLimitPowerSave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Economia de bateria ligada: sem análise, e os efeitos ficam mais leves.'**
+  String get fxLimitPowerSave;
+
+  /// No description provided for @fxLimitUnsupported.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta faixa não pode ser analisada aqui.'**
+  String get fxLimitUnsupported;
+
+  /// No description provided for @fxLimitFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não consegui analisar esta música.'**
+  String get fxLimitFailed;
+
+  /// No description provided for @fxLimitLive.
+  ///
+  /// In pt, this message translates to:
+  /// **'O áudio ao vivo não está disponível agora; usando a análise da música.'**
+  String get fxLimitLive;
+
+  /// No description provided for @fxCalm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reduzir movimento está ligado: os efeitos ficam calmos.'**
+  String get fxCalm;
+
+  /// No description provided for @fxLiveDenied.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem a permissão, os efeitos usam a análise da música.'**
+  String get fxLiveDenied;
+
+  /// No description provided for @fxLiveBlocked.
+  ///
+  /// In pt, this message translates to:
+  /// **'A permissão está bloqueada. Você pode liberar nas configurações do sistema.'**
+  String get fxLiveBlocked;
+
+  /// No description provided for @fxOpenSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir configurações'**
+  String get fxOpenSettings;
+
+  /// No description provided for @lyricsBackToCurrent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar à linha atual'**
+  String get lyricsBackToCurrent;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

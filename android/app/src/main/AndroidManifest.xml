@@ -9,6 +9,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
     <!-- Install the update downloaded from the extras server (Android always asks for confirmation). -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <!-- Live reactive effects (MusicFx.kt): Android's Visualizer on Pudim's own player needs it. Asked
+         only when the user turns live effects on; the microphone is never opened, nothing is recorded. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application
         android:label="Pudim"
         android:name=".PudimApp"

@@ -2879,4 +2879,73 @@ class L10nUk extends L10n {
 
   @override
   String get loginErrOffline => 'Пристрій не має підключення до мережі.';
+
+  @override
+  String get fxTitle => 'Ефекти';
+
+  @override
+  String get fxFollowMusic => 'Стежити за музикою';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Аналізує кожен трек на цьому пристрої, щоб ефекти потрапляли в біт. Завантажені треки читаються з файлу, інші — через полегшену копію (близько 2 МБ).';
+
+  @override
+  String get fxLiveAudio => 'Звук наживо';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Реагує в реальному часі на звук, який грає Pudim. Android називає це дозволом на мікрофон, але Pudim читає лише власний звук: нічого не записується й не надсилається.';
+
+  @override
+  String get fxStatusBeat => 'Синхронізовано з бітом';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Синхронізовано з бітом ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Стежить за звуком наживо';
+
+  @override
+  String get fxStatusAnalyzing => 'Аналіз треку…';
+
+  @override
+  String get fxStatusTempo => 'Орієнтовний темп';
+
+  @override
+  String get fxLimitCasting =>
+      'Трансляція на інший пристрій: ефекти стежать за орієнтовним темпом.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Увімкнено економію заряду: без аналізу, ефекти полегшені.';
+
+  @override
+  String get fxLimitUnsupported => 'Цей трек не можна проаналізувати тут.';
+
+  @override
+  String get fxLimitFailed => 'Не вдалося проаналізувати цей трек.';
+
+  @override
+  String get fxLimitLive =>
+      'Звук наживо зараз недоступний; використовується аналіз треку.';
+
+  @override
+  String get fxCalm =>
+      'Увімкнено зменшення руху: ефекти залишаються спокійними.';
+
+  @override
+  String get fxLiveDenied => 'Без дозволу ефекти використовують аналіз треку.';
+
+  @override
+  String get fxLiveBlocked =>
+      'Дозвіл заблоковано. Його можна надати в налаштуваннях системи.';
+
+  @override
+  String get fxOpenSettings => 'Відкрити налаштування';
+
+  @override
+  String get lyricsBackToCurrent => 'До поточного рядка';
 }

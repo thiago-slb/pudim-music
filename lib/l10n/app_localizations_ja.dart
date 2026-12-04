@@ -2782,4 +2782,68 @@ class L10nJa extends L10n {
 
   @override
   String get loginErrOffline => 'この端末はネットワークに接続されていません。';
+
+  @override
+  String get fxTitle => 'エフェクト';
+
+  @override
+  String get fxFollowMusic => '音楽に合わせる';
+
+  @override
+  String get fxFollowMusicHint =>
+      'この端末で各曲を解析し、エフェクトをビートに合わせます。ダウンロード済みの曲はファイルから読み取り、それ以外は軽量なコピー（約2 MB）を使います。';
+
+  @override
+  String get fxLiveAudio => 'ライブオーディオ';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Pudimが再生している音にリアルタイムで反応します。Androidではマイクの権限と表示されますが、Pudimが読み取るのは自身の音だけで、録音や送信は一切しません。';
+
+  @override
+  String get fxStatusBeat => 'ビートに同期中';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'ビートに同期中（$bpm BPM）';
+  }
+
+  @override
+  String get fxStatusLive => 'ライブオーディオに追従中';
+
+  @override
+  String get fxStatusAnalyzing => '曲を解析中…';
+
+  @override
+  String get fxStatusTempo => '推定テンポ';
+
+  @override
+  String get fxLimitCasting => '別のデバイスにキャスト中：エフェクトは推定テンポに従います。';
+
+  @override
+  String get fxLimitPowerSave => 'バッテリーセーバーがオン：解析は行わず、エフェクトを軽くします。';
+
+  @override
+  String get fxLimitUnsupported => 'このトラックはここでは解析できません。';
+
+  @override
+  String get fxLimitFailed => 'この曲を解析できませんでした。';
+
+  @override
+  String get fxLimitLive => 'ライブオーディオは現在利用できません。曲の解析を使用します。';
+
+  @override
+  String get fxCalm => '「動きを減らす」がオンのため、エフェクトは穏やかになります。';
+
+  @override
+  String get fxLiveDenied => '権限がないため、エフェクトは曲の解析を使います。';
+
+  @override
+  String get fxLiveBlocked => '権限がブロックされています。システム設定で許可できます。';
+
+  @override
+  String get fxOpenSettings => '設定を開く';
+
+  @override
+  String get lyricsBackToCurrent => '現在の行に戻る';
 }

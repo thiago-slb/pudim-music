@@ -2840,4 +2840,74 @@ class L10nPt extends L10n {
 
   @override
   String get loginErrOffline => 'Este aparelho está sem conexão com a rede.';
+
+  @override
+  String get fxTitle => 'Efeitos';
+
+  @override
+  String get fxFollowMusic => 'Acompanhar a música';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Analisa cada música neste aparelho para sincronizar os efeitos com a batida. Músicas baixadas são lidas do arquivo; as outras usam uma cópia leve (cerca de 2 MB).';
+
+  @override
+  String get fxLiveAudio => 'Áudio ao vivo';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Reage em tempo real ao som que o Pudim toca. O Android chama isso de permissão do microfone, mas o Pudim só lê o próprio som: nada é gravado nem enviado.';
+
+  @override
+  String get fxStatusBeat => 'Sincronizado com a batida';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Sincronizado com a batida ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Seguindo o áudio ao vivo';
+
+  @override
+  String get fxStatusAnalyzing => 'Analisando a música…';
+
+  @override
+  String get fxStatusTempo => 'Ritmo estimado';
+
+  @override
+  String get fxLimitCasting =>
+      'Transmitindo para outro aparelho: os efeitos seguem um ritmo estimado.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Economia de bateria ligada: sem análise, e os efeitos ficam mais leves.';
+
+  @override
+  String get fxLimitUnsupported => 'Esta faixa não pode ser analisada aqui.';
+
+  @override
+  String get fxLimitFailed => 'Não consegui analisar esta música.';
+
+  @override
+  String get fxLimitLive =>
+      'O áudio ao vivo não está disponível agora; usando a análise da música.';
+
+  @override
+  String get fxCalm =>
+      'Reduzir movimento está ligado: os efeitos ficam calmos.';
+
+  @override
+  String get fxLiveDenied =>
+      'Sem a permissão, os efeitos usam a análise da música.';
+
+  @override
+  String get fxLiveBlocked =>
+      'A permissão está bloqueada. Você pode liberar nas configurações do sistema.';
+
+  @override
+  String get fxOpenSettings => 'Abrir configurações';
+
+  @override
+  String get lyricsBackToCurrent => 'Voltar à linha atual';
 }

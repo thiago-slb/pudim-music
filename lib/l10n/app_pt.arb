@@ -1840,5 +1840,32 @@
     }
   },
   "loginErrForbidden": "Esta conta não tem permissão para entrar (desativada ou bloqueada).",
-  "loginErrOffline": "Este aparelho está sem conexão com a rede."
+  "loginErrOffline": "Este aparelho está sem conexão com a rede.",
+  "fxTitle": "Efeitos",
+  "fxFollowMusic": "Acompanhar a música",
+  "fxFollowMusicHint": "Analisa cada música neste aparelho para sincronizar os efeitos com a batida. Músicas baixadas são lidas do arquivo; as outras usam uma cópia leve (cerca de 2 MB).",
+  "fxLiveAudio": "Áudio ao vivo",
+  "fxLiveAudioHint": "Reage em tempo real ao som que o Pudim toca. O Android chama isso de permissão do microfone, mas o Pudim só lê o próprio som: nada é gravado nem enviado.",
+  "fxStatusBeat": "Sincronizado com a batida",
+  "fxStatusBeatBpm": "Sincronizado com a batida ({bpm} BPM)",
+  "@fxStatusBeatBpm": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "fxStatusLive": "Seguindo o áudio ao vivo",
+  "fxStatusAnalyzing": "Analisando a música…",
+  "fxStatusTempo": "Ritmo estimado",
+  "fxLimitCasting": "Transmitindo para outro aparelho: os efeitos seguem um ritmo estimado.",
+  "fxLimitPowerSave": "Economia de bateria ligada: sem análise, e os efeitos ficam mais leves.",
+  "fxLimitUnsupported": "Esta faixa não pode ser analisada aqui.",
+  "fxLimitFailed": "Não consegui analisar esta música.",
+  "fxLimitLive": "O áudio ao vivo não está disponível agora; usando a análise da música.",
+  "fxCalm": "Reduzir movimento está ligado: os efeitos ficam calmos.",
+  "fxLiveDenied": "Sem a permissão, os efeitos usam a análise da música.",
+  "fxLiveBlocked": "A permissão está bloqueada. Você pode liberar nas configurações do sistema.",
+  "fxOpenSettings": "Abrir configurações",
+  "lyricsBackToCurrent": "Voltar à linha atual"
 }
