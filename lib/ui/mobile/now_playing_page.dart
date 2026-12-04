@@ -17,6 +17,7 @@ import '../widgets/visual_screen.dart';
 import '../../features/jam/jam_sheet.dart';
 import '../../features/playlist/playlist_edit.dart';
 import '../widgets/sleep_speed.dart';
+import '../widgets/eq_button.dart';
 import '../widgets/cast_button.dart';
 
 /// Phone "Now Playing": background in the cover color, large cover, controls,
@@ -227,6 +228,7 @@ class NowPlayingPage extends ConsumerWidget {
                               const CastButton(size: 24),
                               const SleepTimerButton(size: 24),
                               const SpeedButton(),
+                              const EqualizerButton(size: 24),
                               const Spacer(),
                               IconButton(
                                 tooltip: context.l10n.commonQueue,

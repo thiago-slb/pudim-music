@@ -2437,4 +2437,252 @@ class L10nUk extends L10n {
 
   @override
   String get similarNotInLibrary => 'Немає у вашій медіатеці';
+
+  @override
+  String get soundTitle => 'Звук';
+
+  @override
+  String get soundSettingsSubtitle => 'Нормалізація гучності та еквалайзер';
+
+  @override
+  String get soundNormalization => 'Нормалізація гучності';
+
+  @override
+  String get soundNormOff => 'Вимк.';
+
+  @override
+  String get soundNormTrack => 'За треком';
+
+  @override
+  String get soundNormAlbum => 'За альбомом';
+
+  @override
+  String get soundNormAuto => 'Авто';
+
+  @override
+  String get soundNormOffHint =>
+      'Кожен трек звучить із тією гучністю, з якою його записали.';
+
+  @override
+  String get soundNormTrackHint =>
+      'Усі треки однаково гучні за аналізом Jellyfin.';
+
+  @override
+  String get soundNormAlbumHint =>
+      'Альбоми звучать однаково гучно, а всередині зберігають тихі й гучні місця.';
+
+  @override
+  String get soundNormAutoHint =>
+      'За альбомом, коли альбом грає по порядку; за треком у плейлистах, радіо та при перемішуванні.';
+
+  @override
+  String get soundNormFallback =>
+      'Треки, які Jellyfin ще не проаналізував, звучать на 7 дБ тихіше, як типовий проаналізований трек.';
+
+  @override
+  String get soundPreamp => 'Попереднє підсилення';
+
+  @override
+  String get soundPreampHint =>
+      'Додається до всіх нормалізованих треків. Збільште, якщо все звучить надто тихо.';
+
+  @override
+  String get soundPreampCapped =>
+      'На цьому пристрої гучність не може перевищити початкову: підсилення понад 0 дБ обмежено.';
+
+  @override
+  String get soundEqualizer => 'Еквалайзер';
+
+  @override
+  String get soundEqOff => 'Вимк.';
+
+  @override
+  String get soundEqUnavailableIos =>
+      'Еквалайзер поки недоступний на iPhone та iPad.';
+
+  @override
+  String get soundEqUnavailable => 'Еквалайзер недоступний на цьому пристрої.';
+
+  @override
+  String get soundCastNote =>
+      'Під час трансляції нормалізація та еквалайзер не діють: звук іде з іншого пристрою.';
+
+  @override
+  String get soundSystem => 'Система';
+
+  @override
+  String get soundSystemSettings => 'Налаштування звуку системи';
+
+  @override
+  String get soundSystemSettingsHint =>
+      'Звукові ефекти виробника та просторовий звук.';
+
+  @override
+  String get soundSpatial => 'Просторовий звук';
+
+  @override
+  String get soundSpatialOn => 'Увімкнено в системі';
+
+  @override
+  String get soundSpatialOff => 'Вимкнено в системі';
+
+  @override
+  String get soundSpatialUnavailable => 'Недоступний для поточного аудіовиходу';
+
+  @override
+  String get eqPresets => 'Пресети';
+
+  @override
+  String get eqCustom => 'Власний';
+
+  @override
+  String get eqPreamp => 'Попереднє підсилення';
+
+  @override
+  String eqClipWarning(String db) {
+    return 'Смуги понад 0 дБ можуть спотворювати звук. Зменште попереднє підсилення до $db.';
+  }
+
+  @override
+  String get eqFixClipping => 'Виправити';
+
+  @override
+  String get eqBassBoost => 'Підсилення басів';
+
+  @override
+  String get eqSurround => 'Об\'ємний звук';
+
+  @override
+  String get eqSurroundHint => 'Розширює стереозвук; найкраще в навушниках.';
+
+  @override
+  String get eqStrength => 'Сила';
+
+  @override
+  String get eqSaveProfile => 'Зберегти як профіль';
+
+  @override
+  String get eqProfileName => 'Назва профілю';
+
+  @override
+  String get eqRename => 'Перейменувати';
+
+  @override
+  String get eqDelete => 'Видалити';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return 'Видалити профіль «$name»?';
+  }
+
+  @override
+  String get eqReset => 'Скинути';
+
+  @override
+  String get eqResetConfirm =>
+      'Повернути еквалайзер до рівної кривої без попереднього підсилення, басів та об\'ємного звуку? Збережені профілі залишаться.';
+
+  @override
+  String get eqProfileSaved => 'Профіль збережено';
+
+  @override
+  String get eqPresetFlat => 'Рівний';
+
+  @override
+  String get eqPresetBassBoost => 'Більше басів';
+
+  @override
+  String get eqPresetBassReducer => 'Менше басів';
+
+  @override
+  String get eqPresetTrebleBoost => 'Більше високих';
+
+  @override
+  String get eqPresetTrebleReducer => 'Менше високих';
+
+  @override
+  String get eqPresetVocal => 'Вокал';
+
+  @override
+  String get eqPresetRock => 'Рок';
+
+  @override
+  String get eqPresetPop => 'Поп';
+
+  @override
+  String get eqPresetJazz => 'Джаз';
+
+  @override
+  String get eqPresetClassical => 'Класика';
+
+  @override
+  String get eqPresetElectronic => 'Електроніка';
+
+  @override
+  String get eqPresetHipHop => 'Хіп-хоп';
+
+  @override
+  String get eqPresetAcoustic => 'Акустика';
+
+  @override
+  String get eqPresetPiano => 'Фортепіано';
+
+  @override
+  String get eqPresetLoudness => 'Тиха гучність';
+
+  @override
+  String get eqPresetSmallSpeakers => 'Маленькі динаміки';
+
+  @override
+  String get eqPresetSpokenWord => 'Мовлення';
+
+  @override
+  String get eqPresetLateNight => 'Вночі';
+
+  @override
+  String get loginDiscovered => 'Сервери у вашій мережі';
+
+  @override
+  String get loginDiscoverRefresh => 'Шукати знову';
+
+  @override
+  String get loginDiscovering => 'Пошук серверів…';
+
+  @override
+  String get loginDiscoverNone => 'У цій мережі сервери не знайдено.';
+
+  @override
+  String get loginErrBadAddress =>
+      'Адреса виглядає неправильною. Приклад: jellyfin.example.com або 192.168.0.10:8096.';
+
+  @override
+  String get loginErrHostNotFound => 'Адресу не знайдено. Перевірте написання.';
+
+  @override
+  String get loginErrRefused =>
+      'Пристрій відповідає, але на цьому порту нічого не слухає. Перевірте порт (Jellyfin використовує 8096) і чи запущено сервер.';
+
+  @override
+  String get loginErrTimeout =>
+      'Сервер надто довго не відповідав. Перевірте адресу та з’єднання.';
+
+  @override
+  String get loginErrTls =>
+      'Захищене з’єднання не вдалося (недійсний, прострочений або самопідписаний сертифікат). Виправте сертифікат або в домашній мережі використовуйте http://.';
+
+  @override
+  String get loginErrNotJellyfin =>
+      'Адреса відповідає, але це не сервер Jellyfin. Перевірте шлях (наприклад, /jellyfin) і порт.';
+
+  @override
+  String loginErrServer(int code) {
+    return 'Помилка на сервері ($code). Спробуйте трохи згодом.';
+  }
+
+  @override
+  String get loginErrForbidden =>
+      'Цьому обліковому запису вхід заборонено (вимкнено або заблоковано).';
+
+  @override
+  String get loginErrOffline => 'Пристрій не має підключення до мережі.';
 }

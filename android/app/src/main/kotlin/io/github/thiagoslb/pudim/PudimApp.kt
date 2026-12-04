@@ -55,6 +55,10 @@ class PudimApp : Application() {
                 result.error("downloads", e.message, null)
             }
         }
+        // Sound settings: bass boost, surround and what the device supports (AudioFx).
+        MethodChannel(messenger, "pudim/audiofx").setMethodCallHandler { call, result ->
+            AudioFx.handle(context, call, result)
+        }
         // Home screen widget (PudimWidget): track, artist, playing state and cover.
         MethodChannel(messenger, "pudim/widget").setMethodCallHandler { call, result ->
             if (call.method == "update") {

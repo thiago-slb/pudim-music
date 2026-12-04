@@ -2410,4 +2410,255 @@ class L10nSv extends L10n {
 
   @override
   String get similarNotInLibrary => 'Inte i ditt bibliotek';
+
+  @override
+  String get soundTitle => 'Ljud';
+
+  @override
+  String get soundSettingsSubtitle => 'Volymnormalisering och equalizer';
+
+  @override
+  String get soundNormalization => 'Volymnormalisering';
+
+  @override
+  String get soundNormOff => 'Av';
+
+  @override
+  String get soundNormTrack => 'Per spår';
+
+  @override
+  String get soundNormAlbum => 'Per album';
+
+  @override
+  String get soundNormAuto => 'Automatisk';
+
+  @override
+  String get soundNormOffHint =>
+      'Varje låt spelas på den nivå den mastrades på.';
+
+  @override
+  String get soundNormTrackHint =>
+      'Alla låtar lika starka, enligt Jellyfins analys.';
+
+  @override
+  String get soundNormAlbumHint =>
+      'Albumen är lika starka sinsemellan och vart och ett behåller sina tysta och starka partier.';
+
+  @override
+  String get soundNormAutoHint =>
+      'Per album när du spelar ett album i ordning; per spår i spellistor, radio och blandat.';
+
+  @override
+  String get soundNormFallback =>
+      'Låtar som Jellyfin inte har analyserat än spelas 7 dB lägre, som en typisk analyserad låt.';
+
+  @override
+  String get soundPreamp => 'Förförstärkning';
+
+  @override
+  String get soundPreampHint =>
+      'Läggs till varje normaliserad låt. Höj om allt låter för tyst.';
+
+  @override
+  String get soundPreampCapped =>
+      'På den här enheten kan nivån inte gå över originalet: förstärkning över 0 dB begränsas.';
+
+  @override
+  String get soundEqualizer => 'Equalizer';
+
+  @override
+  String get soundEqOff => 'Av';
+
+  @override
+  String get soundEqUnavailableIos =>
+      'Equalizern finns inte på iPhone och iPad än.';
+
+  @override
+  String get soundEqUnavailable =>
+      'Equalizern är inte tillgänglig på den här enheten.';
+
+  @override
+  String get soundCastNote =>
+      'Vid castning gäller inte normalisering och equalizer: ljudet kommer från den andra enheten.';
+
+  @override
+  String get soundSystem => 'System';
+
+  @override
+  String get soundSystemSettings => 'Systemets ljudinställningar';
+
+  @override
+  String get soundSystemSettingsHint =>
+      'Tillverkarens ljudeffekter och rumsligt ljud.';
+
+  @override
+  String get soundSpatial => 'Rumsligt ljud';
+
+  @override
+  String get soundSpatialOn => 'På i systemet';
+
+  @override
+  String get soundSpatialOff => 'Av i systemet';
+
+  @override
+  String get soundSpatialUnavailable =>
+      'Inte tillgängligt med nuvarande utgång';
+
+  @override
+  String get eqPresets => 'Förinställningar';
+
+  @override
+  String get eqCustom => 'Anpassad';
+
+  @override
+  String get eqPreamp => 'Förförstärkning';
+
+  @override
+  String eqClipWarning(String db) {
+    return 'Band över 0 dB kan förvränga. Sänk förförstärkningen till $db.';
+  }
+
+  @override
+  String get eqFixClipping => 'Justera';
+
+  @override
+  String get eqBassBoost => 'Basförstärkning';
+
+  @override
+  String get eqSurround => 'Surround';
+
+  @override
+  String get eqSurroundHint => 'Breddar stereoljudet; bäst med hörlurar.';
+
+  @override
+  String get eqStrength => 'Styrka';
+
+  @override
+  String get eqSaveProfile => 'Spara som profil';
+
+  @override
+  String get eqProfileName => 'Profilnamn';
+
+  @override
+  String get eqRename => 'Byt namn';
+
+  @override
+  String get eqDelete => 'Ta bort';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return 'Ta bort profilen \"$name\"?';
+  }
+
+  @override
+  String get eqReset => 'Återställ';
+
+  @override
+  String get eqResetConfirm =>
+      'Återställa equalizern till rak, utan förförstärkning, basförstärkning eller surround? Dina sparade profiler finns kvar.';
+
+  @override
+  String get eqProfileSaved => 'Profilen sparades';
+
+  @override
+  String get eqPresetFlat => 'Rak';
+
+  @override
+  String get eqPresetBassBoost => 'Mer bas';
+
+  @override
+  String get eqPresetBassReducer => 'Mindre bas';
+
+  @override
+  String get eqPresetTrebleBoost => 'Mer diskant';
+
+  @override
+  String get eqPresetTrebleReducer => 'Mindre diskant';
+
+  @override
+  String get eqPresetVocal => 'Sång';
+
+  @override
+  String get eqPresetRock => 'Rock';
+
+  @override
+  String get eqPresetPop => 'Pop';
+
+  @override
+  String get eqPresetJazz => 'Jazz';
+
+  @override
+  String get eqPresetClassical => 'Klassiskt';
+
+  @override
+  String get eqPresetElectronic => 'Elektroniskt';
+
+  @override
+  String get eqPresetHipHop => 'Hiphop';
+
+  @override
+  String get eqPresetAcoustic => 'Akustiskt';
+
+  @override
+  String get eqPresetPiano => 'Piano';
+
+  @override
+  String get eqPresetLoudness => 'Loudness';
+
+  @override
+  String get eqPresetSmallSpeakers => 'Små högtalare';
+
+  @override
+  String get eqPresetSpokenWord => 'Tal';
+
+  @override
+  String get eqPresetLateNight => 'Sen kväll';
+
+  @override
+  String get loginDiscovered => 'Servrar i ditt nätverk';
+
+  @override
+  String get loginDiscoverRefresh => 'Sök igen';
+
+  @override
+  String get loginDiscovering => 'Söker efter servrar…';
+
+  @override
+  String get loginDiscoverNone => 'Inga servrar hittades i det här nätverket.';
+
+  @override
+  String get loginErrBadAddress =>
+      'Adressen ser inte giltig ut. Använd till exempel jellyfin.exempel.se eller 192.168.0.10:8096.';
+
+  @override
+  String get loginErrHostNotFound =>
+      'Adressen hittades inte. Kontrollera stavningen.';
+
+  @override
+  String get loginErrRefused =>
+      'Datorn svarar, men inget lyssnar på den porten. Kontrollera porten (Jellyfin använder 8096) och att servern körs.';
+
+  @override
+  String get loginErrTimeout =>
+      'Servern tog för lång tid att svara. Kontrollera adressen och anslutningen.';
+
+  @override
+  String get loginErrTls =>
+      'Den säkra anslutningen misslyckades (ogiltigt, utgånget eller självsignerat certifikat). Åtgärda certifikatet eller använd http:// i hemnätverket.';
+
+  @override
+  String get loginErrNotJellyfin =>
+      'Adressen svarar, men det är ingen Jellyfin-server. Kontrollera sökvägen (t.ex. /jellyfin) och porten.';
+
+  @override
+  String loginErrServer(int code) {
+    return 'Servern fick ett fel ($code). Försök igen om en stund.';
+  }
+
+  @override
+  String get loginErrForbidden =>
+      'Det här kontot får inte logga in (inaktiverat eller låst).';
+
+  @override
+  String get loginErrOffline => 'Enheten har ingen nätverksanslutning.';
 }

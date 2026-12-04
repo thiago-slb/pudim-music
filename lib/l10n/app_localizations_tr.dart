@@ -2402,4 +2402,252 @@ class L10nTr extends L10n {
 
   @override
   String get similarNotInLibrary => 'Kitaplığında yok';
+
+  @override
+  String get soundTitle => 'Ses';
+
+  @override
+  String get soundSettingsSubtitle => 'Ses düzeyi normalleştirme ve ekolayzır';
+
+  @override
+  String get soundNormalization => 'Ses düzeyi normalleştirme';
+
+  @override
+  String get soundNormOff => 'Kapalı';
+
+  @override
+  String get soundNormTrack => 'Parça';
+
+  @override
+  String get soundNormAlbum => 'Albüm';
+
+  @override
+  String get soundNormAuto => 'Otomatik';
+
+  @override
+  String get soundNormOffHint => 'Her şarkı kaydedildiği ses düzeyinde çalar.';
+
+  @override
+  String get soundNormTrackHint =>
+      'Jellyfin\'in analiziyle tüm şarkılar aynı ses düzeyinde.';
+
+  @override
+  String get soundNormAlbumHint =>
+      'Albümler birbirleriyle aynı düzeyde olur, her biri kendi sessiz ve güçlü anlarını korur.';
+
+  @override
+  String get soundNormAutoHint =>
+      'Bir albümü sırayla dinlerken albüm; çalma listeleri, radyo ve karışıkta parça.';
+
+  @override
+  String get soundNormFallback =>
+      'Jellyfin\'in henüz analiz etmediği şarkılar, analiz edilmiş tipik bir şarkı gibi 7 dB daha düşük çalar.';
+
+  @override
+  String get soundPreamp => 'Ön yükseltme';
+
+  @override
+  String get soundPreampHint =>
+      'Normalleştirilen her şarkıya eklenir. Her şey çok kısık geliyorsa artırın.';
+
+  @override
+  String get soundPreampCapped =>
+      'Bu cihazda ses düzeyi orijinalin üstüne çıkamaz: 0 dB üzerindeki kazanç sınırlanır.';
+
+  @override
+  String get soundEqualizer => 'Ekolayzır';
+
+  @override
+  String get soundEqOff => 'Kapalı';
+
+  @override
+  String get soundEqUnavailableIos =>
+      'Ekolayzır henüz iPhone ve iPad\'de kullanılamıyor.';
+
+  @override
+  String get soundEqUnavailable => 'Ekolayzır bu cihazda kullanılamıyor.';
+
+  @override
+  String get soundCastNote =>
+      'Yayın sırasında normalleştirme ve ekolayzır uygulanmaz: ses diğer cihazdan gelir.';
+
+  @override
+  String get soundSystem => 'Sistem';
+
+  @override
+  String get soundSystemSettings => 'Sistem ses ayarları';
+
+  @override
+  String get soundSystemSettingsHint =>
+      'Üreticinin ses efektleri ve uzamsal ses.';
+
+  @override
+  String get soundSpatial => 'Uzamsal ses';
+
+  @override
+  String get soundSpatialOn => 'Sistemde açık';
+
+  @override
+  String get soundSpatialOff => 'Sistemde kapalı';
+
+  @override
+  String get soundSpatialUnavailable => 'Mevcut ses çıkışıyla kullanılamıyor';
+
+  @override
+  String get eqPresets => 'Hazır ayarlar';
+
+  @override
+  String get eqCustom => 'Özel';
+
+  @override
+  String get eqPreamp => 'Ön yükseltme';
+
+  @override
+  String eqClipWarning(String db) {
+    return '0 dB üzerindeki bantlar bozulmaya yol açabilir. Ön yükseltmeyi $db değerine indirin.';
+  }
+
+  @override
+  String get eqFixClipping => 'Düzelt';
+
+  @override
+  String get eqBassBoost => 'Bas güçlendirme';
+
+  @override
+  String get eqSurround => 'Çevresel ses';
+
+  @override
+  String get eqSurroundHint => 'Stereo sesi genişletir; en iyisi kulaklıkla.';
+
+  @override
+  String get eqStrength => 'Yoğunluk';
+
+  @override
+  String get eqSaveProfile => 'Profil olarak kaydet';
+
+  @override
+  String get eqProfileName => 'Profil adı';
+
+  @override
+  String get eqRename => 'Yeniden adlandır';
+
+  @override
+  String get eqDelete => 'Sil';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return '\"$name\" profili silinsin mi?';
+  }
+
+  @override
+  String get eqReset => 'Sıfırla';
+
+  @override
+  String get eqResetConfirm =>
+      'Ekolayzır düz ayara, ön yükseltme, bas ve çevresel ses olmadan döndürülsün mü? Kayıtlı profilleriniz kalır.';
+
+  @override
+  String get eqProfileSaved => 'Profil kaydedildi';
+
+  @override
+  String get eqPresetFlat => 'Düz';
+
+  @override
+  String get eqPresetBassBoost => 'Bas artırma';
+
+  @override
+  String get eqPresetBassReducer => 'Bas azaltma';
+
+  @override
+  String get eqPresetTrebleBoost => 'Tiz artırma';
+
+  @override
+  String get eqPresetTrebleReducer => 'Tiz azaltma';
+
+  @override
+  String get eqPresetVocal => 'Vokal';
+
+  @override
+  String get eqPresetRock => 'Rock';
+
+  @override
+  String get eqPresetPop => 'Pop';
+
+  @override
+  String get eqPresetJazz => 'Caz';
+
+  @override
+  String get eqPresetClassical => 'Klasik';
+
+  @override
+  String get eqPresetElectronic => 'Elektronik';
+
+  @override
+  String get eqPresetHipHop => 'Hip-hop';
+
+  @override
+  String get eqPresetAcoustic => 'Akustik';
+
+  @override
+  String get eqPresetPiano => 'Piyano';
+
+  @override
+  String get eqPresetLoudness => 'Düşük ses';
+
+  @override
+  String get eqPresetSmallSpeakers => 'Küçük hoparlörler';
+
+  @override
+  String get eqPresetSpokenWord => 'Konuşma';
+
+  @override
+  String get eqPresetLateNight => 'Gece';
+
+  @override
+  String get loginDiscovered => 'Ağınızdaki sunucular';
+
+  @override
+  String get loginDiscoverRefresh => 'Yeniden ara';
+
+  @override
+  String get loginDiscovering => 'Sunucular aranıyor…';
+
+  @override
+  String get loginDiscoverNone => 'Bu ağda sunucu bulunamadı.';
+
+  @override
+  String get loginErrBadAddress =>
+      'Bu adres geçerli görünmüyor. jellyfin.ornek.com veya 192.168.0.10:8096 gibi bir adres kullanın.';
+
+  @override
+  String get loginErrHostNotFound =>
+      'Bu adres bulunamadı. Yazımı kontrol edin.';
+
+  @override
+  String get loginErrRefused =>
+      'Cihaz yanıt veriyor ama bu portta dinleyen yok. Portu (Jellyfin 8096 kullanır) ve sunucunun çalıştığını kontrol edin.';
+
+  @override
+  String get loginErrTimeout =>
+      'Sunucu yanıt vermekte çok gecikti. Adresi ve bağlantınızı kontrol edin.';
+
+  @override
+  String get loginErrTls =>
+      'Güvenli bağlantı kurulamadı (geçersiz, süresi dolmuş veya kendinden imzalı sertifika). Sertifikayı düzeltin ya da ev ağınızda http:// kullanın.';
+
+  @override
+  String get loginErrNotJellyfin =>
+      'Bu adres yanıt verdi ama bir Jellyfin sunucusu değil. Yolu (ör. /jellyfin) ve portu kontrol edin.';
+
+  @override
+  String loginErrServer(int code) {
+    return 'Sunucuda bir hata oluştu ($code). Biraz sonra tekrar deneyin.';
+  }
+
+  @override
+  String get loginErrForbidden =>
+      'Bu hesabın oturum açmasına izin verilmiyor (devre dışı veya kilitli).';
+
+  @override
+  String get loginErrOffline => 'Bu cihazın ağ bağlantısı yok.';
 }

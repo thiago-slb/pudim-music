@@ -1625,5 +1625,101 @@
         "type": "String"
       }
     }
-  }
+  },
+  "soundTitle": "Som",
+  "soundSettingsSubtitle": "Normalização de volume e equalizador",
+  "soundNormalization": "Normalização de volume",
+  "soundNormOff": "Desligada",
+  "soundNormTrack": "Por música",
+  "soundNormAlbum": "Por álbum",
+  "soundNormAuto": "Automática",
+  "soundNormOffHint": "Cada música toca no volume em que foi gravada.",
+  "soundNormTrackHint": "Todas as músicas no mesmo volume, usando a análise do Jellyfin.",
+  "soundNormAlbumHint": "Os álbuns ficam no mesmo volume entre si, e cada um mantém seus momentos baixos e altos.",
+  "soundNormAutoHint": "Por álbum quando você ouve um álbum em ordem; por música em playlists, rádios e no aleatório.",
+  "soundNormFallback": "Músicas que o Jellyfin ainda não analisou tocam 7 dB mais baixo, como uma música típica já analisada.",
+  "soundPreamp": "Pré-amplificação",
+  "soundPreampHint": "Soma a todas as músicas normalizadas. Aumente se tudo parecer baixo demais.",
+  "soundPreampCapped": "Neste aparelho, o volume não passa do original: ganhos acima de 0 dB ficam limitados.",
+  "soundEqualizer": "Equalizador",
+  "soundEqOff": "Desligado",
+  "soundEqUnavailableIos": "O equalizador ainda não está disponível no iPhone e no iPad.",
+  "soundEqUnavailable": "O equalizador não está disponível neste aparelho.",
+  "soundCastNote": "Durante a transmissão, a normalização e o equalizador não se aplicam: o som sai do outro aparelho.",
+  "soundSystem": "Sistema",
+  "soundSystemSettings": "Configurações de som do sistema",
+  "soundSystemSettingsHint": "Efeitos de som do fabricante do aparelho e áudio espacial.",
+  "soundSpatial": "Áudio espacial",
+  "soundSpatialOn": "Ligado no sistema",
+  "soundSpatialOff": "Desligado no sistema",
+  "soundSpatialUnavailable": "Indisponível com a saída de som atual",
+  "eqPresets": "Predefinições",
+  "eqCustom": "Personalizado",
+  "eqPreamp": "Pré-amplificação",
+  "eqClipWarning": "Bandas acima de 0 dB podem distorcer. Baixe a pré-amplificação para {db}.",
+  "@eqClipWarning": {
+    "placeholders": {
+      "db": {
+        "type": "String"
+      }
+    }
+  },
+  "eqFixClipping": "Ajustar",
+  "eqBassBoost": "Reforço de graves",
+  "eqSurround": "Som espacial",
+  "eqSurroundHint": "Abre o som estéreo; melhor com fones de ouvido.",
+  "eqStrength": "Intensidade",
+  "eqSaveProfile": "Salvar como perfil",
+  "eqProfileName": "Nome do perfil",
+  "eqRename": "Renomear",
+  "eqDelete": "Excluir",
+  "eqDeleteConfirm": "Excluir o perfil \"{name}\"?",
+  "@eqDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eqReset": "Redefinir",
+  "eqResetConfirm": "Voltar o equalizador ao plano, sem pré-amplificação, graves ou som espacial? Seus perfis salvos continuam.",
+  "eqProfileSaved": "Perfil salvo",
+  "eqPresetFlat": "Plano",
+  "eqPresetBassBoost": "Mais graves",
+  "eqPresetBassReducer": "Menos graves",
+  "eqPresetTrebleBoost": "Mais agudos",
+  "eqPresetTrebleReducer": "Menos agudos",
+  "eqPresetVocal": "Voz",
+  "eqPresetRock": "Rock",
+  "eqPresetPop": "Pop",
+  "eqPresetJazz": "Jazz",
+  "eqPresetClassical": "Clássica",
+  "eqPresetElectronic": "Eletrônica",
+  "eqPresetHipHop": "Hip-hop",
+  "eqPresetAcoustic": "Acústico",
+  "eqPresetPiano": "Piano",
+  "eqPresetLoudness": "Volume baixo",
+  "eqPresetSmallSpeakers": "Alto-falantes pequenos",
+  "eqPresetSpokenWord": "Fala e podcasts",
+  "eqPresetLateNight": "Noite",
+  "loginDiscovered": "Servidores na sua rede",
+  "loginDiscoverRefresh": "Procurar de novo",
+  "loginDiscovering": "Procurando servidores…",
+  "loginDiscoverNone": "Nenhum servidor encontrado nesta rede.",
+  "loginErrBadAddress": "Esse endereço não parece válido. Use algo como jellyfin.exemplo.com ou 192.168.0.10:8096.",
+  "loginErrHostNotFound": "Não encontrei esse endereço. Confira se está escrito certo.",
+  "loginErrRefused": "O aparelho respondeu, mas nada atende nessa porta. Confira a porta (o Jellyfin usa 8096) e se o servidor está ligado.",
+  "loginErrTimeout": "O servidor demorou demais para responder. Confira o endereço e a conexão.",
+  "loginErrTls": "A conexão segura falhou (certificado inválido, vencido ou autoassinado). Corrija o certificado ou, na rede de casa, use http://.",
+  "loginErrNotJellyfin": "Esse endereço respondeu, mas não é um servidor Jellyfin. Confira o caminho (ex.: /jellyfin) e a porta.",
+  "loginErrServer": "O servidor teve um erro ({code}). Tente de novo daqui a pouco.",
+  "@loginErrServer": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "loginErrForbidden": "Esta conta não tem permissão para entrar (desativada ou bloqueada).",
+  "loginErrOffline": "Este aparelho está sem conexão com a rede."
 }

@@ -2421,4 +2421,255 @@ class L10nFr extends L10n {
 
   @override
   String get similarNotInLibrary => 'Absent de votre bibliothèque';
+
+  @override
+  String get soundTitle => 'Son';
+
+  @override
+  String get soundSettingsSubtitle => 'Normalisation du volume et égaliseur';
+
+  @override
+  String get soundNormalization => 'Normalisation du volume';
+
+  @override
+  String get soundNormOff => 'Désactivée';
+
+  @override
+  String get soundNormTrack => 'Par titre';
+
+  @override
+  String get soundNormAlbum => 'Par album';
+
+  @override
+  String get soundNormAuto => 'Automatique';
+
+  @override
+  String get soundNormOffHint =>
+      'Chaque titre est lu au niveau auquel il a été masterisé.';
+
+  @override
+  String get soundNormTrackHint =>
+      'Tous les titres au même volume, grâce à l\'analyse de Jellyfin.';
+
+  @override
+  String get soundNormAlbumHint =>
+      'Les albums sont au même niveau entre eux, et chacun garde ses passages calmes et forts.';
+
+  @override
+  String get soundNormAutoHint =>
+      'Par album quand vous écoutez un album dans l’ordre ; par titre dans les playlists, radios et en aléatoire.';
+
+  @override
+  String get soundNormFallback =>
+      'Les titres que Jellyfin n\'a pas encore analysés sont joués 7 dB plus bas, comme un titre analysé typique.';
+
+  @override
+  String get soundPreamp => 'Préamplification';
+
+  @override
+  String get soundPreampHint =>
+      'S’ajoute à tous les titres normalisés. Augmentez-la si tout semble trop faible.';
+
+  @override
+  String get soundPreampCapped =>
+      'Sur cet appareil, le niveau ne peut pas dépasser l\'original : le gain au-delà de 0 dB est plafonné.';
+
+  @override
+  String get soundEqualizer => 'Égaliseur';
+
+  @override
+  String get soundEqOff => 'Désactivé';
+
+  @override
+  String get soundEqUnavailableIos =>
+      'L\'égaliseur n\'est pas encore disponible sur iPhone et iPad.';
+
+  @override
+  String get soundEqUnavailable =>
+      'L\'égaliseur n\'est pas disponible sur cet appareil.';
+
+  @override
+  String get soundCastNote =>
+      'Pendant la diffusion, la normalisation et l\'égaliseur ne s\'appliquent pas : le son sort de l\'autre appareil.';
+
+  @override
+  String get soundSystem => 'Système';
+
+  @override
+  String get soundSystemSettings => 'Réglages du son du système';
+
+  @override
+  String get soundSystemSettingsHint =>
+      'Effets sonores du fabricant et audio spatial.';
+
+  @override
+  String get soundSpatial => 'Audio spatial';
+
+  @override
+  String get soundSpatialOn => 'Activé dans le système';
+
+  @override
+  String get soundSpatialOff => 'Désactivé dans le système';
+
+  @override
+  String get soundSpatialUnavailable =>
+      'Indisponible avec la sortie audio actuelle';
+
+  @override
+  String get eqPresets => 'Préréglages';
+
+  @override
+  String get eqCustom => 'Personnalisé';
+
+  @override
+  String get eqPreamp => 'Préamplification';
+
+  @override
+  String eqClipWarning(String db) {
+    return 'Les bandes au-dessus de 0 dB peuvent saturer. Baissez la préamplification à $db.';
+  }
+
+  @override
+  String get eqFixClipping => 'Corriger';
+
+  @override
+  String get eqBassBoost => 'Renforcement des basses';
+
+  @override
+  String get eqSurround => 'Son surround';
+
+  @override
+  String get eqSurroundHint => 'Élargit le son stéréo ; idéal avec un casque.';
+
+  @override
+  String get eqStrength => 'Intensité';
+
+  @override
+  String get eqSaveProfile => 'Enregistrer comme profil';
+
+  @override
+  String get eqProfileName => 'Nom du profil';
+
+  @override
+  String get eqRename => 'Renommer';
+
+  @override
+  String get eqDelete => 'Supprimer';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return 'Supprimer le profil « $name » ?';
+  }
+
+  @override
+  String get eqReset => 'Réinitialiser';
+
+  @override
+  String get eqResetConfirm =>
+      'Remettre l\'égaliseur à plat, sans préamplification, basses ni surround ? Vos profils enregistrés sont conservés.';
+
+  @override
+  String get eqProfileSaved => 'Profil enregistré';
+
+  @override
+  String get eqPresetFlat => 'Plat';
+
+  @override
+  String get eqPresetBassBoost => 'Plus de basses';
+
+  @override
+  String get eqPresetBassReducer => 'Moins de basses';
+
+  @override
+  String get eqPresetTrebleBoost => 'Plus d’aigus';
+
+  @override
+  String get eqPresetTrebleReducer => 'Moins d’aigus';
+
+  @override
+  String get eqPresetVocal => 'Voix';
+
+  @override
+  String get eqPresetRock => 'Rock';
+
+  @override
+  String get eqPresetPop => 'Pop';
+
+  @override
+  String get eqPresetJazz => 'Jazz';
+
+  @override
+  String get eqPresetClassical => 'Classique';
+
+  @override
+  String get eqPresetElectronic => 'Électro';
+
+  @override
+  String get eqPresetHipHop => 'Hip-hop';
+
+  @override
+  String get eqPresetAcoustic => 'Acoustique';
+
+  @override
+  String get eqPresetPiano => 'Piano';
+
+  @override
+  String get eqPresetLoudness => 'Volume faible';
+
+  @override
+  String get eqPresetSmallSpeakers => 'Petits haut-parleurs';
+
+  @override
+  String get eqPresetSpokenWord => 'Voix parlée';
+
+  @override
+  String get eqPresetLateNight => 'Nuit';
+
+  @override
+  String get loginDiscovered => 'Serveurs sur votre réseau';
+
+  @override
+  String get loginDiscoverRefresh => 'Rechercher à nouveau';
+
+  @override
+  String get loginDiscovering => 'Recherche de serveurs…';
+
+  @override
+  String get loginDiscoverNone => 'Aucun serveur trouvé sur ce réseau.';
+
+  @override
+  String get loginErrBadAddress =>
+      'Cette adresse ne semble pas valide. Utilisez par exemple jellyfin.exemple.com ou 192.168.0.10:8096.';
+
+  @override
+  String get loginErrHostNotFound =>
+      'Adresse introuvable. Vérifiez l\'orthographe.';
+
+  @override
+  String get loginErrRefused =>
+      'La machine a répondu, mais rien n\'écoute sur ce port. Vérifiez le port (Jellyfin utilise 8096) et que le serveur est démarré.';
+
+  @override
+  String get loginErrTimeout =>
+      'Le serveur a mis trop de temps à répondre. Vérifiez l’adresse et votre connexion.';
+
+  @override
+  String get loginErrTls =>
+      'La connexion sécurisée a échoué (certificat invalide, expiré ou auto-signé). Corrigez le certificat ou, sur votre réseau local, utilisez http://.';
+
+  @override
+  String get loginErrNotJellyfin =>
+      'Cette adresse a répondu, mais ce n\'est pas un serveur Jellyfin. Vérifiez le chemin (ex. /jellyfin) et le port.';
+
+  @override
+  String loginErrServer(int code) {
+    return 'Le serveur a rencontré une erreur ($code). Réessayez dans un instant.';
+  }
+
+  @override
+  String get loginErrForbidden =>
+      'Ce compte n\'est pas autorisé à se connecter (désactivé ou verrouillé).';
+
+  @override
+  String get loginErrOffline => 'Cet appareil n\'a pas de connexion réseau.';
 }

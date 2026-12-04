@@ -3986,6 +3986,456 @@ abstract class L10n {
   /// In pt, this message translates to:
   /// **'Fora da sua biblioteca'**
   String get similarNotInLibrary;
+
+  /// No description provided for @soundTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Som'**
+  String get soundTitle;
+
+  /// No description provided for @soundSettingsSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Normalização de volume e equalizador'**
+  String get soundSettingsSubtitle;
+
+  /// No description provided for @soundNormalization.
+  ///
+  /// In pt, this message translates to:
+  /// **'Normalização de volume'**
+  String get soundNormalization;
+
+  /// No description provided for @soundNormOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligada'**
+  String get soundNormOff;
+
+  /// No description provided for @soundNormTrack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por música'**
+  String get soundNormTrack;
+
+  /// No description provided for @soundNormAlbum.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por álbum'**
+  String get soundNormAlbum;
+
+  /// No description provided for @soundNormAuto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Automática'**
+  String get soundNormAuto;
+
+  /// No description provided for @soundNormOffHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cada música toca no volume em que foi gravada.'**
+  String get soundNormOffHint;
+
+  /// No description provided for @soundNormTrackHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todas as músicas no mesmo volume, usando a análise do Jellyfin.'**
+  String get soundNormTrackHint;
+
+  /// No description provided for @soundNormAlbumHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os álbuns ficam no mesmo volume entre si, e cada um mantém seus momentos baixos e altos.'**
+  String get soundNormAlbumHint;
+
+  /// No description provided for @soundNormAutoHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por álbum quando você ouve um álbum em ordem; por música em playlists, rádios e no aleatório.'**
+  String get soundNormAutoHint;
+
+  /// No description provided for @soundNormFallback.
+  ///
+  /// In pt, this message translates to:
+  /// **'Músicas que o Jellyfin ainda não analisou tocam 7 dB mais baixo, como uma música típica já analisada.'**
+  String get soundNormFallback;
+
+  /// No description provided for @soundPreamp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pré-amplificação'**
+  String get soundPreamp;
+
+  /// No description provided for @soundPreampHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Soma a todas as músicas normalizadas. Aumente se tudo parecer baixo demais.'**
+  String get soundPreampHint;
+
+  /// No description provided for @soundPreampCapped.
+  ///
+  /// In pt, this message translates to:
+  /// **'Neste aparelho, o volume não passa do original: ganhos acima de 0 dB ficam limitados.'**
+  String get soundPreampCapped;
+
+  /// No description provided for @soundEqualizer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Equalizador'**
+  String get soundEqualizer;
+
+  /// No description provided for @soundEqOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligado'**
+  String get soundEqOff;
+
+  /// No description provided for @soundEqUnavailableIos.
+  ///
+  /// In pt, this message translates to:
+  /// **'O equalizador ainda não está disponível no iPhone e no iPad.'**
+  String get soundEqUnavailableIos;
+
+  /// No description provided for @soundEqUnavailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'O equalizador não está disponível neste aparelho.'**
+  String get soundEqUnavailable;
+
+  /// No description provided for @soundCastNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Durante a transmissão, a normalização e o equalizador não se aplicam: o som sai do outro aparelho.'**
+  String get soundCastNote;
+
+  /// No description provided for @soundSystem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sistema'**
+  String get soundSystem;
+
+  /// No description provided for @soundSystemSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações de som do sistema'**
+  String get soundSystemSettings;
+
+  /// No description provided for @soundSystemSettingsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Efeitos de som do fabricante do aparelho e áudio espacial.'**
+  String get soundSystemSettingsHint;
+
+  /// No description provided for @soundSpatial.
+  ///
+  /// In pt, this message translates to:
+  /// **'Áudio espacial'**
+  String get soundSpatial;
+
+  /// No description provided for @soundSpatialOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligado no sistema'**
+  String get soundSpatialOn;
+
+  /// No description provided for @soundSpatialOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligado no sistema'**
+  String get soundSpatialOff;
+
+  /// No description provided for @soundSpatialUnavailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Indisponível com a saída de som atual'**
+  String get soundSpatialUnavailable;
+
+  /// No description provided for @eqPresets.
+  ///
+  /// In pt, this message translates to:
+  /// **'Predefinições'**
+  String get eqPresets;
+
+  /// No description provided for @eqCustom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personalizado'**
+  String get eqCustom;
+
+  /// No description provided for @eqPreamp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pré-amplificação'**
+  String get eqPreamp;
+
+  /// No description provided for @eqClipWarning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bandas acima de 0 dB podem distorcer. Baixe a pré-amplificação para {db}.'**
+  String eqClipWarning(String db);
+
+  /// No description provided for @eqFixClipping.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajustar'**
+  String get eqFixClipping;
+
+  /// No description provided for @eqBassBoost.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reforço de graves'**
+  String get eqBassBoost;
+
+  /// No description provided for @eqSurround.
+  ///
+  /// In pt, this message translates to:
+  /// **'Som espacial'**
+  String get eqSurround;
+
+  /// No description provided for @eqSurroundHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abre o som estéreo; melhor com fones de ouvido.'**
+  String get eqSurroundHint;
+
+  /// No description provided for @eqStrength.
+  ///
+  /// In pt, this message translates to:
+  /// **'Intensidade'**
+  String get eqStrength;
+
+  /// No description provided for @eqSaveProfile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar como perfil'**
+  String get eqSaveProfile;
+
+  /// No description provided for @eqProfileName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do perfil'**
+  String get eqProfileName;
+
+  /// No description provided for @eqRename.
+  ///
+  /// In pt, this message translates to:
+  /// **'Renomear'**
+  String get eqRename;
+
+  /// No description provided for @eqDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir'**
+  String get eqDelete;
+
+  /// No description provided for @eqDeleteConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir o perfil \"{name}\"?'**
+  String eqDeleteConfirm(String name);
+
+  /// No description provided for @eqReset.
+  ///
+  /// In pt, this message translates to:
+  /// **'Redefinir'**
+  String get eqReset;
+
+  /// No description provided for @eqResetConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar o equalizador ao plano, sem pré-amplificação, graves ou som espacial? Seus perfis salvos continuam.'**
+  String get eqResetConfirm;
+
+  /// No description provided for @eqProfileSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfil salvo'**
+  String get eqProfileSaved;
+
+  /// No description provided for @eqPresetFlat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano'**
+  String get eqPresetFlat;
+
+  /// No description provided for @eqPresetBassBoost.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais graves'**
+  String get eqPresetBassBoost;
+
+  /// No description provided for @eqPresetBassReducer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Menos graves'**
+  String get eqPresetBassReducer;
+
+  /// No description provided for @eqPresetTrebleBoost.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais agudos'**
+  String get eqPresetTrebleBoost;
+
+  /// No description provided for @eqPresetTrebleReducer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Menos agudos'**
+  String get eqPresetTrebleReducer;
+
+  /// No description provided for @eqPresetVocal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz'**
+  String get eqPresetVocal;
+
+  /// No description provided for @eqPresetRock.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rock'**
+  String get eqPresetRock;
+
+  /// No description provided for @eqPresetPop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pop'**
+  String get eqPresetPop;
+
+  /// No description provided for @eqPresetJazz.
+  ///
+  /// In pt, this message translates to:
+  /// **'Jazz'**
+  String get eqPresetJazz;
+
+  /// No description provided for @eqPresetClassical.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clássica'**
+  String get eqPresetClassical;
+
+  /// No description provided for @eqPresetElectronic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Eletrônica'**
+  String get eqPresetElectronic;
+
+  /// No description provided for @eqPresetHipHop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hip-hop'**
+  String get eqPresetHipHop;
+
+  /// No description provided for @eqPresetAcoustic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acústico'**
+  String get eqPresetAcoustic;
+
+  /// No description provided for @eqPresetPiano.
+  ///
+  /// In pt, this message translates to:
+  /// **'Piano'**
+  String get eqPresetPiano;
+
+  /// No description provided for @eqPresetLoudness.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume baixo'**
+  String get eqPresetLoudness;
+
+  /// No description provided for @eqPresetSmallSpeakers.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alto-falantes pequenos'**
+  String get eqPresetSmallSpeakers;
+
+  /// No description provided for @eqPresetSpokenWord.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fala e podcasts'**
+  String get eqPresetSpokenWord;
+
+  /// No description provided for @eqPresetLateNight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Noite'**
+  String get eqPresetLateNight;
+
+  /// No description provided for @loginDiscovered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Servidores na sua rede'**
+  String get loginDiscovered;
+
+  /// No description provided for @loginDiscoverRefresh.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procurar de novo'**
+  String get loginDiscoverRefresh;
+
+  /// No description provided for @loginDiscovering.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procurando servidores…'**
+  String get loginDiscovering;
+
+  /// No description provided for @loginDiscoverNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum servidor encontrado nesta rede.'**
+  String get loginDiscoverNone;
+
+  /// No description provided for @loginErrBadAddress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esse endereço não parece válido. Use algo como jellyfin.exemplo.com ou 192.168.0.10:8096.'**
+  String get loginErrBadAddress;
+
+  /// No description provided for @loginErrHostNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não encontrei esse endereço. Confira se está escrito certo.'**
+  String get loginErrHostNotFound;
+
+  /// No description provided for @loginErrRefused.
+  ///
+  /// In pt, this message translates to:
+  /// **'O aparelho respondeu, mas nada atende nessa porta. Confira a porta (o Jellyfin usa 8096) e se o servidor está ligado.'**
+  String get loginErrRefused;
+
+  /// No description provided for @loginErrTimeout.
+  ///
+  /// In pt, this message translates to:
+  /// **'O servidor demorou demais para responder. Confira o endereço e a conexão.'**
+  String get loginErrTimeout;
+
+  /// No description provided for @loginErrTls.
+  ///
+  /// In pt, this message translates to:
+  /// **'A conexão segura falhou (certificado inválido, vencido ou autoassinado). Corrija o certificado ou, na rede de casa, use http://.'**
+  String get loginErrTls;
+
+  /// No description provided for @loginErrNotJellyfin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esse endereço respondeu, mas não é um servidor Jellyfin. Confira o caminho (ex.: /jellyfin) e a porta.'**
+  String get loginErrNotJellyfin;
+
+  /// No description provided for @loginErrServer.
+  ///
+  /// In pt, this message translates to:
+  /// **'O servidor teve um erro ({code}). Tente de novo daqui a pouco.'**
+  String loginErrServer(int code);
+
+  /// No description provided for @loginErrForbidden.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta conta não tem permissão para entrar (desativada ou bloqueada).'**
+  String get loginErrForbidden;
+
+  /// No description provided for @loginErrOffline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este aparelho está sem conexão com a rede.'**
+  String get loginErrOffline;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
