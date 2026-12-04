@@ -5,7 +5,7 @@ import 'dart:math';
 
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
@@ -19,7 +19,12 @@ import '../state/offline.dart';
 import '../state/session.dart';
 import '../api/response_cache.dart';
 import 'media_session.dart';
+import 'queue_edit.dart';
 import '../l10n/l10n.dart';
+import '../diag/diag.dart';
+import 'loudness.dart';
+import 'sound_engine.dart';
+import 'sound_settings.dart';
 
 enum RepeatMode { off, all, one }
 
@@ -161,7 +166,10 @@ bool takeOverCloudState({
 }) => updated > seen && device != me;
 
 class PlayerController extends Notifier<QueueState> {
-  final AudioPlayer audio = AudioPlayer();
+  /// Equalizer, loudness enhancer, bass boost and surround (Settings > Sound). Created before
+  /// [audio]: on Android the player must be built with the effects in its pipeline.
+  late final SoundEngine sound = SoundEngine.create(ref.read(prefsProvider));
+  late final AudioPlayer audio = AudioPlayer(audioPipeline: sound.pipeline);
   final _subs = <StreamSubscription>[];
   Timer? _progressTimer;
   Item? _reported; // track Jellyfin knows is playing
@@ -218,6 +226,7 @@ class PlayerController extends Notifier<QueueState> {
   String? _preId; // id of the track loaded after the current one (null = none)
   bool _busy = false; // swapping the player's tracks (not to be confused with an automatic advance)
   Timer? _syncSoon;
+  Timer? _cloudSoon; // queue edited: sends it to the panel shortly (a drag can be many moves)
 
   // Volume: the slider's × the track's normalization × the sleep timer's fade.
   double _userVol = 0.8;
@@ -254,6 +263,14 @@ class PlayerController extends Notifier<QueueState> {
     _userVol = prefs.getDouble('volume') ?? 0.8;
     autoplay = prefs.getBool('autoplay') ?? true;
     _subs.add(audio.playerStateStream.listen(_onPlayerState));
+    // Sound settings apply live, without restarting the track.
+    sound.apply(ref.read(soundProvider).eq);
+    ref.listen(soundProvider, (prev, next) {
+      if (!identical(prev?.eq, next.eq)) sound.apply(next.eq);
+      _ensureAlbumGain(state.current);
+      _applyVolume();
+    });
+    _subs.add(audio.androidAudioSessionIdStream.listen(sound.onSession));
     _subs.add(
       audio.positionDiscontinuityStream.listen((d) {
         if (d.reason == PositionDiscontinuityReason.autoAdvance) {
@@ -321,9 +338,11 @@ class PlayerController extends Notifier<QueueState> {
       _saveTimer?.cancel();
       life.dispose();
       _syncSoon?.cancel();
+      _cloudSoon?.cancel();
       _volume.close();
       _remotePos.close();
       audio.dispose();
+      sound.dispose();
     });
     return _restore(prefs.getString(_saveKey));
   }
@@ -393,10 +412,7 @@ class PlayerController extends Notifier<QueueState> {
     for (var i = 0; i < items.length; i++) {
       at.putIfAbsent(items[i].id, () => i);
     }
-    return [
-      for (final t in _unshuffled)
-        ?at.remove(t.id),
-    ];
+    return [for (final t in _unshuffled) ?at.remove(t.id)];
   }
 
   /// Sends the queue and position to the panel, for another device to resume from.
@@ -415,7 +431,7 @@ class PlayerController extends Notifier<QueueState> {
         ref.read(prefsProvider).setInt(_seenKey, up);
       }
     } catch (e) {
-      debugPrint('resume: send failed: $e');
+      Diag.w('resume', 'send failed', e);
     }
   }
 
@@ -463,11 +479,12 @@ class PlayerController extends Notifier<QueueState> {
       _preId = null;
       state = next;
       _save();
-      debugPrint(
-        'resume: took the queue from another device (${next.queue.length} tracks)',
+      Diag.i(
+        'resume',
+        'took the queue from another device (${next.queue.length} tracks)',
       );
     } catch (e) {
-      debugPrint('resume: read failed: $e');
+      Diag.w('resume', 'read failed', e);
     } finally {
       _pulling = false;
     }
@@ -501,7 +518,8 @@ class PlayerController extends Notifier<QueueState> {
         smart: j['sm'] == true,
         recommended: {for (final x in (j['rec'] as List? ?? const [])) '$x'},
       );
-    } catch (_) {
+    } catch (e) {
+      Diag.w('player', 'saved queue unreadable, starting empty', e);
       return const QueueState(); // old or corrupted format: starts empty
     }
   }
@@ -518,7 +536,8 @@ class PlayerController extends Notifier<QueueState> {
   Future<Jellyfin?> apiReady() async {
     try {
       return (await ref.read(sessionProvider.future))?.api;
-    } catch (_) {
+    } catch (e) {
+      Diag.w('player', 'session not available', e);
       return null;
     }
   }
@@ -670,7 +689,9 @@ class PlayerController extends Notifier<QueueState> {
             recs.add(t);
           }
         }
-      } catch (_) {}
+      } catch (e) {
+        Diag.w('player', 'smart shuffle mix failed', e);
+      }
     }
     if (!ref.mounted) return;
     if (!state.smart || recs.isEmpty) return; // turned off while fetching
@@ -829,7 +850,8 @@ class PlayerController extends Notifier<QueueState> {
           !c.contains(ConnectivityResult.wifi) &&
           !c.contains(ConnectivityResult.ethernet);
       return p.getInt(mobile ? 'qMobile' : 'qWifi') ?? 0;
-    } catch (_) {
+    } catch (e) {
+      Diag.w('player', 'connectivity check failed', e);
       return p.getInt('qWifi') ?? 0;
     }
   }
@@ -903,7 +925,9 @@ class PlayerController extends Notifier<QueueState> {
       if (nextItem != null) {
         try {
           nextSrc = await _sourceFor(nextItem);
-        } catch (_) {}
+        } catch (e) {
+          Diag.w('player', 'next track not prepared', e);
+        }
       }
       if (state.current?.id != cur.id) {
         return; // the track changed while preparing
@@ -920,7 +944,8 @@ class PlayerController extends Notifier<QueueState> {
       _started(cur, play: play, at: at ?? Duration.zero);
       if (play) unawaited(audio.play());
       _scheduleSync(); // the queue may have changed while loading
-    } catch (_) {
+    } catch (e, st) {
+      Diag.e('player', 'track failed to load, skipping', e, st);
       if (!ref.mounted) return;
       // Problematic file: skips to the next one.
       if (state.index + 1 < state.queue.length) {
@@ -942,6 +967,8 @@ class PlayerController extends Notifier<QueueState> {
     _npSent = false;
     _scrobbled = false;
     _startedAt = DateTime.now();
+    _ensureAlbumGain(cur);
+    _ensureAlbumGain(state.next); // ready before a gapless change
     _applyVolume();
     if (_out == null) {
       unawaited(audio.setSpeed(cur.isPodcast ? podcastSpeed : 1.0));
@@ -1022,7 +1049,8 @@ class PlayerController extends Notifier<QueueState> {
       while ((audio.currentIndex ?? 0) > 0) {
         await audio.removeAudioSourceAt(0);
       }
-    } catch (_) {
+    } catch (e) {
+      Diag.w('player', 'could not drop played sources', e);
     } finally {
       _busy = false;
     }
@@ -1055,8 +1083,9 @@ class PlayerController extends Notifier<QueueState> {
           _preId = want.id;
         }
       }
-    } catch (_) {
+    } catch (e) {
       // no preloading: the next one loads when this one ends
+      Diag.w('player', 'preload failed', e);
     } finally {
       _busy = false;
     }
@@ -1072,25 +1101,76 @@ class PlayerController extends Notifier<QueueState> {
 
   double get volume => _userVol;
 
-  bool get normalize => ref.read(prefsProvider).getBool('normalize') ?? true;
+  /// Album normalization gains (dB) by album id; null = the album has no analysis or could not
+  /// be read. Fetched once per album and only when the mode needs it.
+  final _albumGain = <String, double?>{};
+  final _albumGainLoading = <String>{};
 
-  void setNormalize(bool v) {
-    ref.read(prefsProvider).setBool('normalize', v);
-    _applyVolume();
+  /// The queue is [t]'s own album played in order from the album (Auto mode uses album gain).
+  bool _inAlbumContext(Item t) =>
+      t.albumId != null &&
+      !state.shuffle &&
+      state.contextRoute == '/album/${t.albumId}';
+
+  bool _wantsAlbumGain(Item t) {
+    final mode = ref.read(soundProvider).mode;
+    return mode == NormalizationMode.album ||
+        (mode == NormalizationMode.auto && _inAlbumContext(t));
   }
 
-  /// How much to lower this track's volume so all of them match (Jellyfin analysis).
-  /// A track without analysis uses a typical value, so it does not end up louder than the others.
-  double get _gain {
+  /// Fetches the album gain of [t] when the mode will use it (the album page already has the
+  /// album, but the queue only keeps tracks).
+  void _ensureAlbumGain(Item? t) {
+    final id = t?.albumId;
+    if (t == null || id == null || id.isEmpty || t.isCatalog || t.isPodcast) {
+      return;
+    }
+    if (_albumGain.containsKey(id) || _albumGainLoading.contains(id)) return;
+    if (!_wantsAlbumGain(t)) return;
+    _albumGainLoading.add(id);
+    unawaited(() async {
+      double? g;
+      try {
+        g = (await _api.item(id)).normalizationGain;
+      } catch (_) {
+        // offline or no permission: falls back to the track gain
+      }
+      _albumGainLoading.remove(id);
+      if (!ref.mounted) return;
+      _albumGain[id] = g;
+      if (state.current?.albumId == id) _applyVolume();
+    }());
+  }
+
+  /// Normalization + equalizer pre-amp for the current track (dB).
+  double get _gainDb {
     final c = state.current;
-    if (!normalize || c == null || c.isPodcast) return 1;
-    return pow(10, (c.normalizationGain ?? -7) / 20).toDouble();
+    final s = ref.read(soundProvider);
+    var db = 0.0;
+    if (c != null && !c.isPodcast) {
+      db = normalizationDb(
+        mode: s.mode,
+        trackDb: c.normalizationGain,
+        albumDb: c.albumId == null ? null : _albumGain[c.albumId],
+        inAlbumContext: _inAlbumContext(c),
+        preampDb: s.preampDb,
+      );
+    }
+    if (s.eq.enabled && sound.hasEqualizer) db += s.eq.preampDb;
+    return db;
   }
 
   void _applyVolume() {
     // on the Chromecast, only when the user changes it
     if (_out != null) return;
-    unawaited(audio.setVolume((_userVol * _gain * _fade).clamp(0.0, 1.0)));
+    final plan = planGain(
+      userVolume: _userVol,
+      fade: _fade,
+      gainDb: _gainDb,
+      backend: sound.backend,
+    );
+    sound.setEnhancer(plan.enhancerDb);
+    unawaited(audio.setVolume(plan.volume));
   }
 
   /// Sleep timer: 1 = normal, 0 = muted (fades down over the last seconds).
@@ -1252,7 +1332,8 @@ class PlayerController extends Notifier<QueueState> {
         contextName: appL10n.audioRadioContext(state.current!.name),
       );
       return true;
-    } catch (_) {
+    } catch (e) {
+      Diag.w('player', 'radio extension failed', e);
       return false;
     }
   }
@@ -1389,6 +1470,7 @@ class PlayerController extends Notifier<QueueState> {
       q.insertAll(min(at, q.length), tracks);
       _backManual[0] += tracks.length;
       state = state.copyWith(queue: q);
+      _queueEdited();
       return;
     }
     q.insertAll(state.index + 1 + state.manualCount, tracks);
@@ -1396,6 +1478,7 @@ class PlayerController extends Notifier<QueueState> {
       queue: q,
       manualCount: state.manualCount + tracks.length,
     );
+    _queueEdited();
   }
 
   /// "Play next": right after the current one.
@@ -1410,27 +1493,61 @@ class PlayerController extends Notifier<QueueState> {
       queue: q,
       manualCount: state.manualCount + tracks.length,
     );
+    _queueEdited();
   }
 
-  void removeAt(int queueIndex) {
-    if (queueIndex <= state.index || queueIndex >= state.queue.length) return;
-    _backManual.clear();
-    final q = List<Item>.of(state.queue)..removeAt(queueIndex);
-    final wasManual = queueIndex <= state.index + state.manualCount;
-    state = state.copyWith(
-      queue: q,
-      manualCount: wasManual ? state.manualCount - 1 : state.manualCount,
-    );
+  /// The queue can be edited here (a Jam guest's queue is the host's).
+  bool get canEditQueue => remote == null;
+
+  /// The queue was edited by hand: saved now and sent to the panel shortly, so another device
+  /// that resumes gets the edited queue even while paused.
+  void _queueEdited() {
+    _save();
+    _cloudSoon?.cancel();
+    _cloudSoon = Timer(const Duration(seconds: 2), () {
+      if (ref.mounted) unawaited(_pushCloud());
+    });
   }
 
-  /// Reorders within what comes after the current one ([from]/[to] are queue indices).
-  void move(int from, int to) {
-    if (from <= state.index || to <= state.index) return;
+  QueueUndo? _apply(QueueEditResult r) {
+    if (identical(r.state, state)) return null;
     _backManual.clear();
-    final q = List<Item>.of(state.queue);
-    final t = q.removeAt(from);
-    q.insert(to > from ? to - 1 : to, t);
-    state = state.copyWith(queue: q);
+    _unshuffled = r.unshuffled;
+    state = r.state;
+    _queueEdited();
+    return r.removed.isEmpty ? null : QueueUndo(r.removed, state.queue);
+  }
+
+  /// Takes the upcoming track at [queueIndex] out; returns what [undo] needs to put it back.
+  QueueUndo? removeAt(int queueIndex) {
+    if (!canEditQueue) return null;
+    return _apply(removeFromQueue(state, _unshuffled, queueIndex));
+  }
+
+  /// Empties what comes after the current track (only the queued songs with [queuedOnly]); the
+  /// current one keeps playing.
+  QueueUndo? clearQueue({bool queuedOnly = false}) {
+    if (!canEditQueue) return null;
+    return _apply(clearUpcoming(state, _unshuffled, queuedOnly: queuedOnly));
+  }
+
+  /// Puts back what a removal or clear took out. False when the queue changed in another way
+  /// meanwhile (another list, shuffle...), where the old positions no longer mean anything.
+  bool undo(QueueUndo u) {
+    if (!canEditQueue || !identical(state.queue, u.after)) return false;
+    _apply(restoreRemoved(state, _unshuffled, u.removed));
+    return true;
+  }
+
+  /// Reorders within what comes after the current one ([from]/[to] are queue indices; [to] is
+  /// the index before removing [from], as in a reorderable list).
+  void move(int from, int to) => moveTo(from, to > from ? to - 1 : to);
+
+  /// Moves the upcoming track at [from] to end up at queue position [to]; [manual] chooses the
+  /// section on the boundary between "Next in queue" and "Next from" (see [moveInQueue]).
+  void moveTo(int from, int to, {bool? manual}) {
+    if (!canEditQueue) return;
+    _apply(moveInQueue(state, _unshuffled, from, to, manual: manual));
   }
 
   /// Shuffle → Smart Shuffle (in a playlist) → off. [smartStep] false (car, notification, whose

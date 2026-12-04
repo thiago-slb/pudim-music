@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +12,7 @@ import '../../state/session.dart';
 import '../colors.dart';
 import '../theme.dart';
 import '../widgets/theme_bits.dart';
+import '../widgets/a11y.dart';
 import '../widgets/actions.dart';
 import '../widgets/common.dart';
 import '../widgets/offline_banner.dart';
@@ -165,6 +167,19 @@ class MobileNavBar extends StatelessWidget {
     ];
     final style = Pm.current.style;
     final safe = MediaQuery.paddingOf(context).bottom;
+    final material = MaterialLocalizations.of(context);
+    // Each tab is one button for screen readers: its name, "selected" on the open one and
+    // "Tab 2 of 4".
+    Widget tab(int n, int i, String label, Widget child) => Semantics(
+      container: true,
+      button: true,
+      selected: i == index,
+      label: label,
+      hint: material.tabLabel(tabIndex: n + 1, tabCount: items.length),
+      onTap: () => onTap(i),
+      excludeSemantics: true,
+      child: child,
+    );
     if (style == UiStyle.retro) {
       // Raised gray panel with a row of bevel keys; the open tab is pressed in, with an
       // LCD-green label.
@@ -173,38 +188,43 @@ class MobileNavBar extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(6, 6, 6, 6 + safe),
         child: Row(
           children: [
-            for (final (i, icon, selIcon, label) in items)
+            for (final (n, (i, icon, selIcon, label)) in items.indexed)
               Expanded(
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => onTap(i),
-                  child: Container(
-                    height: 46,
-                    margin: const EdgeInsets.symmetric(horizontal: 2),
-                    decoration: bevel(
-                      pressed: i == index,
-                      color: i == index ? Colors.black : Pm.elevated,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          i == index ? selIcon : icon,
-                          size: 18,
-                          color: i == index ? Pm.accent : Pm.text,
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          label.toUpperCase(),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 10,
-                            letterSpacing: 1,
+                child: tab(
+                  n,
+                  i,
+                  label,
+                  GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => onTap(i),
+                    child: Container(
+                      height: scaledHeight(context, 48, text: 13),
+                      margin: const EdgeInsets.symmetric(horizontal: 2),
+                      decoration: bevel(
+                        pressed: i == index,
+                        color: i == index ? Colors.black : Pm.elevated,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            i == index ? selIcon : icon,
+                            size: 18,
                             color: i == index ? Pm.accent : Pm.text,
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 2),
+                          Text(
+                            label.toUpperCase(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11,
+                              letterSpacing: 0.8,
+                              color: i == index ? Pm.accent : Pm.text,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -214,7 +234,7 @@ class MobileNavBar extends StatelessWidget {
       );
     }
 
-    Widget item(int i, IconData icon, IconData selIcon, String label) {
+    Widget item(int n, int i, IconData icon, IconData selIcon, String label) {
       final sel = i == index;
       final color = sel
           ? (style == UiStyle.glass ? Pm.accent : Pm.text)
@@ -239,32 +259,37 @@ class MobileNavBar extends StatelessWidget {
         );
       }
       return Expanded(
-        child: InkResponse(
-          onTap: () => onTap(i),
-          // Shrinks to fit the 64 px bar: the Wave highlight pill plus a large system font made
-          // the selected tab taller than the bar.
-          child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ic,
-                  const SizedBox(height: 4),
-                  Text(
-                    label,
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: color,
-                      fontWeight: sel
-                          ? (style == UiStyle.wave
-                                ? FontWeight.w800
-                                : FontWeight.w600)
-                          : FontWeight.w400,
+        child: tab(
+          n,
+          i,
+          label,
+          InkResponse(
+            onTap: () => onTap(i),
+            // Shrinks to fit the 64 px bar: the Wave highlight pill plus a large system font made
+            // the selected tab taller than the bar.
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ic,
+                    const SizedBox(height: 4),
+                    Text(
+                      label,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: color,
+                        fontWeight: sel
+                            ? (style == UiStyle.wave
+                                  ? FontWeight.w800
+                                  : FontWeight.w600)
+                            : FontWeight.w400,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -299,9 +324,14 @@ class MobileNavBar extends StatelessWidget {
     return Container(
       decoration: decoration,
       padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
-      height: 64 + MediaQuery.paddingOf(context).bottom,
+      // Grows with the system text size so the labels are not shrunk back down.
+      height:
+          scaledHeight(context, 64, text: 15) +
+          MediaQuery.paddingOf(context).bottom,
       child: Row(
-        children: [for (final (i, a, b, l) in items) item(i, a, b, l)],
+        children: [
+          for (final (n, (i, a, b, l)) in items.indexed) item(n, i, a, b, l),
+        ],
       ),
     );
   }
@@ -343,44 +373,55 @@ class MiniPlayer extends ConsumerWidget {
       tooltip: q.playing ? l10n.commonPause : l10n.playerBarPlay,
       onPressed: c.togglePlay,
     );
-    final fav = IconButton(
-      icon: Icon(
-        cur.favorite ? Icons.check_circle : Icons.add_circle_outline,
-        color: cur.favorite ? Pm.accent : Pm.text,
+    final fav = ToggleSemantics(
+      label: l10n.a11yLike,
+      toggled: cur.favorite,
+      onTap: () => toggleFavorite(context, ref, cur),
+      child: IconButton(
+        icon: Icon(
+          cur.favorite ? Icons.check_circle : Icons.add_circle_outline,
+          color: cur.favorite ? Pm.accent : Pm.text,
+        ),
+        tooltip: cur.favorite
+            ? l10n.commonRemoveFromLiked
+            : l10n.commonAddToLiked,
+        onPressed: () => toggleFavorite(context, ref, cur),
       ),
-      tooltip: cur.favorite
-          ? l10n.commonRemoveFromLiked
-          : l10n.commonAddToLiked,
-      onPressed: () => toggleFavorite(context, ref, cur),
     );
-    Widget titles({Color? sub, double size = 14, FontWeight? weight}) => Column(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          cur.name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: size,
-            fontWeight: weight ?? FontWeight.w600,
+    // Text grows with the system font: the bar grows with it instead of cutting it off.
+    double tall(double base) => scaledHeight(context, base, text: 32);
+    // Read once in the mini player's own label.
+    Widget titles({Color? sub, double size = 14, FontWeight? weight}) =>
+        ExcludeSemantics(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                cur.name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: size,
+                  fontWeight: weight ?? FontWeight.w600,
+                ),
+              ),
+              Text(
+                cur.artistLine,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: sub ?? Colors.white70, fontSize: 12.5),
+              ),
+            ],
           ),
-        ),
-        Text(
-          cur.artistLine,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: sub ?? Colors.white70, fontSize: 12.5),
-        ),
-      ],
-    );
+        );
 
     final Widget body = switch (style) {
       // Flat strip glued to the bar, progress line on top, square cover.
       UiStyle.ruby => Container(
         color: Pm.elevated,
-        height: 64,
+        height: tall(64),
         child: Column(
           children: [
             const _MiniProgress(height: 2),
@@ -393,7 +434,7 @@ class MiniPlayer extends ConsumerWidget {
                   playBtn(),
                   IconButton(
                     icon: Icon(Icons.skip_next_rounded, color: Pm.text),
-                    tooltip: l10n.rightPanelNextUp,
+                    tooltip: l10n.playerBarForward,
                     onPressed: c.next,
                   ),
                 ],
@@ -405,7 +446,7 @@ class MiniPlayer extends ConsumerWidget {
       // Floating pill with a gradient and a round cover.
       UiStyle.wave => Container(
         margin: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-        height: 60,
+        height: tall(60),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(30),
           gradient: LinearGradient(
@@ -435,51 +476,67 @@ class MiniPlayer extends ConsumerWidget {
         child: Row(
           children: [
             Expanded(
-              child: Container(
-                height: 40,
-                padding: const EdgeInsets.symmetric(horizontal: 6),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF000000),
-                  border: Border.all(color: const Color(0xFF111116), width: 2),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Marquee(
-                            '${cur.artistLine} - ${cur.name}',
-                            style: TextStyle(color: Pm.accent, fontSize: 13),
-                          ),
-                          const _MiniTime(),
-                        ],
-                      ),
+              child: ExcludeSemantics(
+                child: Container(
+                  height: scaledHeight(context, 40, text: 28),
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF000000),
+                    border: Border.all(
+                      color: const Color(0xFF111116),
+                      width: 2,
                     ),
-                    LevelBars(playing: q.playing, height: 22),
-                  ],
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Marquee(
+                              '${cur.artistLine} - ${cur.name}',
+                              style: TextStyle(color: Pm.accent, fontSize: 13),
+                            ),
+                            const _MiniTime(),
+                          ],
+                        ),
+                      ),
+                      LevelBars(playing: q.playing, height: 22),
+                    ],
+                  ),
                 ),
               ),
             ),
             const SizedBox(width: 6),
-            RetroKey(Icons.skip_previous, width: 32, onPressed: c.previous),
+            RetroKey(
+              Icons.skip_previous,
+              label: l10n.a11yPrevious,
+              width: 32,
+              onPressed: c.previous,
+            ),
             const SizedBox(width: 2),
             RetroKey(
               q.playing ? Icons.pause : Icons.play_arrow,
+              label: q.playing ? l10n.commonPause : l10n.playerBarPlay,
               width: 36,
               on: q.playing,
               onPressed: c.togglePlay,
             ),
             const SizedBox(width: 2),
-            RetroKey(Icons.skip_next, width: 32, onPressed: c.next),
+            RetroKey(
+              Icons.skip_next,
+              label: l10n.playerBarForward,
+              width: 32,
+              onPressed: c.next,
+            ),
           ],
         ),
       ),
       // Glass capsule with an orb play button.
       UiStyle.glass => Container(
         margin: const EdgeInsets.fromLTRB(8, 0, 8, 6),
-        height: 62,
+        height: tall(62),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           gradient: LinearGradient(
@@ -504,7 +561,7 @@ class MiniPlayer extends ConsumerWidget {
                   Expanded(child: titles(sub: Pm.subdued)),
                   fav,
                   ThemedPlayButton(
-                    size: 44,
+                    size: 48,
                     playing: q.playing,
                     busy: q.buffering,
                     onPressed: c.togglePlay,
@@ -525,7 +582,7 @@ class MiniPlayer extends ConsumerWidget {
       UiStyle.night => AnimatedContainer(
         duration: const Duration(milliseconds: 400),
         margin: const EdgeInsets.fromLTRB(8, 0, 8, 4),
-        height: 58,
+        height: tall(58),
         decoration: BoxDecoration(
           color: darken(currentCoverColor(ref, cur), 0.2),
           borderRadius: BorderRadius.circular(6),
@@ -554,17 +611,37 @@ class MiniPlayer extends ConsumerWidget {
         ),
       ),
     };
-    return GestureDetector(
-      onTap: () => context.push('/playing'),
-      onVerticalDragEnd: (d) {
-        if ((d.primaryVelocity ?? 0) < -200) context.push('/playing');
+    void open() => context.push('/playing');
+    // One node for screen readers: "Now playing: song, artist", a double tap opens Now Playing,
+    // and the swipes (previous, next) are actions too; its buttons stay separate.
+    return Semantics(
+      container: true,
+      button: true,
+      label: l10n.a11yMiniPlayer(cur.name, cur.artistLine),
+      onTapHint: l10n.a11yOpenNowPlaying,
+      onTap: open,
+      customSemanticsActions: {
+        CustomSemanticsAction(label: l10n.a11yPrevious): c.previous,
+        CustomSemanticsAction(label: l10n.playerBarForward): c.next,
+        CustomSemanticsAction(
+          label: q.playing ? l10n.commonPause : l10n.playerBarPlay,
+        ): c.togglePlay,
       },
-      onHorizontalDragEnd: (d) {
-        final v = d.primaryVelocity ?? 0;
-        if (v < -300) c.next();
-        if (v > 300) c.previous();
-      },
-      child: body,
+      // The gestures stay out of the reading: the node above already has the tap and the swipe
+      // actions (a second tap here would split off an unlabelled node).
+      child: GestureDetector(
+        excludeFromSemantics: true,
+        onTap: open,
+        onVerticalDragEnd: (d) {
+          if ((d.primaryVelocity ?? 0) < -200) open();
+        },
+        onHorizontalDragEnd: (d) {
+          final v = d.primaryVelocity ?? 0;
+          if (v < -300) c.next();
+          if (v > 300) c.previous();
+        },
+        child: body,
+      ),
     );
   }
 }
@@ -580,13 +657,16 @@ class _MiniProgress extends ConsumerWidget {
         ? 0.0
         : (pos.inMilliseconds / dur.inMilliseconds).clamp(0.0, 1.0);
     final style = Pm.current.style;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(1),
-      child: LinearProgressIndicator(
-        value: v,
-        minHeight: height,
-        color: style == UiStyle.night ? Pm.text : Pm.accent,
-        backgroundColor: Colors.white24,
+    // Decorative: the position is read on Now Playing's seek bar.
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(1),
+        child: LinearProgressIndicator(
+          value: v,
+          minHeight: height,
+          color: style == UiStyle.night ? Pm.text : Pm.accent,
+          backgroundColor: Colors.white24,
+        ),
       ),
     );
   }
@@ -602,7 +682,7 @@ class _MiniTime extends ConsumerWidget {
       formatDuration(pos),
       style: TextStyle(
         color: Pm.accent.withValues(alpha: 0.75),
-        fontSize: 11,
+        fontSize: 12,
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );

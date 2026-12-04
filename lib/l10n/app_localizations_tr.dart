@@ -1260,6 +1260,36 @@ class L10nTr extends L10n {
   String get settingsSectionAbout => 'Hakkında';
 
   @override
+  String get settingsDiagnosticsShare => 'Tanılamayı paylaş';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'Hata bildirimi için uygulama günlüğü. Sunucu adresleri, adlar ve belirteçler kaldırılır. Siz paylaşmadıkça hiçbir şey cihazdan çıkmaz.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Tanılamayı kopyala';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle => 'Aynı raporu panoya kopyalar';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Tanılama kopyalandı';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Tanılama kaydedildi';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Tanılamayı kaydet';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Tanılama oluşturulamadı: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim tanılaması';
+
+  @override
   String settingsBuild(int build) {
     return 'Sürüm $build';
   }
@@ -2384,6 +2414,132 @@ class L10nTr extends L10n {
       'Çevrimdışı dinleme indirmeleri Wi-Fi bekler';
 
   @override
+  String get storageTitle => 'Depolama';
+
+  @override
+  String get storageSettingsSubtitle =>
+      'İndirme alanı, indirme kalitesi ve önbellek';
+
+  @override
+  String get storageDownloadsTitle => 'İndirilen müzik';
+
+  @override
+  String get storageFree => 'Cihazda boş';
+
+  @override
+  String get storageLowSpace =>
+      'Depolama az: 300 MB\'ın altında boş alan kalınca indirmeler durur';
+
+  @override
+  String get storageImageCache => 'Görsel önbelleği';
+
+  @override
+  String get storageImageCacheSubtitle =>
+      'Sayfaların daha hızlı açılması için saklanan kapaklar';
+
+  @override
+  String get storagePageCache => 'Sayfa önbelleği';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      'Uygulamayı internetsiz açmak için veriler; indirmelerinize dokunulmaz';
+
+  @override
+  String get storageClear => 'Temizle';
+
+  @override
+  String get storageCleared => 'Önbellek temizlendi';
+
+  @override
+  String get storageQuality => 'İndirme kalitesi';
+
+  @override
+  String get storageQualityOriginalHint =>
+      'Sunucudaki orijinal dosya: en büyüğü (FLAC saatte 300–600 MB tutar)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'AAC\'ye dönüştürülür: müziğin saati başına yaklaşık $size';
+  }
+
+  @override
+  String get storageQualityChanged => 'Yeni indirmeler için geçerli';
+
+  @override
+  String get storageRedownloadTitle => 'Yeni kalitede yeniden indir';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count şarkı başka bir kalitede indirildi',
+      one: '1 şarkı başka bir kalitede indirildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => 'Yeniden indir';
+
+  @override
+  String get storageRedownloadStarted =>
+      'Yeniden indiriliyor; bu sırada şarkılar çevrimdışı çalmaya devam eder';
+
+  @override
+  String get storageNoDownloads =>
+      'Henüz hiçbir şey indirilmedi. Çevrimdışı dinlemek için bir albüm ya da çalma listesindeki oka dokunun.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return '“$name” cihazdan kaldırılsın mı?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return '$size yer açar. Başka bir indirmede de bulunan şarkılar cihazda kalır.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '“$name” cihazdan kaldırıldı';
+  }
+
+  @override
+  String get storageUndo => 'Geri al';
+
+  @override
+  String get storageRemoveAll => 'Tüm indirmeleri kaldır';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Bu cihazdan $count şarkıyı ($size) siler. Bu işlem geri alınamaz: tekrar çevrimdışı dinlemek için yeniden indirmeniz gerekir.',
+      one:
+          'Bu cihazdan 1 şarkıyı ($size) siler. Bu işlem geri alınamaz: tekrar çevrimdışı dinlemek için yeniden indirmeniz gerekir.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => 'Tümünü kaldır';
+
+  @override
+  String get storageRemovedAll => 'Tüm indirmeler kaldırıldı';
+
+  @override
+  String get storageSizeUnits => 'B,KB,MB,GB,TB';
+
+  @override
+  String get storageCalculating => 'Hesaplanıyor…';
+
+  @override
+  String get storageCacheTitle => 'Önbellek';
+
+  @override
   String get homeBecauseTitle => 'Şunu seviyorsan…';
 
   @override
@@ -2402,4 +2558,461 @@ class L10nTr extends L10n {
 
   @override
   String get similarNotInLibrary => 'Kitaplığında yok';
+
+  @override
+  String get queueRemoved => 'Sıradan kaldırıldı';
+
+  @override
+  String get queueUndo => 'Geri al';
+
+  @override
+  String get queueClear => 'Sırayı temizle';
+
+  @override
+  String get queueClearQueued => 'Temizle';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count şarkı sıradan kaldırıldı',
+      one: '1 şarkı sıradan kaldırıldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Sırayı çalma listesi olarak kaydet';
+
+  @override
+  String queueSaved(String name) {
+    return 'Sıra $name olarak kaydedildi';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Sıra $name olarak kaydedildi. Kitaplığında olmayan $count şarkı dahil edilmedi',
+      one:
+          'Sıra $name olarak kaydedildi. Kitaplığında olmayan 1 şarkı dahil edilmedi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Aç';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString sırası';
+  }
+
+  @override
+  String get queueDragHandle => 'Yeniden sıralamak için sürükle';
+
+  @override
+  String get soundTitle => 'Ses';
+
+  @override
+  String get soundSettingsSubtitle => 'Ses düzeyi normalleştirme ve ekolayzır';
+
+  @override
+  String get soundNormalization => 'Ses düzeyi normalleştirme';
+
+  @override
+  String get soundNormOff => 'Kapalı';
+
+  @override
+  String get soundNormTrack => 'Parça';
+
+  @override
+  String get soundNormAlbum => 'Albüm';
+
+  @override
+  String get soundNormAuto => 'Otomatik';
+
+  @override
+  String get soundNormOffHint => 'Her şarkı kaydedildiği ses düzeyinde çalar.';
+
+  @override
+  String get soundNormTrackHint =>
+      'Jellyfin\'in analiziyle tüm şarkılar aynı ses düzeyinde.';
+
+  @override
+  String get soundNormAlbumHint =>
+      'Albümler birbirleriyle aynı düzeyde olur, her biri kendi sessiz ve güçlü anlarını korur.';
+
+  @override
+  String get soundNormAutoHint =>
+      'Bir albümü sırayla dinlerken albüm; çalma listeleri, radyo ve karışıkta parça.';
+
+  @override
+  String get soundNormFallback =>
+      'Jellyfin\'in henüz analiz etmediği şarkılar, analiz edilmiş tipik bir şarkı gibi 7 dB daha düşük çalar.';
+
+  @override
+  String get soundPreamp => 'Ön yükseltme';
+
+  @override
+  String get soundPreampHint =>
+      'Normalleştirilen her şarkıya eklenir. Her şey çok kısık geliyorsa artırın.';
+
+  @override
+  String get soundPreampCapped =>
+      'Bu cihazda ses düzeyi orijinalin üstüne çıkamaz: 0 dB üzerindeki kazanç sınırlanır.';
+
+  @override
+  String get soundEqualizer => 'Ekolayzır';
+
+  @override
+  String get soundEqOff => 'Kapalı';
+
+  @override
+  String get soundEqUnavailableIos =>
+      'Ekolayzır henüz iPhone ve iPad\'de kullanılamıyor.';
+
+  @override
+  String get soundEqUnavailable => 'Ekolayzır bu cihazda kullanılamıyor.';
+
+  @override
+  String get soundCastNote =>
+      'Yayın sırasında normalleştirme ve ekolayzır uygulanmaz: ses diğer cihazdan gelir.';
+
+  @override
+  String get soundSystem => 'Sistem';
+
+  @override
+  String get soundSystemSettings => 'Sistem ses ayarları';
+
+  @override
+  String get soundSystemSettingsHint =>
+      'Üreticinin ses efektleri ve uzamsal ses.';
+
+  @override
+  String get soundSpatial => 'Uzamsal ses';
+
+  @override
+  String get soundSpatialOn => 'Sistemde açık';
+
+  @override
+  String get soundSpatialOff => 'Sistemde kapalı';
+
+  @override
+  String get soundSpatialUnavailable => 'Mevcut ses çıkışıyla kullanılamıyor';
+
+  @override
+  String get eqPresets => 'Hazır ayarlar';
+
+  @override
+  String get eqCustom => 'Özel';
+
+  @override
+  String get eqPreamp => 'Ön yükseltme';
+
+  @override
+  String eqClipWarning(String db) {
+    return '0 dB üzerindeki bantlar bozulmaya yol açabilir. Ön yükseltmeyi $db değerine indirin.';
+  }
+
+  @override
+  String get eqFixClipping => 'Düzelt';
+
+  @override
+  String get eqBassBoost => 'Bas güçlendirme';
+
+  @override
+  String get eqSurround => 'Çevresel ses';
+
+  @override
+  String get eqSurroundHint => 'Stereo sesi genişletir; en iyisi kulaklıkla.';
+
+  @override
+  String get eqStrength => 'Yoğunluk';
+
+  @override
+  String get eqSaveProfile => 'Profil olarak kaydet';
+
+  @override
+  String get eqProfileName => 'Profil adı';
+
+  @override
+  String get eqRename => 'Yeniden adlandır';
+
+  @override
+  String get eqDelete => 'Sil';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return '\"$name\" profili silinsin mi?';
+  }
+
+  @override
+  String get eqReset => 'Sıfırla';
+
+  @override
+  String get eqResetConfirm =>
+      'Ekolayzır düz ayara, ön yükseltme, bas ve çevresel ses olmadan döndürülsün mü? Kayıtlı profilleriniz kalır.';
+
+  @override
+  String get eqProfileSaved => 'Profil kaydedildi';
+
+  @override
+  String get eqPresetFlat => 'Düz';
+
+  @override
+  String get eqPresetBassBoost => 'Bas artırma';
+
+  @override
+  String get eqPresetBassReducer => 'Bas azaltma';
+
+  @override
+  String get eqPresetTrebleBoost => 'Tiz artırma';
+
+  @override
+  String get eqPresetTrebleReducer => 'Tiz azaltma';
+
+  @override
+  String get eqPresetVocal => 'Vokal';
+
+  @override
+  String get eqPresetRock => 'Rock';
+
+  @override
+  String get eqPresetPop => 'Pop';
+
+  @override
+  String get eqPresetJazz => 'Caz';
+
+  @override
+  String get eqPresetClassical => 'Klasik';
+
+  @override
+  String get eqPresetElectronic => 'Elektronik';
+
+  @override
+  String get eqPresetHipHop => 'Hip-hop';
+
+  @override
+  String get eqPresetAcoustic => 'Akustik';
+
+  @override
+  String get eqPresetPiano => 'Piyano';
+
+  @override
+  String get eqPresetLoudness => 'Düşük ses';
+
+  @override
+  String get eqPresetSmallSpeakers => 'Küçük hoparlörler';
+
+  @override
+  String get eqPresetSpokenWord => 'Konuşma';
+
+  @override
+  String get eqPresetLateNight => 'Gece';
+
+  @override
+  String get loginDiscovered => 'Ağınızdaki sunucular';
+
+  @override
+  String get loginDiscoverRefresh => 'Yeniden ara';
+
+  @override
+  String get loginDiscovering => 'Sunucular aranıyor…';
+
+  @override
+  String get loginDiscoverNone => 'Bu ağda sunucu bulunamadı.';
+
+  @override
+  String get loginErrBadAddress =>
+      'Bu adres geçerli görünmüyor. jellyfin.ornek.com veya 192.168.0.10:8096 gibi bir adres kullanın.';
+
+  @override
+  String get loginErrHostNotFound =>
+      'Bu adres bulunamadı. Yazımı kontrol edin.';
+
+  @override
+  String get loginErrRefused =>
+      'Cihaz yanıt veriyor ama bu portta dinleyen yok. Portu (Jellyfin 8096 kullanır) ve sunucunun çalıştığını kontrol edin.';
+
+  @override
+  String get loginErrTimeout =>
+      'Sunucu yanıt vermekte çok gecikti. Adresi ve bağlantınızı kontrol edin.';
+
+  @override
+  String get loginErrTls =>
+      'Güvenli bağlantı kurulamadı (geçersiz, süresi dolmuş veya kendinden imzalı sertifika). Sertifikayı düzeltin ya da ev ağınızda http:// kullanın.';
+
+  @override
+  String get loginErrNotJellyfin =>
+      'Bu adres yanıt verdi ama bir Jellyfin sunucusu değil. Yolu (ör. /jellyfin) ve portu kontrol edin.';
+
+  @override
+  String loginErrServer(int code) {
+    return 'Sunucuda bir hata oluştu ($code). Biraz sonra tekrar deneyin.';
+  }
+
+  @override
+  String get loginErrForbidden =>
+      'Bu hesabın oturum açmasına izin verilmiyor (devre dışı veya kilitli).';
+
+  @override
+  String get loginErrOffline => 'Bu cihazın ağ bağlantısı yok.';
+
+  @override
+  String get fxTitle => 'Efektler';
+
+  @override
+  String get fxFollowMusic => 'Müziği takip et';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Efektleri ritme oturtmak için her şarkıyı bu cihazda analiz eder. İndirilen şarkılar dosyadan okunur; diğerleri hafif bir kopya kullanır (yaklaşık 2 MB).';
+
+  @override
+  String get fxLiveAudio => 'Canlı ses';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Pudim’in çaldığı sese gerçek zamanlı tepki verir. Android buna mikrofon izni der, ancak Pudim yalnızca kendi sesini okur: hiçbir şey kaydedilmez veya gönderilmez.';
+
+  @override
+  String get fxStatusBeat => 'Ritimle senkronize';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Ritimle senkronize ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Canlı sesi takip ediyor';
+
+  @override
+  String get fxStatusAnalyzing => 'Şarkı analiz ediliyor…';
+
+  @override
+  String get fxStatusTempo => 'Tahmini tempo';
+
+  @override
+  String get fxLimitCasting =>
+      'Başka bir cihaza yayın yapılıyor: efektler tahmini bir tempoyu takip ediyor.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Pil tasarrufu açık: analiz yok, efektler daha hafif.';
+
+  @override
+  String get fxLimitUnsupported => 'Bu parça burada analiz edilemiyor.';
+
+  @override
+  String get fxLimitFailed => 'Bu şarkı analiz edilemedi.';
+
+  @override
+  String get fxLimitLive =>
+      'Canlı ses şu anda kullanılamıyor; şarkı analizi kullanılıyor.';
+
+  @override
+  String get fxCalm => 'Hareketi azalt açık: efektler sakin kalır.';
+
+  @override
+  String get fxLiveDenied => 'İzin olmadan efektler şarkı analizini kullanır.';
+
+  @override
+  String get fxLiveBlocked =>
+      'İzin engellendi. Sistem ayarlarından izin verebilirsin.';
+
+  @override
+  String get fxOpenSettings => 'Ayarları aç';
+
+  @override
+  String get lyricsBackToCurrent => 'Geçerli satıra dön';
+
+  @override
+  String get a11yTrackPosition => 'Parçadaki konum';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$position / $duration';
+  }
+
+  @override
+  String get a11yShuffle => 'Karıştır';
+
+  @override
+  String get a11ySmartShuffle => 'Akıllı karıştırma';
+
+  @override
+  String get a11yRepeatOff => 'Tekrarla: kapalı';
+
+  @override
+  String get a11yRepeatAll => 'Tekrarla: tümü';
+
+  @override
+  String get a11yRepeatOne => 'Tekrarla: bir';
+
+  @override
+  String get a11yLike => 'Beğen';
+
+  @override
+  String get a11yPrevious => 'Önceki';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return 'Şimdi çalıyor: $title, $artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => 'Şimdi çalıyor ekranını aç';
+
+  @override
+  String get a11yVolume => 'Ses düzeyi';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => 'şimdi çalıyor';
+
+  @override
+  String get a11yLiked => 'beğenildi';
+
+  @override
+  String get a11yDownloaded => 'indirildi';
+
+  @override
+  String get a11yFromCatalog => 'katalogdan';
+
+  @override
+  String get a11yRecommended => 'önerilen';
+
+  @override
+  String get a11yMoveUp => 'Yukarı taşı';
+
+  @override
+  String get a11yMoveDown => 'Aşağı taşı';
+
+  @override
+  String get a11yShowControls => 'Kontrolleri göster';
+
+  @override
+  String get a11yJumpToLine => 'bu satıra git';
+
+  @override
+  String get a11yStop => 'Durdur';
+
+  @override
+  String get a11ySend => 'Gönder';
 }

@@ -16,12 +16,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// The prefs the rig uses (to reopen the "app" with the same saved state).
 final prefsProviderForTest = prefsProvider;
 
-Item track(String id, {String? album}) => Item(
+Item track(String id, {String? album, double? gain}) => Item(
   id: id,
   name: 'Song $id',
   kind: ItemKind.track,
   albumId: album,
   duration: const Duration(minutes: 3),
+  normalizationGain: gain,
 );
 
 List<Item> tracks(String prefix, int n) => [
@@ -54,6 +55,9 @@ class FakeAudio extends AudioPlayerPlatform {
   var state = ProcessingStateMessage.idle;
   Completer<void>? _playing;
   int loads = 0;
+
+  /// Last volume the player set.
+  double volume = 1;
 
   String? get current => index < ids.length ? ids[index] : null;
 
@@ -178,8 +182,11 @@ class FakeAudio extends AudioPlayerPlatform {
   }
 
   @override
-  Future<SetVolumeResponse> setVolume(SetVolumeRequest r) async =>
-      SetVolumeResponse();
+  Future<SetVolumeResponse> setVolume(SetVolumeRequest r) async {
+    volume = r.volume;
+    return SetVolumeResponse();
+  }
+
   @override
   Future<SetSpeedResponse> setSpeed(SetSpeedRequest r) async =>
       SetSpeedResponse();
@@ -217,12 +224,30 @@ class FakeAudio extends AudioPlayerPlatform {
 /// Jellyfin that answers everything with an empty list; InstantMix returns [mix].
 class FakeJellyfinHttp implements HttpClientAdapter {
   List<Item> mix = const [];
+
+  /// Answers for /Items/{id} (e.g. an album with its NormalizationGain).
+  final itemsById = <String, Map<String, dynamic>>{};
+
+  /// Paths requested, in order.
+  final requested = <String>[];
+
   @override
   Future<ResponseBody> fetch(
     RequestOptions o,
     Stream<Uint8List>? body,
     Future<void>? cancel,
   ) async {
+    requested.add(o.path);
+    final one = RegExp(r'/Items/([^/]+)$').firstMatch(o.path)?.group(1);
+    if (one != null && itemsById.containsKey(one)) {
+      return ResponseBody.fromString(
+        jsonEncode(itemsById[one]),
+        200,
+        headers: {
+          Headers.contentTypeHeader: [Headers.jsonContentType],
+        },
+      );
+    }
     final items = o.path.contains('/InstantMix')
         ? [
             for (final t in mix)

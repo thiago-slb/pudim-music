@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Home screen widget texts. English is the default; values-xx hold the 15 app languages. -->
 <resources>
-    <string name="widget_description">Música tocando agora, com anterior, tocar e próxima</string>
+    <string name="widget_description">The song playing now, with previous, play and next</string>
+    <string name="widget_tap_to_open">Tap to open</string>
+    <string name="widget_cover">Cover</string>
+    <string name="widget_previous">Previous</string>
+    <string name="widget_play">Play</string>
+    <string name="widget_pause">Pause</string>
+    <string name="widget_next">Next</string>
 </resources>

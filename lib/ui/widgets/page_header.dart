@@ -7,6 +7,10 @@ import 'theme_bits.dart';
 import 'themed.dart';
 
 /// Page with a gradient background in the cover color, as in Spotify.
+///
+/// [children] are laid out lazily in a [CustomScrollView]: ordinary widgets are built when they
+/// scroll into view, and a [PageSlivers] child adds its slivers directly, so a long track list
+/// (`TrackTable.sliver`) builds only the rows on screen.
 class GradientPage extends ConsumerWidget {
   final String? colorFromUrl;
   final Color? color;
@@ -42,11 +46,32 @@ class GradientPage extends ConsumerWidget {
               ),
             ),
           ),
-          ListView(padding: EdgeInsets.zero, children: children),
+          CustomScrollView(slivers: _slivers(children)),
         ],
       ),
     );
   }
+}
+
+/// Runs of ordinary widgets become lazy lists (as in a ListView); [PageSlivers] go in as they are.
+List<Widget> _slivers(List<Widget> children) {
+  final out = <Widget>[];
+  var run = <Widget>[];
+  void flush() {
+    if (run.isNotEmpty) out.add(SliverList.list(children: run));
+    run = <Widget>[];
+  }
+
+  for (final c in children) {
+    if (c is PageSlivers) {
+      flush();
+      out.add(c);
+    } else {
+      run.add(c);
+    }
+  }
+  flush();
+  return out;
 }
 
 /// Large header: cover + "Playlist"/"Album" + huge title + details line.
@@ -327,11 +352,29 @@ class ActionBar extends StatelessWidget {
 class PageBody extends StatelessWidget {
   final Widget child;
   const PageBody({super.key, required this.child});
+
+  static EdgeInsets paddingOf(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < 600
+      ? const EdgeInsets.fromLTRB(4, 0, 4, 32)
+      : const EdgeInsets.fromLTRB(24, 0, 24, 48);
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: MediaQuery.sizeOf(context).width < 600
-        ? const EdgeInsets.fromLTRB(4, 0, 4, 32)
-        : const EdgeInsets.fromLTRB(24, 0, 24, 48),
-    child: child,
-  );
+  Widget build(BuildContext context) =>
+      Padding(padding: paddingOf(context), child: child);
+}
+
+/// Slivers placed straight into a [GradientPage] (one after the other). With [body] they get the
+/// [PageBody] padding, so a lazy track list lines up with the rest of the page.
+class PageSlivers extends StatelessWidget {
+  final List<Widget> slivers;
+  final bool body;
+  const PageSlivers({super.key, required this.slivers, this.body = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final group = SliverMainAxisGroup(slivers: slivers);
+    return body
+        ? SliverPadding(padding: PageBody.paddingOf(context), sliver: group)
+        : group;
+  }
 }

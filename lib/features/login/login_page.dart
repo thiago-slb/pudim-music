@@ -6,6 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:window_manager/legacy.dart';
 
+import '../../api/discovery.dart';
+import '../../api/jellyfin.dart' show serverErrorMessage;
+import '../../api/server_address.dart';
 import '../../state/session.dart';
 import '../../l10n/l10n.dart';
 import '../../ui/responsive.dart';
@@ -30,6 +33,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   bool _obscure = true;
   String? _error;
 
+  /// Jellyfin servers found on the local network (UDP discovery).
+  List<DiscoveredServer> _found = const [];
+  bool _discovering = false;
+  StreamSubscription<List<DiscoveredServer>>? _discovery;
+
   @override
   void initState() {
     super.initState();
@@ -42,20 +50,104 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         (u.wan.isEmpty && u.lan.isEmpty) ||
         ref.read(sessionProvider.notifier).adding;
     _user.text = ref.read(prefsProvider).getString('lastUser') ?? '';
+    if (_showServer) _discover();
   }
 
   @override
   void dispose() {
+    _discovery?.cancel();
     for (final c in [_user, _pass, _lan, _wan, _extras]) {
       c.dispose();
     }
     super.dispose();
   }
 
+  /// Looks for Jellyfin servers on the local network (a few seconds; quiet when it finds none).
+  void _discover() {
+    if (!discoveryAvailable) return;
+    _discovery?.cancel();
+    setState(() => _discovering = true);
+    _discovery = discoverServers().listen(
+      (list) {
+        if (mounted) setState(() => _found = list);
+      },
+      onDone: () {
+        if (mounted) setState(() => _discovering = false);
+      },
+    );
+  }
+
+  /// A found server goes into the main address when it is empty, otherwise into the local one.
+  void _useFound(DiscoveredServer s) {
+    setState(() {
+      if (_wan.text.trim().isEmpty || _wan.text.trim() == s.address) {
+        _wan.text = s.address;
+      } else {
+        _lan.text = s.address;
+      }
+      _error = null;
+    });
+  }
+
+  /// Checks the typed addresses and completes them (scheme, Jellyfin's port, base path), so the
+  /// person learns what is wrong before typing a password for nothing. The local address may fail
+  /// (away from home) as long as the main one works, and vice versa. Null = error shown.
+  Future<ServerUrls?> _checkServers() async {
+    final wanRaw = _wan.text.trim();
+    final lanRaw = _lan.text.trim();
+    if (wanRaw.isEmpty && lanRaw.isEmpty) {
+      setState(() {
+        _showServer = true;
+        _error = context.l10n.loginServerRequired;
+      });
+      return null;
+    }
+    Future<Object?> check(String raw, Duration t) => raw.isEmpty
+        ? Future.value(null)
+        : resolveServer(
+            raw,
+            timeout: t,
+          ).then<Object?>((v) => v, onError: (Object e) => e);
+    final res = await Future.wait([
+      check(wanRaw, const Duration(seconds: 8)),
+      check(lanRaw, const Duration(seconds: 3)),
+    ]);
+    if (!mounted) return null;
+    String pick(String raw, Object? r) => r is ServerInfo
+        ? r.url
+        : raw.isEmpty
+        ? ''
+        : (serverCandidates(raw)?.first ?? '');
+    ServerError? err(Object? r) => r is ServerError
+        ? r
+        : r == null || r is ServerInfo
+        ? null
+        : const ServerError(ServerFailure.unreachable);
+    final wanErr = err(res[0]), lanErr = err(res[1]);
+    // A malformed address is always reported; otherwise one working address is enough.
+    final ok = res.any((r) => r is ServerInfo);
+    final shown = wanErr?.kind == ServerFailure.badAddress
+        ? wanErr
+        : lanErr?.kind == ServerFailure.badAddress
+        ? lanErr
+        : ok
+        ? null
+        : (wanErr ?? lanErr);
+    if (shown != null) {
+      setState(() {
+        _showServer = true;
+        _error = serverErrorMessage(shown);
+      });
+      return null;
+    }
+    final wan = pick(wanRaw, res[0]), lan = pick(lanRaw, res[1]);
+    _wan.text = wan;
+    _lan.text = lan;
+    return ServerUrls(lan, wan);
+  }
+
   Future<void> _submit() async {
-    final wan = normalizeUrl(_wan.text);
-    final lan = normalizeUrl(_lan.text, local: true);
-    if (wan.isEmpty && lan.isEmpty) {
+    if (_wan.text.trim().isEmpty && _lan.text.trim().isEmpty) {
       setState(() {
         _showServer = true;
         _error = context.l10n.loginServerRequired;
@@ -71,13 +163,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       _error = null;
     });
     try {
+      final urls = await _checkServers();
+      if (urls == null) return;
       await ref.read(prefsProvider).setString('lastUser', _user.text.trim());
       await ref.read(extrasUrlProvider.notifier).set(_extras.text);
       await ref
           .read(sessionProvider.notifier)
-          .login(ServerUrls(lan, wan), _user.text.trim(), _pass.text);
+          .login(urls, _user.text.trim(), _pass.text);
     } catch (e) {
-      setState(() => _error = e.toString().replaceFirst('Exception: ', ''));
+      if (mounted) {
+        setState(() => _error = e.toString().replaceFirst('Exception: ', ''));
+      }
     } finally {
       _pass.clear();
       if (mounted) setState(() => _busy = false);
@@ -87,19 +183,20 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   /// Sign in without typing the password: shows a code to approve in Jellyfin on an already
   /// signed-in device.
   Future<void> _quickConnect() async {
-    final wan = normalizeUrl(_wan.text);
-    final lan = normalizeUrl(_lan.text, local: true);
-    if (wan.isEmpty && lan.isEmpty) {
-      setState(() {
-        _showServer = true;
-        _error = context.l10n.loginServerRequired;
-      });
-      return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final ServerUrls? checked;
+    try {
+      checked = await _checkServers();
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
-    setState(() => _error = null);
+    if (checked == null || !mounted) return;
+    final urls = checked;
     await ref.read(extrasUrlProvider.notifier).set(_extras.text);
     if (!mounted) return;
-    final urls = ServerUrls(lan, wan);
     final err = await showDialog<String>(
       context: context,
       barrierDismissible: false,
@@ -127,6 +224,86 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     ),
   );
 
+  /// "Servers on your network": tap one to use its address. Hidden when nothing answers (it is
+  /// only a shortcut), except for the small search line while looking.
+  Widget _discoveredList() {
+    final l = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l.loginDiscovered,
+                  style: TextStyle(
+                    color: Pm.subdued,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              if (_discovering)
+                const Padding(
+                  padding: EdgeInsets.all(12),
+                  child: SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                )
+              else
+                IconButton(
+                  icon: Icon(Icons.refresh, color: Pm.subdued, size: 20),
+                  tooltip: l.loginDiscoverRefresh,
+                  onPressed: _busy ? null : _discover,
+                ),
+            ],
+          ),
+          // Announced when it changes ("Looking…", "None found").
+          if (_found.isEmpty)
+            Semantics(
+              liveRegion: true,
+              container: true,
+              child: Text(
+                _discovering ? l.loginDiscovering : l.loginDiscoverNone,
+                style: TextStyle(color: Pm.muted, fontSize: 12),
+              ),
+            ),
+          for (final s in _found)
+            Material(
+              color: Colors.transparent,
+              child: ListTile(
+                dense: true,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                leading: ExcludeSemantics(
+                  child: Icon(Icons.dns_outlined, color: Pm.accent),
+                ),
+                title: Text(
+                  s.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                subtitle: Text(
+                  s.hostLabel,
+                  style: TextStyle(color: Pm.subdued, fontSize: 12),
+                ),
+                trailing: ExcludeSemantics(
+                  child: Icon(Icons.north_west, color: Pm.subdued, size: 18),
+                ),
+                onTap: _busy ? null : () => _useFound(s),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -140,8 +317,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 height: 40,
                 child: Row(
                   children: [
-                    const Expanded(
-                      child: DragToMoveArea(child: SizedBox.expand()),
+                    // Not const: the test compiler rejects DragToMoveArea in a const
+                    // expression ("A const constructor can't have a body") once it rebuilds.
+                    // ignore: prefer_const_constructors
+                    // Mouse only: screen readers move the window with the system's own controls.
+                    Expanded(
+                      child: ExcludeSemantics(
+                        child: DragToMoveArea(child: const SizedBox.expand()),
+                      ),
                     ),
                     IconButton(
                       icon: Icon(Icons.close, size: 18, color: Pm.subdued),
@@ -192,15 +375,32 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           ),
                           const SizedBox(height: 32),
                           if (_error != null) ...[
-                            Container(
-                              padding: const EdgeInsets.all(12),
-                              color: const Color(0xFFE91429),
-                              child: Row(
-                                children: [
-                                  const Icon(Icons.error_outline, size: 20),
-                                  const SizedBox(width: 8),
-                                  Expanded(child: Text(_error!)),
-                                ],
+                            // Read out as soon as it appears.
+                            Semantics(
+                              liveRegion: true,
+                              container: true,
+                              child: Container(
+                                padding: const EdgeInsets.all(12),
+                                color: const Color(0xFFE91429),
+                                child: Row(
+                                  children: [
+                                    const ExcludeSemantics(
+                                      child: Icon(
+                                        Icons.error_outline,
+                                        size: 20,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        _error!,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                             const SizedBox(height: 16),
@@ -237,8 +437,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             onSubmitted: (_) => _busy ? null : _submit(),
                           ),
                           const SizedBox(height: 24),
-                          SizedBox(
-                            height: 48,
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 48),
                             child: FilledButton(
                               style: FilledButton.styleFrom(
                                 backgroundColor: Pm.accent,
@@ -256,16 +456,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                     )
                                   : Text(
                                       context.l10n.loginSubmit,
+                                      // Large text (18, bold): readable on every theme's accent.
                                       style: const TextStyle(
                                         fontWeight: FontWeight.w800,
-                                        fontSize: 16,
+                                        fontSize: 18,
                                       ),
                                     ),
                             ),
                           ),
                           const SizedBox(height: 12),
-                          SizedBox(
-                            height: 48,
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 48),
                             child: OutlinedButton.icon(
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: Pm.text,
@@ -297,8 +498,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           ],
                           const SizedBox(height: 16),
                           TextButton(
-                            onPressed: () =>
-                                setState(() => _showServer = !_showServer),
+                            onPressed: () {
+                              setState(() => _showServer = !_showServer);
+                              if (_showServer && _found.isEmpty) _discover();
+                            },
                             child: Text(
                               _showServer
                                   ? context.l10n.loginHideAddresses
@@ -307,6 +510,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             ),
                           ),
                           if (_showServer) ...[
+                            if (discoveryAvailable) _discoveredList(),
                             const SizedBox(height: 8),
                             TextField(
                               controller: _wan,

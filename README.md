@@ -15,15 +15,21 @@ The interface is available in **Portuguese (Brazil)**, **English**, **Spanish**,
 - Home with quick picks, recently played, most played albums and artists, recently added and your playlists
 - Library with sorting and filtering; album, artist and playlist pages; liked songs
 - Search across songs, albums, artists and playlists
-- Queue with drag to reorder, shuffle, repeat, autoplay (Jellyfin instant mix) and "Smart Shuffle" recommendations
+- Queue with drag to reorder (also between "Next in queue" and "Next from"), swipe to remove with undo, clear,
+  save as playlist, shuffle, repeat, autoplay (Jellyfin instant mix) and "Smart Shuffle" recommendations
 - Artist radio and instant mixes
-- Synced lyrics (from Jellyfin), full screen or in the side panel
+- Synced lyrics (from Jellyfin), full screen or in the side panel. The visualizer screen shows them on half of the
+  screen, scrollable, while the effects follow the music: each track is analysed on the device (loudness, bass,
+  beats), with an optional live mode on Android
 - Offline downloads of albums and playlists, with automatic offline mode when the connection drops. On Android they
   run in the background with a progress notification (pause, resume, cancel), keep going with the app closed and
-  after a reboot, and can be limited to Wi-Fi
+  after a reboot, and can be limited to Wi-Fi. Download quality: original or AAC 320/256/192/128 kbps
+- Storage screen: space per album and playlist, remove with undo, remove all, clear caches
 - Create, edit and add to playlists; favorites
-- Gapless playback, volume normalization (Jellyfin's analysis) and streaming quality per connection (original or
-  transcoded, separate for Wi-Fi and mobile data)
+- Gapless playback and streaming quality per connection (original or transcoded, separate for Wi-Fi and mobile data)
+- Sound settings: normalization by track, album or automatic (Jellyfin's analysis) with pre-amp; equalizer with
+  presets, custom curves and saved profiles, bass boost and surround on Android; equalizer and bass boost on Windows
+  and Linux (not available on iOS and macOS)
 - Sleep timer (minutes or end of track, with fade out) and podcast playback speed
 - Playback reporting to Jellyfin (play counts, resume, "recently played")
 - OS media controls: Android notification and lock screen, Windows media keys and overlay (SMTC)
@@ -31,10 +37,15 @@ The interface is available in **Portuguese (Brazil)**, **English**, **Spanish**,
 - Android Auto and CarPlay: browse your library and play from the car (see [In the car](#in-the-car))
 - Voice: "Ok Google, play … on Pudim" in the car and on the phone
 - Chromecast: cast from phone or desktop to any Google Cast device on the same Wi-Fi
-- Sign in with password or Quick Connect
+- Sign in with password or Quick Connect; finds Jellyfin servers on your network, completes partial addresses and
+  explains what went wrong when a server can't be reached
 - Several accounts and servers saved on the device, switch in one tap
 - Separate local and remote server addresses (uses the local one when it answers)
 - Desktop layout with three columns and keyboard shortcuts; phone layout with bottom navigation and mini player
+- Accessibility: screen reader labels and actions (TalkBack, VoiceOver), layouts that grow with large text, AA
+  contrast in every theme
+- Fast start: opens from the device's copy and refreshes in the background
+- Diagnostics you can share from Settings > About, with addresses, names and tokens removed
 
 **With the optional extras server** (hidden in the app when not configured)
 
@@ -243,7 +254,9 @@ the extras server and stay as they are in every language.
 ## Privacy
 
 Pudim talks only to the servers you configure: your Jellyfin server and, if set, your extras server.
-There is no analytics or telemetry. On Android, plain HTTP is allowed because home servers often use it on the
+There is no analytics or telemetry. Diagnostics stay on the device unless you share them yourself. The optional
+live mode of the visualizer on Android asks for the microphone permission: it only reads the levels of Pudim's own
+playback and records nothing. On Android, plain HTTP is allowed because home servers often use it on the
 local network; prefer HTTPS for remote access.
 
 ## Contributing

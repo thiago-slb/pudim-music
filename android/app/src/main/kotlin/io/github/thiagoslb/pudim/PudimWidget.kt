@@ -49,10 +49,16 @@ class PudimWidget : AppWidgetProvider() {
             val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             val v = RemoteViews(context.packageName, R.layout.pudim_widget)
             v.setTextViewText(R.id.widget_title, p.getString("title", null)?.ifEmpty { null } ?: "Pudim")
-            v.setTextViewText(R.id.widget_artist, p.getString("artist", null)?.ifEmpty { null } ?: "Toque para abrir")
-            v.setImageViewResource(
+            v.setTextViewText(
+                R.id.widget_artist,
+                p.getString("artist", null)?.ifEmpty { null } ?: context.getString(R.string.widget_tap_to_open)
+            )
+            val playing = p.getBoolean("playing", false)
+            v.setImageViewResource(R.id.widget_play, if (playing) R.drawable.ic_w_pause else R.drawable.ic_w_play)
+            // TalkBack says what the button does now, in the device's language.
+            v.setContentDescription(
                 R.id.widget_play,
-                if (p.getBoolean("playing", false)) R.drawable.ic_w_pause else R.drawable.ic_w_play
+                context.getString(if (playing) R.string.widget_pause else R.string.widget_play)
             )
             val cover = p.getString("cover", "") ?: ""
             val bmp = if (cover.isNotEmpty() && File(cover).exists()) {

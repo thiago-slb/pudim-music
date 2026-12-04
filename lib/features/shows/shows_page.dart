@@ -314,6 +314,6 @@ class _Tag extends StatelessWidget {
       border: Border.all(color: color),
       borderRadius: BorderRadius.circular(4),
     ),
-    child: Text(text, style: TextStyle(color: color, fontSize: 11)),
+    child: Text(text, style: TextStyle(color: color, fontSize: 12)),
   );
 }

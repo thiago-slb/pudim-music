@@ -94,7 +94,8 @@ const appThemes = <AppTheme>[
     press: Color(0xFF333333),
     text: Color(0xFFFFFFFF),
     subdued: Color(0xFFB3B3B3),
-    muted: Color(0xFF7C7C7C),
+    // Secondary text: at least 4.5:1 (WCAG AA) on base, elevated and highlight.
+    muted: Color(0xFF929292),
     accent: Color(0xFF1ED760),
     onAccent: Color(0xFF000000),
     sliderInactive: Color(0xFF4D4D4D),
@@ -112,7 +113,7 @@ const appThemes = <AppTheme>[
     press: Color(0xFF3A3A3A),
     text: Color(0xFFFFFFFF),
     subdued: Color(0xFFAAAAAA),
-    muted: Color(0xFF717171),
+    muted: Color(0xFF8F8F8F),
     accent: Color(0xFFFF0033),
     onAccent: Color(0xFFFFFFFF),
     sliderInactive: Color(0xFF4A4A4A),
@@ -132,7 +133,7 @@ const appThemes = <AppTheme>[
     press: Color(0xFF353046),
     text: Color(0xFFFFFFFF),
     subdued: Color(0xFFB9B3C9),
-    muted: Color(0xFF7E7791),
+    muted: Color(0xFF938DA3),
     accent: Color(0xFFA238FF),
     onAccent: Color(0xFFFFFFFF),
     sliderInactive: Color(0xFF453E58),
@@ -150,8 +151,9 @@ const appThemes = <AppTheme>[
     highlight: Color(0xFF41414D),
     press: Color(0xFF4D4D5A),
     text: Color(0xFFE6E6E6),
-    subdued: Color(0xFFA9A9B5),
-    muted: Color(0xFF74747F),
+    // Lighter than the others: the panels are lighter too.
+    subdued: Color(0xFFC8C8D2),
+    muted: Color(0xFFB0B0BA),
     accent: Color(0xFF3CFF3C),
     onAccent: Color(0xFF000000),
     sliderInactive: Color(0xFF15151A),
@@ -184,7 +186,7 @@ const appThemes = <AppTheme>[
     press: Color(0xFF1E3D63),
     text: Color(0xFFFFFFFF),
     subdued: Color(0xFFA8C2DE),
-    muted: Color(0xFF6C86A3),
+    muted: Color(0xFF849AB2),
     accent: Color(0xFF3FA9F5),
     onAccent: Color(0xFF000000),
     sliderInactive: Color(0xFF1B3352),
@@ -306,7 +308,10 @@ ThemeData buildTheme([AppTheme? theme]) {
       linearTrackColor: t.highlight,
     ),
     dividerTheme: DividerThemeData(
-      color: t.style == UiStyle.retro ? t.muted : Colors.white12,
+      // Retro's grooves keep their old shade (muted text got lighter for contrast).
+      color: t.style == UiStyle.retro
+          ? const Color(0xFF74747F)
+          : Colors.white12,
       thickness: t.style == UiStyle.retro ? 2 : 1,
     ),
     switchTheme: SwitchThemeData(

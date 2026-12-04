@@ -1279,6 +1279,37 @@ class L10nUk extends L10n {
   String get settingsSectionAbout => 'Про застосунок';
 
   @override
+  String get settingsDiagnosticsShare => 'Поділитися діагностикою';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'Журнал застосунку для звітів про помилки. Адреси сервера, імена й токени вилучаються. Нічого не залишає пристрій, доки ви цим не поділитеся.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Копіювати діагностику';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle =>
+      'Копіює той самий звіт у буфер обміну';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Діагностику скопійовано';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Діагностику збережено';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Зберегти діагностику';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Не вдалося створити діагностику: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Діагностика Pudim';
+
+  @override
   String settingsBuild(int build) {
     return 'Збірка $build';
   }
@@ -2419,6 +2450,138 @@ class L10nUk extends L10n {
       'Завантаження для офлайн-прослуховування чекають на Wi-Fi';
 
   @override
+  String get storageTitle => 'Сховище';
+
+  @override
+  String get storageSettingsSubtitle =>
+      'Місце для завантажень, якість завантаження і кеш';
+
+  @override
+  String get storageDownloadsTitle => 'Завантажена музика';
+
+  @override
+  String get storageFree => 'Вільно на пристрої';
+
+  @override
+  String get storageLowSpace =>
+      'Мало місця: завантаження зупиняються, коли вільно менше 300 МБ';
+
+  @override
+  String get storageImageCache => 'Кеш зображень';
+
+  @override
+  String get storageImageCacheSubtitle =>
+      'Збережені обкладинки, щоб сторінки відкривалися швидше';
+
+  @override
+  String get storagePageCache => 'Кеш сторінок';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      'Дані, щоб відкривати застосунок без інтернету; ваші завантаження не зачіпаються';
+
+  @override
+  String get storageClear => 'Очистити';
+
+  @override
+  String get storageCleared => 'Кеш очищено';
+
+  @override
+  String get storageQuality => 'Якість завантаження';
+
+  @override
+  String get storageQualityOriginalHint =>
+      'Оригінальний файл із сервера: найбільший (FLAC займає 300–600 МБ на годину)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'З перетворенням в AAC: приблизно $size на годину музики';
+  }
+
+  @override
+  String get storageQualityChanged => 'Діє для нових завантажень';
+
+  @override
+  String get storageRedownloadTitle => 'Завантажити знову в новій якості';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count треку завантажено в іншій якості',
+      many: '$count треків завантажено в іншій якості',
+      few: '$count треки завантажено в іншій якості',
+      one: '$count трек завантажено в іншій якості',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => 'Завантажити знову';
+
+  @override
+  String get storageRedownloadStarted =>
+      'Завантажуємо знову; тим часом треки й далі грають офлайн';
+
+  @override
+  String get storageNoDownloads =>
+      'Ще нічого не завантажено. Торкніться стрілки біля альбому чи плейлиста, щоб слухати офлайн.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return 'Видалити «$name» з пристрою?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return 'Звільнить $size. Треки, що є також в іншому завантаженні, залишаться на пристрої.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '«$name» видалено з пристрою';
+  }
+
+  @override
+  String get storageUndo => 'Скасувати';
+
+  @override
+  String get storageRemoveAll => 'Видалити всі завантаження';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Видалить $count треку ($size) з цього пристрою. Це не можна скасувати: щоб знову слухати офлайн, їх доведеться завантажити ще раз.',
+      many:
+          'Видалить $count треків ($size) з цього пристрою. Це не можна скасувати: щоб знову слухати офлайн, їх доведеться завантажити ще раз.',
+      few:
+          'Видалить $count треки ($size) з цього пристрою. Це не можна скасувати: щоб знову слухати офлайн, їх доведеться завантажити ще раз.',
+      one:
+          'Видалить $count трек ($size) з цього пристрою. Це не можна скасувати: щоб знову слухати офлайн, його доведеться завантажити ще раз.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => 'Видалити все';
+
+  @override
+  String get storageRemovedAll => 'Усі завантаження видалено';
+
+  @override
+  String get storageSizeUnits => 'Б,КБ,МБ,ГБ,ТБ';
+
+  @override
+  String get storageCalculating => 'Підрахунок…';
+
+  @override
+  String get storageCacheTitle => 'Кеш';
+
+  @override
   String get homeBecauseTitle => 'Якщо вам подобається…';
 
   @override
@@ -2437,4 +2600,466 @@ class L10nUk extends L10n {
 
   @override
   String get similarNotInLibrary => 'Немає у вашій медіатеці';
+
+  @override
+  String get queueRemoved => 'Вилучено з черги';
+
+  @override
+  String get queueUndo => 'Скасувати';
+
+  @override
+  String get queueClear => 'Очистити чергу';
+
+  @override
+  String get queueClearQueued => 'Очистити';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count треку вилучено з черги',
+      many: '$count треків вилучено з черги',
+      few: '$count треки вилучено з черги',
+      one: '$count трек вилучено з черги',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Зберегти чергу як плейлист';
+
+  @override
+  String queueSaved(String name) {
+    return 'Чергу збережено як «$name»';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Чергу збережено як «$name». $count треку не з медіатеки пропущено',
+      many:
+          'Чергу збережено як «$name». $count треків не з медіатеки пропущено',
+      few: 'Чергу збережено як «$name». $count треки не з медіатеки пропущено',
+      one: 'Чергу збережено як «$name». $count трек не з медіатеки пропущено',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Відкрити';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Черга від $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Перетягніть, щоб змінити порядок';
+
+  @override
+  String get soundTitle => 'Звук';
+
+  @override
+  String get soundSettingsSubtitle => 'Нормалізація гучності та еквалайзер';
+
+  @override
+  String get soundNormalization => 'Нормалізація гучності';
+
+  @override
+  String get soundNormOff => 'Вимк.';
+
+  @override
+  String get soundNormTrack => 'За треком';
+
+  @override
+  String get soundNormAlbum => 'За альбомом';
+
+  @override
+  String get soundNormAuto => 'Авто';
+
+  @override
+  String get soundNormOffHint =>
+      'Кожен трек звучить із тією гучністю, з якою його записали.';
+
+  @override
+  String get soundNormTrackHint =>
+      'Усі треки однаково гучні за аналізом Jellyfin.';
+
+  @override
+  String get soundNormAlbumHint =>
+      'Альбоми звучать однаково гучно, а всередині зберігають тихі й гучні місця.';
+
+  @override
+  String get soundNormAutoHint =>
+      'За альбомом, коли альбом грає по порядку; за треком у плейлистах, радіо та при перемішуванні.';
+
+  @override
+  String get soundNormFallback =>
+      'Треки, які Jellyfin ще не проаналізував, звучать на 7 дБ тихіше, як типовий проаналізований трек.';
+
+  @override
+  String get soundPreamp => 'Попереднє підсилення';
+
+  @override
+  String get soundPreampHint =>
+      'Додається до всіх нормалізованих треків. Збільште, якщо все звучить надто тихо.';
+
+  @override
+  String get soundPreampCapped =>
+      'На цьому пристрої гучність не може перевищити початкову: підсилення понад 0 дБ обмежено.';
+
+  @override
+  String get soundEqualizer => 'Еквалайзер';
+
+  @override
+  String get soundEqOff => 'Вимк.';
+
+  @override
+  String get soundEqUnavailableIos =>
+      'Еквалайзер поки недоступний на iPhone та iPad.';
+
+  @override
+  String get soundEqUnavailable => 'Еквалайзер недоступний на цьому пристрої.';
+
+  @override
+  String get soundCastNote =>
+      'Під час трансляції нормалізація та еквалайзер не діють: звук іде з іншого пристрою.';
+
+  @override
+  String get soundSystem => 'Система';
+
+  @override
+  String get soundSystemSettings => 'Налаштування звуку системи';
+
+  @override
+  String get soundSystemSettingsHint =>
+      'Звукові ефекти виробника та просторовий звук.';
+
+  @override
+  String get soundSpatial => 'Просторовий звук';
+
+  @override
+  String get soundSpatialOn => 'Увімкнено в системі';
+
+  @override
+  String get soundSpatialOff => 'Вимкнено в системі';
+
+  @override
+  String get soundSpatialUnavailable => 'Недоступний для поточного аудіовиходу';
+
+  @override
+  String get eqPresets => 'Пресети';
+
+  @override
+  String get eqCustom => 'Власний';
+
+  @override
+  String get eqPreamp => 'Попереднє підсилення';
+
+  @override
+  String eqClipWarning(String db) {
+    return 'Смуги понад 0 дБ можуть спотворювати звук. Зменште попереднє підсилення до $db.';
+  }
+
+  @override
+  String get eqFixClipping => 'Виправити';
+
+  @override
+  String get eqBassBoost => 'Підсилення басів';
+
+  @override
+  String get eqSurround => 'Об\'ємний звук';
+
+  @override
+  String get eqSurroundHint => 'Розширює стереозвук; найкраще в навушниках.';
+
+  @override
+  String get eqStrength => 'Сила';
+
+  @override
+  String get eqSaveProfile => 'Зберегти як профіль';
+
+  @override
+  String get eqProfileName => 'Назва профілю';
+
+  @override
+  String get eqRename => 'Перейменувати';
+
+  @override
+  String get eqDelete => 'Видалити';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return 'Видалити профіль «$name»?';
+  }
+
+  @override
+  String get eqReset => 'Скинути';
+
+  @override
+  String get eqResetConfirm =>
+      'Повернути еквалайзер до рівної кривої без попереднього підсилення, басів та об\'ємного звуку? Збережені профілі залишаться.';
+
+  @override
+  String get eqProfileSaved => 'Профіль збережено';
+
+  @override
+  String get eqPresetFlat => 'Рівний';
+
+  @override
+  String get eqPresetBassBoost => 'Більше басів';
+
+  @override
+  String get eqPresetBassReducer => 'Менше басів';
+
+  @override
+  String get eqPresetTrebleBoost => 'Більше високих';
+
+  @override
+  String get eqPresetTrebleReducer => 'Менше високих';
+
+  @override
+  String get eqPresetVocal => 'Вокал';
+
+  @override
+  String get eqPresetRock => 'Рок';
+
+  @override
+  String get eqPresetPop => 'Поп';
+
+  @override
+  String get eqPresetJazz => 'Джаз';
+
+  @override
+  String get eqPresetClassical => 'Класика';
+
+  @override
+  String get eqPresetElectronic => 'Електроніка';
+
+  @override
+  String get eqPresetHipHop => 'Хіп-хоп';
+
+  @override
+  String get eqPresetAcoustic => 'Акустика';
+
+  @override
+  String get eqPresetPiano => 'Фортепіано';
+
+  @override
+  String get eqPresetLoudness => 'Тиха гучність';
+
+  @override
+  String get eqPresetSmallSpeakers => 'Маленькі динаміки';
+
+  @override
+  String get eqPresetSpokenWord => 'Мовлення';
+
+  @override
+  String get eqPresetLateNight => 'Вночі';
+
+  @override
+  String get loginDiscovered => 'Сервери у вашій мережі';
+
+  @override
+  String get loginDiscoverRefresh => 'Шукати знову';
+
+  @override
+  String get loginDiscovering => 'Пошук серверів…';
+
+  @override
+  String get loginDiscoverNone => 'У цій мережі сервери не знайдено.';
+
+  @override
+  String get loginErrBadAddress =>
+      'Адреса виглядає неправильною. Приклад: jellyfin.example.com або 192.168.0.10:8096.';
+
+  @override
+  String get loginErrHostNotFound => 'Адресу не знайдено. Перевірте написання.';
+
+  @override
+  String get loginErrRefused =>
+      'Пристрій відповідає, але на цьому порту нічого не слухає. Перевірте порт (Jellyfin використовує 8096) і чи запущено сервер.';
+
+  @override
+  String get loginErrTimeout =>
+      'Сервер надто довго не відповідав. Перевірте адресу та з’єднання.';
+
+  @override
+  String get loginErrTls =>
+      'Захищене з’єднання не вдалося (недійсний, прострочений або самопідписаний сертифікат). Виправте сертифікат або в домашній мережі використовуйте http://.';
+
+  @override
+  String get loginErrNotJellyfin =>
+      'Адреса відповідає, але це не сервер Jellyfin. Перевірте шлях (наприклад, /jellyfin) і порт.';
+
+  @override
+  String loginErrServer(int code) {
+    return 'Помилка на сервері ($code). Спробуйте трохи згодом.';
+  }
+
+  @override
+  String get loginErrForbidden =>
+      'Цьому обліковому запису вхід заборонено (вимкнено або заблоковано).';
+
+  @override
+  String get loginErrOffline => 'Пристрій не має підключення до мережі.';
+
+  @override
+  String get fxTitle => 'Ефекти';
+
+  @override
+  String get fxFollowMusic => 'Стежити за музикою';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Аналізує кожен трек на цьому пристрої, щоб ефекти потрапляли в біт. Завантажені треки читаються з файлу, інші — через полегшену копію (близько 2 МБ).';
+
+  @override
+  String get fxLiveAudio => 'Звук наживо';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Реагує в реальному часі на звук, який грає Pudim. Android називає це дозволом на мікрофон, але Pudim читає лише власний звук: нічого не записується й не надсилається.';
+
+  @override
+  String get fxStatusBeat => 'Синхронізовано з бітом';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Синхронізовано з бітом ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Стежить за звуком наживо';
+
+  @override
+  String get fxStatusAnalyzing => 'Аналіз треку…';
+
+  @override
+  String get fxStatusTempo => 'Орієнтовний темп';
+
+  @override
+  String get fxLimitCasting =>
+      'Трансляція на інший пристрій: ефекти стежать за орієнтовним темпом.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Увімкнено економію заряду: без аналізу, ефекти полегшені.';
+
+  @override
+  String get fxLimitUnsupported => 'Цей трек не можна проаналізувати тут.';
+
+  @override
+  String get fxLimitFailed => 'Не вдалося проаналізувати цей трек.';
+
+  @override
+  String get fxLimitLive =>
+      'Звук наживо зараз недоступний; використовується аналіз треку.';
+
+  @override
+  String get fxCalm =>
+      'Увімкнено зменшення руху: ефекти залишаються спокійними.';
+
+  @override
+  String get fxLiveDenied => 'Без дозволу ефекти використовують аналіз треку.';
+
+  @override
+  String get fxLiveBlocked =>
+      'Дозвіл заблоковано. Його можна надати в налаштуваннях системи.';
+
+  @override
+  String get fxOpenSettings => 'Відкрити налаштування';
+
+  @override
+  String get lyricsBackToCurrent => 'До поточного рядка';
+
+  @override
+  String get a11yTrackPosition => 'Позиція в треку';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$position з $duration';
+  }
+
+  @override
+  String get a11yShuffle => 'Перемішати';
+
+  @override
+  String get a11ySmartShuffle => 'Розумне перемішування';
+
+  @override
+  String get a11yRepeatOff => 'Повтор: вимк.';
+
+  @override
+  String get a11yRepeatAll => 'Повтор: усі';
+
+  @override
+  String get a11yRepeatOne => 'Повтор: один';
+
+  @override
+  String get a11yLike => 'Подобається';
+
+  @override
+  String get a11yPrevious => 'Попередній';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return 'Зараз грає: $title, $artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => 'відкрити «Зараз грає»';
+
+  @override
+  String get a11yVolume => 'Гучність';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => 'зараз грає';
+
+  @override
+  String get a11yLiked => 'подобається';
+
+  @override
+  String get a11yDownloaded => 'завантажено';
+
+  @override
+  String get a11yFromCatalog => 'з каталогу';
+
+  @override
+  String get a11yRecommended => 'рекомендовано';
+
+  @override
+  String get a11yMoveUp => 'Перемістити вгору';
+
+  @override
+  String get a11yMoveDown => 'Перемістити вниз';
+
+  @override
+  String get a11yShowControls => 'Показати керування';
+
+  @override
+  String get a11yJumpToLine => 'перейти до цього рядка';
+
+  @override
+  String get a11yStop => 'Зупинити';
+
+  @override
+  String get a11ySend => 'Надіслати';
 }

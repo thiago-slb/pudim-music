@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Il brano in riproduzione, con precedente, riproduci e successivo</string>
+    <string name="widget_tap_to_open">Tocca per aprire</string>
+    <string name="widget_cover">Copertina</string>
+    <string name="widget_previous">Precedente</string>
+    <string name="widget_play">Riproduci</string>
+    <string name="widget_pause">Pausa</string>
+    <string name="widget_next">Successivo</string>
+</resources>

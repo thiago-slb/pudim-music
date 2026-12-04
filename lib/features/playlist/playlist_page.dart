@@ -389,21 +389,28 @@ class _TracksPageState extends ConsumerState<TracksPage> {
               ),
           ],
         ),
-        PageBody(
-          child: widget.tracks.isEmpty
-              ? EmptyState(
-                  icon: Icons.library_music_outlined,
-                  title: context.l10n.playlistEmpty,
-                )
-              : TrackTable(
-                  tracks: shown,
-                  contextName: widget.title,
-                  contextRoute: widget.route,
-                  showDateAdded: widget.showDateAdded,
-                  playlistId: widget.playlistId,
-                  addedBy: widget.addedBy,
-                ),
-        ),
+        if (widget.tracks.isEmpty)
+          PageBody(
+            child: EmptyState(
+              icon: Icons.library_music_outlined,
+              title: context.l10n.playlistEmpty,
+            ),
+          )
+        else
+          // Lazy: Liked Songs or a big playlist builds only the rows on screen.
+          PageSlivers(
+            body: true,
+            slivers: [
+              TrackTable.sliver(
+                tracks: shown,
+                contextName: widget.title,
+                contextRoute: widget.route,
+                showDateAdded: widget.showDateAdded,
+                playlistId: widget.playlistId,
+                addedBy: widget.addedBy,
+              ),
+            ],
+          ),
       ],
     );
   }

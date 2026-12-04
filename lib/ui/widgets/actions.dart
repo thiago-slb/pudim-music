@@ -13,6 +13,7 @@ import '../../l10n/l10n.dart';
 import '../responsive.dart';
 import '../theme.dart';
 import 'common.dart';
+import 'queue_actions.dart';
 import '../../state/quality.dart';
 import '../../features/chat/chat_pages.dart';
 import '../../api/catalog.dart';
@@ -168,11 +169,13 @@ Future<void> showItemMenu(
           _MenuEntry(Icons.playlist_play, l.widgetActionsPlayNext, () async {
             player.playNext(await tracksOf(ref, it));
           }),
-          if (queueIndex != null)
+          if (queueIndex != null && player.canEditQueue)
             _MenuEntry(
               Icons.remove_circle_outline,
               l.widgetActionsRemoveFromQueue,
-              () async => player.removeAt(queueIndex),
+              () async => context.mounted
+                  ? removeFromQueueWithUndo(context, ref, queueIndex)
+                  : player.removeAt(queueIndex),
             ),
           null,
           if (!it.isCatalog &&

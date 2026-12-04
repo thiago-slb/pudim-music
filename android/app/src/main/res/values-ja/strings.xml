@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">再生中の曲と、前へ・再生・次へのボタン</string>
+    <string name="widget_tap_to_open">タップして開く</string>
+    <string name="widget_cover">ジャケット</string>
+    <string name="widget_previous">前へ</string>
+    <string name="widget_play">再生</string>
+    <string name="widget_pause">一時停止</string>
+    <string name="widget_next">次へ</string>
+</resources>

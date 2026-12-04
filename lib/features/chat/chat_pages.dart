@@ -331,7 +331,7 @@ class _ChatThreadPageState extends ConsumerState<ChatThreadPage> {
                             alignment: Alignment.centerRight,
                             child: Text(
                               _when(m.at),
-                              style: TextStyle(color: Pm.muted, fontSize: 11),
+                              style: TextStyle(color: Pm.muted, fontSize: 12),
                             ),
                           ),
                         ],
@@ -369,6 +369,7 @@ class _ChatThreadPageState extends ConsumerState<ChatThreadPage> {
                     ),
                   ),
                   IconButton(
+                    tooltip: context.l10n.a11ySend,
                     onPressed: _sending ? null : _send,
                     icon: Icon(Icons.send, color: Pm.accent),
                   ),

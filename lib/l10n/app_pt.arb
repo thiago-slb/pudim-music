@@ -808,6 +808,22 @@
   "settingsQualityOriginal": "Original",
   "settingsAppliesNextSong": "Vale a partir da próxima música",
   "settingsSectionAbout": "Sobre",
+  "settingsDiagnosticsShare": "Compartilhar diagnóstico",
+  "settingsDiagnosticsShareSubtitle": "Registro do app para relatar problemas. Endereços de servidor, nomes e tokens são removidos. Nada sai do aparelho a menos que você compartilhe.",
+  "settingsDiagnosticsCopy": "Copiar diagnóstico",
+  "settingsDiagnosticsCopySubtitle": "Copia o mesmo relatório para a área de transferência",
+  "settingsDiagnosticsCopied": "Diagnóstico copiado",
+  "settingsDiagnosticsSaved": "Diagnóstico salvo",
+  "settingsDiagnosticsSaveDialog": "Salvar diagnóstico",
+  "settingsDiagnosticsFailed": "Não foi possível gerar o diagnóstico: {error}",
+  "@settingsDiagnosticsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDiagnosticsSubject": "Diagnóstico do Pudim",
   "settingsBuild": "Build {build}",
   "@settingsBuild": {
     "placeholders": {
@@ -1613,6 +1629,82 @@
   "dlRetry": "Tentar de novo",
   "settingsDownloadWifiOnly": "Baixar só no Wi-Fi",
   "settingsDownloadWifiOnlySubtitle": "Downloads para ouvir sem internet esperam uma rede Wi-Fi",
+  "storageTitle": "Armazenamento",
+  "storageSettingsSubtitle": "Espaço dos downloads, qualidade do download e cache",
+  "storageDownloadsTitle": "Músicas baixadas",
+  "storageFree": "Livre no aparelho",
+  "storageLowSpace": "Pouco espaço livre: os downloads param com menos de 300 MB livres",
+  "storageImageCache": "Cache de imagens",
+  "storageImageCacheSubtitle": "Capas guardadas para as páginas abrirem mais rápido",
+  "storagePageCache": "Cache de páginas",
+  "storagePageCacheSubtitle": "Dados para abrir o app sem internet; seus downloads não são afetados",
+  "storageClear": "Limpar",
+  "storageCleared": "Cache limpo",
+  "storageQuality": "Qualidade do download",
+  "storageQualityOriginalHint": "Arquivo original do servidor: o maior (FLAC chega a 300–600 MB por hora)",
+  "storageQualityPerHour": "Convertido para AAC: cerca de {size} por hora de música",
+  "@storageQualityPerHour": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageQualityChanged": "Vale para os próximos downloads",
+  "storageRedownloadTitle": "Baixar de novo na nova qualidade",
+  "storageRedownloadSubtitle": "{count, plural, =1{1 música foi baixada em outra qualidade} other{{count} músicas foram baixadas em outra qualidade}}",
+  "@storageRedownloadSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storageRedownload": "Baixar de novo",
+  "storageRedownloadStarted": "Baixando de novo; enquanto isso as músicas continuam tocando sem internet",
+  "storageNoDownloads": "Nada baixado ainda. Toque na seta de um álbum ou playlist para ouvir sem internet.",
+  "storageRemoveTitle": "Remover “{name}” do aparelho?",
+  "@storageRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storageRemoveBody": "Libera {size}. Músicas que também estão em outro download continuam no aparelho.",
+  "@storageRemoveBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageRemoved": "“{name}” removido do aparelho",
+  "@storageRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storageUndo": "Desfazer",
+  "storageRemoveAll": "Remover todos os downloads",
+  "storageRemoveAllBody": "{count, plural, =1{Apaga 1 música ({size}) deste aparelho. Isso não pode ser desfeito: para ouvir sem internet de novo, será preciso baixar outra vez.} other{Apaga {count} músicas ({size}) deste aparelho. Isso não pode ser desfeito: para ouvir sem internet de novo, será preciso baixar outra vez.}}",
+  "@storageRemoveAllBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageRemoveAllConfirm": "Remover tudo",
+  "storageRemovedAll": "Todos os downloads foram removidos",
+  "storageSizeUnits": "B,KB,MB,GB,TB",
+  "storageCalculating": "Calculando…",
+  "storageCacheTitle": "Cache",
   "homeBecauseTitle": "Se você gosta de…",
   "homeBecauseOverline": "Porque você ouve",
   "homeMixLike": "{name} e artistas parecidos",
@@ -1625,5 +1717,230 @@
         "type": "String"
       }
     }
-  }
+  },
+  "queueRemoved": "Removida da fila",
+  "queueUndo": "Desfazer",
+  "queueClear": "Limpar fila",
+  "queueClearQueued": "Limpar",
+  "queueClearedCount": "{count, plural, =1{1 música removida da fila} other{{count} músicas removidas da fila}}",
+  "@queueClearedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueSaveAsPlaylist": "Salvar fila como playlist",
+  "queueSaved": "Fila salva como {name}",
+  "@queueSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "queueSavedPartial": "{count, plural, =1{Fila salva como {name}. 1 música fora da biblioteca ficou de fora} other{Fila salva como {name}. {count} músicas fora da biblioteca ficaram de fora}}",
+  "@queueSavedPartial": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueOpen": "Abrir",
+  "queuePlaylistName": "Fila de {date}",
+  "@queuePlaylistName": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "queueDragHandle": "Arrastar para reordenar",
+  "soundTitle": "Som",
+  "soundSettingsSubtitle": "Normalização de volume e equalizador",
+  "soundNormalization": "Normalização de volume",
+  "soundNormOff": "Desligada",
+  "soundNormTrack": "Por música",
+  "soundNormAlbum": "Por álbum",
+  "soundNormAuto": "Automática",
+  "soundNormOffHint": "Cada música toca no volume em que foi gravada.",
+  "soundNormTrackHint": "Todas as músicas no mesmo volume, usando a análise do Jellyfin.",
+  "soundNormAlbumHint": "Os álbuns ficam no mesmo volume entre si, e cada um mantém seus momentos baixos e altos.",
+  "soundNormAutoHint": "Por álbum quando você ouve um álbum em ordem; por música em playlists, rádios e no aleatório.",
+  "soundNormFallback": "Músicas que o Jellyfin ainda não analisou tocam 7 dB mais baixo, como uma música típica já analisada.",
+  "soundPreamp": "Pré-amplificação",
+  "soundPreampHint": "Soma a todas as músicas normalizadas. Aumente se tudo parecer baixo demais.",
+  "soundPreampCapped": "Neste aparelho, o volume não passa do original: ganhos acima de 0 dB ficam limitados.",
+  "soundEqualizer": "Equalizador",
+  "soundEqOff": "Desligado",
+  "soundEqUnavailableIos": "O equalizador ainda não está disponível no iPhone e no iPad.",
+  "soundEqUnavailable": "O equalizador não está disponível neste aparelho.",
+  "soundCastNote": "Durante a transmissão, a normalização e o equalizador não se aplicam: o som sai do outro aparelho.",
+  "soundSystem": "Sistema",
+  "soundSystemSettings": "Configurações de som do sistema",
+  "soundSystemSettingsHint": "Efeitos de som do fabricante do aparelho e áudio espacial.",
+  "soundSpatial": "Áudio espacial",
+  "soundSpatialOn": "Ligado no sistema",
+  "soundSpatialOff": "Desligado no sistema",
+  "soundSpatialUnavailable": "Indisponível com a saída de som atual",
+  "eqPresets": "Predefinições",
+  "eqCustom": "Personalizado",
+  "eqPreamp": "Pré-amplificação",
+  "eqClipWarning": "Bandas acima de 0 dB podem distorcer. Baixe a pré-amplificação para {db}.",
+  "@eqClipWarning": {
+    "placeholders": {
+      "db": {
+        "type": "String"
+      }
+    }
+  },
+  "eqFixClipping": "Ajustar",
+  "eqBassBoost": "Reforço de graves",
+  "eqSurround": "Som espacial",
+  "eqSurroundHint": "Abre o som estéreo; melhor com fones de ouvido.",
+  "eqStrength": "Intensidade",
+  "eqSaveProfile": "Salvar como perfil",
+  "eqProfileName": "Nome do perfil",
+  "eqRename": "Renomear",
+  "eqDelete": "Excluir",
+  "eqDeleteConfirm": "Excluir o perfil \"{name}\"?",
+  "@eqDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eqReset": "Redefinir",
+  "eqResetConfirm": "Voltar o equalizador ao plano, sem pré-amplificação, graves ou som espacial? Seus perfis salvos continuam.",
+  "eqProfileSaved": "Perfil salvo",
+  "eqPresetFlat": "Plano",
+  "eqPresetBassBoost": "Mais graves",
+  "eqPresetBassReducer": "Menos graves",
+  "eqPresetTrebleBoost": "Mais agudos",
+  "eqPresetTrebleReducer": "Menos agudos",
+  "eqPresetVocal": "Voz",
+  "eqPresetRock": "Rock",
+  "eqPresetPop": "Pop",
+  "eqPresetJazz": "Jazz",
+  "eqPresetClassical": "Clássica",
+  "eqPresetElectronic": "Eletrônica",
+  "eqPresetHipHop": "Hip-hop",
+  "eqPresetAcoustic": "Acústico",
+  "eqPresetPiano": "Piano",
+  "eqPresetLoudness": "Volume baixo",
+  "eqPresetSmallSpeakers": "Alto-falantes pequenos",
+  "eqPresetSpokenWord": "Fala e podcasts",
+  "eqPresetLateNight": "Noite",
+  "loginDiscovered": "Servidores na sua rede",
+  "loginDiscoverRefresh": "Procurar de novo",
+  "loginDiscovering": "Procurando servidores…",
+  "loginDiscoverNone": "Nenhum servidor encontrado nesta rede.",
+  "loginErrBadAddress": "Esse endereço não parece válido. Use algo como jellyfin.exemplo.com ou 192.168.0.10:8096.",
+  "loginErrHostNotFound": "Não encontrei esse endereço. Confira se está escrito certo.",
+  "loginErrRefused": "O aparelho respondeu, mas nada atende nessa porta. Confira a porta (o Jellyfin usa 8096) e se o servidor está ligado.",
+  "loginErrTimeout": "O servidor demorou demais para responder. Confira o endereço e a conexão.",
+  "loginErrTls": "A conexão segura falhou (certificado inválido, vencido ou autoassinado). Corrija o certificado ou, na rede de casa, use http://.",
+  "loginErrNotJellyfin": "Esse endereço respondeu, mas não é um servidor Jellyfin. Confira o caminho (ex.: /jellyfin) e a porta.",
+  "loginErrServer": "O servidor teve um erro ({code}). Tente de novo daqui a pouco.",
+  "@loginErrServer": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "loginErrForbidden": "Esta conta não tem permissão para entrar (desativada ou bloqueada).",
+  "loginErrOffline": "Este aparelho está sem conexão com a rede.",
+  "fxTitle": "Efeitos",
+  "fxFollowMusic": "Acompanhar a música",
+  "fxFollowMusicHint": "Analisa cada música neste aparelho para sincronizar os efeitos com a batida. Músicas baixadas são lidas do arquivo; as outras usam uma cópia leve (cerca de 2 MB).",
+  "fxLiveAudio": "Áudio ao vivo",
+  "fxLiveAudioHint": "Reage em tempo real ao som que o Pudim toca. O Android chama isso de permissão do microfone, mas o Pudim só lê o próprio som: nada é gravado nem enviado.",
+  "fxStatusBeat": "Sincronizado com a batida",
+  "fxStatusBeatBpm": "Sincronizado com a batida ({bpm} BPM)",
+  "@fxStatusBeatBpm": {
+    "placeholders": {
+      "bpm": {
+        "type": "int"
+      }
+    }
+  },
+  "fxStatusLive": "Seguindo o áudio ao vivo",
+  "fxStatusAnalyzing": "Analisando a música…",
+  "fxStatusTempo": "Ritmo estimado",
+  "fxLimitCasting": "Transmitindo para outro aparelho: os efeitos seguem um ritmo estimado.",
+  "fxLimitPowerSave": "Economia de bateria ligada: sem análise, e os efeitos ficam mais leves.",
+  "fxLimitUnsupported": "Esta faixa não pode ser analisada aqui.",
+  "fxLimitFailed": "Não consegui analisar esta música.",
+  "fxLimitLive": "O áudio ao vivo não está disponível agora; usando a análise da música.",
+  "fxCalm": "Reduzir movimento está ligado: os efeitos ficam calmos.",
+  "fxLiveDenied": "Sem a permissão, os efeitos usam a análise da música.",
+  "fxLiveBlocked": "A permissão está bloqueada. Você pode liberar nas configurações do sistema.",
+  "fxOpenSettings": "Abrir configurações",
+  "lyricsBackToCurrent": "Voltar à linha atual",
+  "a11yTrackPosition": "Posição na música",
+  "a11ySeekValue": "{position} de {duration}",
+  "@a11ySeekValue": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yShuffle": "Ordem aleatória",
+  "a11ySmartShuffle": "Ordem aleatória inteligente",
+  "a11yRepeatOff": "Repetir: desligado",
+  "a11yRepeatAll": "Repetir: todas",
+  "a11yRepeatOne": "Repetir: uma",
+  "a11yLike": "Curtir",
+  "a11yPrevious": "Anterior",
+  "a11yMiniPlayer": "Tocando agora: {title}, {artist}",
+  "@a11yMiniPlayer": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "artist": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yOpenNowPlaying": "abrir a tela Tocando agora",
+  "a11yVolume": "Volume",
+  "a11yHertz": "{value} Hz",
+  "@a11yHertz": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yKilohertz": "{value} kHz",
+  "@a11yKilohertz": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yPlayingNow": "tocando agora",
+  "a11yLiked": "curtida",
+  "a11yDownloaded": "baixada",
+  "a11yFromCatalog": "do catálogo",
+  "a11yRecommended": "recomendada",
+  "a11yMoveUp": "Mover para cima",
+  "a11yMoveDown": "Mover para baixo",
+  "a11yShowControls": "Mostrar controles",
+  "a11yJumpToLine": "ir para esta linha",
+  "a11yStop": "Parar",
+  "a11ySend": "Enviar"
 }

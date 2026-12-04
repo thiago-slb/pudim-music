@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Трек, що грає зараз, з кнопками «Назад», «Відтворити» і «Далі»</string>
+    <string name="widget_tap_to_open">Торкніться, щоб відкрити</string>
+    <string name="widget_cover">Обкладинка</string>
+    <string name="widget_previous">Попередній</string>
+    <string name="widget_play">Відтворити</string>
+    <string name="widget_pause">Пауза</string>
+    <string name="widget_next">Наступний</string>
+</resources>

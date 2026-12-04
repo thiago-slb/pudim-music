@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Het nummer dat nu speelt, met vorige, afspelen en volgende</string>
+    <string name="widget_tap_to_open">Tik om te openen</string>
+    <string name="widget_cover">Hoes</string>
+    <string name="widget_previous">Vorige</string>
+    <string name="widget_play">Afspelen</string>
+    <string name="widget_pause">Pauzeren</string>
+    <string name="widget_next">Volgende</string>
+</resources>

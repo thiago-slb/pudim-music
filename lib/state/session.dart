@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,7 +13,9 @@ import '../config.dart';
 import '../api/jellyfin.dart';
 import 'token_store.dart';
 import '../api/response_cache.dart';
+import '../diag/diag.dart';
 import '../l10n/l10n.dart';
+import 'server_pick.dart';
 
 class Session {
   final Jellyfin api;
@@ -147,7 +151,8 @@ class SessionNotifier extends AsyncNotifier<Session?> {
     String? token;
     try {
       token = await const TokenStore().read();
-    } catch (_) {
+    } catch (e) {
+      Diag.w('session', 'legacy token read failed', e);
       return; // tries again on the next start
     }
     if (token == null) return;
@@ -185,17 +190,36 @@ class SessionNotifier extends AsyncNotifier<Session?> {
     _prefs.getString('wanUrl') ?? defaultServerUrl,
   );
 
-  /// LAN if it answers, otherwise the outside address.
-  Future<String?> pickServer(ServerUrls u) async {
-    final results = await Future.wait([
-      u.lan.isEmpty ? Future.value(false) : Jellyfin.reachable(u.lan),
-      u.wan.isEmpty
-          ? Future.value(false)
-          : Jellyfin.reachable(u.wan, timeout: const Duration(seconds: 10)),
-    ]);
-    if (results[0]) return u.lan;
-    if (results[1]) return u.wan;
-    return null;
+  /// The first address that answers (LAN and outside are probed at the same time; a fast answer
+  /// never waits for the slow probe). With [budget], gives up after that long and returns null;
+  /// [onLate] then reports an address that answers afterwards (see [raceServers]).
+  Future<String?> pickServer(
+    ServerUrls u, {
+    Duration? budget,
+    void Function(String url)? onLate,
+  }) => raceServers(
+    lan: u.lan,
+    wan: u.wan,
+    probe: (url, timeout) => Jellyfin.reachable(url, timeout: timeout),
+    budget: budget,
+    onLate: onLate,
+  );
+
+  /// How long the first screen waits for a server at launch before opening with what is stored
+  /// on the device (the probes go on; the app goes online as soon as one answers).
+  static const startupBudget = Duration(seconds: 4);
+
+  /// True only when the device reports no network at all (then there is nothing to wait for).
+  static Future<bool> _noNetwork() async {
+    try {
+      final c = await Connectivity().checkConnectivity().timeout(
+        const Duration(milliseconds: 500),
+      );
+      return c.isNotEmpty && c.every((r) => r == ConnectivityResult.none);
+    } catch (e) {
+      Diag.w('session', 'connectivity check failed', e);
+      return false;
+    }
   }
 
   @override
@@ -210,11 +234,39 @@ class SessionNotifier extends AsyncNotifier<Session?> {
     await _mirror(active);
     final userId = active.userId;
     final userName = active.userName;
-    final picked = await pickServer(urls);
+    final cache = ResponseCache.instance;
+    var disposed = false;
+    ref.onDispose(() => disposed = true);
+    Jellyfin? live;
+    final started = DateTime.now();
+    // No network at all: open offline right away instead of waiting for the probes to time out.
+    final picked = await _noNetwork()
+        ? null
+        : await pickServer(
+            urls,
+            budget: startupBudget,
+            onLate: (url) {
+              // A server answered after the first screen opened (or the LAN after the outside
+              // address): move there and leave offline mode.
+              final api = live;
+              if (disposed || api == null) return;
+              Diag.i('session', 'server answered late, switching');
+              if (url != api.baseUrl) api.switchTo(url);
+              cache?.markOnline();
+            },
+          );
+    Diag.i(
+      'session',
+      'server pick: ${picked == null
+              ? 'none (offline)'
+              : picked == urls.lan
+              ? 'lan'
+              : 'wan'}'
+          ' in ${DateTime.now().difference(started).inMilliseconds} ms',
+    );
     // No answer from either: the outside one works on any network once the internet is back.
     final base = picked ?? (urls.wan.isNotEmpty ? urls.wan : urls.lan);
-    final cache = ResponseCache.instance;
-    final api = Jellyfin(
+    final api = live = Jellyfin(
       baseUrl: base,
       deviceId: deviceId,
       deviceName: deviceName,
@@ -233,6 +285,23 @@ class SessionNotifier extends AsyncNotifier<Session?> {
       };
       // No internet: open with what is stored.
       if (picked == null) cache.markOffline();
+      // The network came back (or changed): check right away instead of on the next 20 s tick.
+      StreamSubscription<List<ConnectivityResult>>? sub;
+      try {
+        sub = Connectivity().onConnectivityChanged.listen(
+          (c) async {
+            if (disposed || !cache.offline.value) return;
+            if (c.every((r) => r == ConnectivityResult.none)) return;
+            final probe = cache.probe;
+            if (probe != null && await probe()) cache.markOnline();
+          },
+          onError: (Object e) =>
+              Diag.w('session', 'connectivity stream failed', e),
+        );
+      } catch (e) {
+        Diag.w('session', 'connectivity stream unavailable', e);
+      }
+      ref.onDispose(() => sub?.cancel());
     }
     api.reportCapabilities();
     return Session(api, userName);
@@ -244,7 +313,8 @@ class SessionNotifier extends AsyncNotifier<Session?> {
     for (var i = 0; ; i++) {
       try {
         return await TokenStore(id).read();
-      } catch (_) {
+      } catch (e) {
+        Diag.w('session', 'token read failed (attempt ${i + 1})', e);
         if (i >= 9) rethrow;
         await Future<void>.delayed(Duration(milliseconds: 300 * (i + 1)));
       }

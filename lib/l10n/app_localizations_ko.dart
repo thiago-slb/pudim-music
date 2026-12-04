@@ -1246,6 +1246,36 @@ class L10nKo extends L10n {
   String get settingsSectionAbout => '정보';
 
   @override
+  String get settingsDiagnosticsShare => '진단 정보 공유';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      '버그 신고용 앱 로그입니다. 서버 주소, 이름, 토큰은 삭제됩니다. 공유하지 않는 한 기기 밖으로 나가지 않습니다.';
+
+  @override
+  String get settingsDiagnosticsCopy => '진단 정보 복사';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle => '같은 보고서를 클립보드에 복사합니다';
+
+  @override
+  String get settingsDiagnosticsCopied => '진단 정보를 복사했습니다';
+
+  @override
+  String get settingsDiagnosticsSaved => '진단 정보를 저장했습니다';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => '진단 정보 저장';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return '진단 정보를 만들 수 없습니다: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim 진단 정보';
+
+  @override
   String settingsBuild(int build) {
     return '빌드 $build';
   }
@@ -2354,6 +2384,127 @@ class L10nKo extends L10n {
   String get settingsDownloadWifiOnlySubtitle => '오프라인 재생용 다운로드는 Wi-Fi를 기다립니다';
 
   @override
+  String get storageTitle => '저장공간';
+
+  @override
+  String get storageSettingsSubtitle => '다운로드 용량, 다운로드 음질, 캐시';
+
+  @override
+  String get storageDownloadsTitle => '다운로드한 음악';
+
+  @override
+  String get storageFree => '기기의 남은 공간';
+
+  @override
+  String get storageLowSpace => '저장공간 부족: 남은 공간이 300MB 미만이면 다운로드가 일시 중지됩니다';
+
+  @override
+  String get storageImageCache => '이미지 캐시';
+
+  @override
+  String get storageImageCacheSubtitle => '페이지를 더 빨리 열기 위해 저장한 커버';
+
+  @override
+  String get storagePageCache => '페이지 캐시';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      '인터넷 없이 앱을 열기 위한 데이터이며, 다운로드에는 영향이 없습니다';
+
+  @override
+  String get storageClear => '지우기';
+
+  @override
+  String get storageCleared => '캐시를 지웠습니다';
+
+  @override
+  String get storageQuality => '다운로드 음질';
+
+  @override
+  String get storageQualityOriginalHint =>
+      '서버의 원본 파일: 가장 큽니다(FLAC은 시간당 300~600MB)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'AAC로 변환: 음악 1시간에 약 $size';
+  }
+
+  @override
+  String get storageQualityChanged => '새 다운로드부터 적용됩니다';
+
+  @override
+  String get storageRedownloadTitle => '새 음질로 다시 다운로드';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count곡이 다른 음질로 다운로드되어 있습니다',
+      one: '1곡이 다른 음질로 다운로드되어 있습니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => '다시 다운로드';
+
+  @override
+  String get storageRedownloadStarted => '다시 다운로드하는 중입니다. 그동안에도 오프라인으로 재생됩니다';
+
+  @override
+  String get storageNoDownloads =>
+      '아직 다운로드한 항목이 없습니다. 앨범이나 플레이리스트의 화살표를 누르면 오프라인으로 들을 수 있어요.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return '\'$name\'을(를) 기기에서 삭제할까요?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return '$size가 확보됩니다. 다른 다운로드에도 있는 곡은 기기에 남습니다.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '\'$name\'을(를) 기기에서 삭제했습니다';
+  }
+
+  @override
+  String get storageUndo => '실행 취소';
+
+  @override
+  String get storageRemoveAll => '모든 다운로드 삭제';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '이 기기에서 $count곡($size)을 삭제합니다. 되돌릴 수 없으며, 다시 오프라인으로 들으려면 새로 다운로드해야 합니다.',
+      one: '이 기기에서 1곡($size)을 삭제합니다. 되돌릴 수 없으며, 다시 오프라인으로 들으려면 새로 다운로드해야 합니다.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => '모두 삭제';
+
+  @override
+  String get storageRemovedAll => '모든 다운로드를 삭제했습니다';
+
+  @override
+  String get storageSizeUnits => 'B,KB,MB,GB,TB';
+
+  @override
+  String get storageCalculating => '계산 중…';
+
+  @override
+  String get storageCacheTitle => '캐시';
+
+  @override
   String get homeBecauseTitle => '이런 아티스트를 좋아한다면…';
 
   @override
@@ -2372,4 +2523,444 @@ class L10nKo extends L10n {
 
   @override
   String get similarNotInLibrary => '보관함에 없음';
+
+  @override
+  String get queueRemoved => '대기열에서 삭제됨';
+
+  @override
+  String get queueUndo => '실행 취소';
+
+  @override
+  String get queueClear => '대기열 지우기';
+
+  @override
+  String get queueClearQueued => '지우기';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '대기열에서 $count곡 삭제됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => '대기열을 플레이리스트로 저장';
+
+  @override
+  String queueSaved(String name) {
+    return '대기열을 $name(으)로 저장함';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '대기열을 $name(으)로 저장함. 보관함에 없는 $count곡은 제외됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => '열기';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString 대기열';
+  }
+
+  @override
+  String get queueDragHandle => '드래그하여 순서 변경';
+
+  @override
+  String get soundTitle => '사운드';
+
+  @override
+  String get soundSettingsSubtitle => '볼륨 평준화 및 이퀄라이저';
+
+  @override
+  String get soundNormalization => '볼륨 평준화';
+
+  @override
+  String get soundNormOff => '끄기';
+
+  @override
+  String get soundNormTrack => '곡별';
+
+  @override
+  String get soundNormAlbum => '앨범별';
+
+  @override
+  String get soundNormAuto => '자동';
+
+  @override
+  String get soundNormOffHint => '각 곡을 녹음된 음량 그대로 재생합니다.';
+
+  @override
+  String get soundNormTrackHint => 'Jellyfin 분석을 사용해 모든 곡을 같은 음량으로 맞춥니다.';
+
+  @override
+  String get soundNormAlbumHint =>
+      '앨범끼리 음량을 맞추고, 앨범 안의 조용한 부분과 큰 부분은 그대로 유지합니다.';
+
+  @override
+  String get soundNormAutoHint => '앨범을 순서대로 들을 때는 앨범별, 플레이리스트·라디오·셔플에서는 곡별.';
+
+  @override
+  String get soundNormFallback =>
+      'Jellyfin이 아직 분석하지 않은 곡은 분석된 일반적인 곡처럼 7dB 낮게 재생됩니다.';
+
+  @override
+  String get soundPreamp => '프리앰프';
+
+  @override
+  String get soundPreampHint => '평준화된 모든 곡에 더해집니다. 전체가 너무 작게 들리면 올리세요.';
+
+  @override
+  String get soundPreampCapped => '이 기기에서는 원래 음량보다 키울 수 없어 0dB를 넘는 게인은 제한됩니다.';
+
+  @override
+  String get soundEqualizer => '이퀄라이저';
+
+  @override
+  String get soundEqOff => '꺼짐';
+
+  @override
+  String get soundEqUnavailableIos => 'iPhone과 iPad에서는 아직 이퀄라이저를 사용할 수 없습니다.';
+
+  @override
+  String get soundEqUnavailable => '이 기기에서는 이퀄라이저를 사용할 수 없습니다.';
+
+  @override
+  String get soundCastNote =>
+      '캐스트 중에는 볼륨 평준화와 이퀄라이저가 적용되지 않습니다. 소리는 다른 기기에서 나옵니다.';
+
+  @override
+  String get soundSystem => '시스템';
+
+  @override
+  String get soundSystemSettings => '시스템 사운드 설정';
+
+  @override
+  String get soundSystemSettingsHint => '제조사 음향 효과와 공간 음향.';
+
+  @override
+  String get soundSpatial => '공간 음향';
+
+  @override
+  String get soundSpatialOn => '시스템에서 켜짐';
+
+  @override
+  String get soundSpatialOff => '시스템에서 꺼짐';
+
+  @override
+  String get soundSpatialUnavailable => '현재 출력 장치에서는 사용할 수 없음';
+
+  @override
+  String get eqPresets => '프리셋';
+
+  @override
+  String get eqCustom => '사용자 지정';
+
+  @override
+  String get eqPreamp => '프리앰프';
+
+  @override
+  String eqClipWarning(String db) {
+    return '0dB를 넘는 밴드는 소리가 찢어질 수 있습니다. 프리앰프를 $db(으)로 낮추세요.';
+  }
+
+  @override
+  String get eqFixClipping => '조정';
+
+  @override
+  String get eqBassBoost => '저음 강화';
+
+  @override
+  String get eqSurround => '서라운드';
+
+  @override
+  String get eqSurroundHint => '스테레오 음장을 넓힙니다. 헤드폰에서 가장 좋습니다.';
+
+  @override
+  String get eqStrength => '강도';
+
+  @override
+  String get eqSaveProfile => '프로필로 저장';
+
+  @override
+  String get eqProfileName => '프로필 이름';
+
+  @override
+  String get eqRename => '이름 변경';
+
+  @override
+  String get eqDelete => '삭제';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return '\"$name\" 프로필을 삭제할까요?';
+  }
+
+  @override
+  String get eqReset => '초기화';
+
+  @override
+  String get eqResetConfirm =>
+      '이퀄라이저를 플랫으로 되돌리고 프리앰프, 저음 강화, 서라운드를 끌까요? 저장한 프로필은 유지됩니다.';
+
+  @override
+  String get eqProfileSaved => '프로필을 저장했습니다';
+
+  @override
+  String get eqPresetFlat => '플랫';
+
+  @override
+  String get eqPresetBassBoost => '저음 강조';
+
+  @override
+  String get eqPresetBassReducer => '저음 감소';
+
+  @override
+  String get eqPresetTrebleBoost => '고음 강조';
+
+  @override
+  String get eqPresetTrebleReducer => '고음 감소';
+
+  @override
+  String get eqPresetVocal => '보컬';
+
+  @override
+  String get eqPresetRock => '록';
+
+  @override
+  String get eqPresetPop => '팝';
+
+  @override
+  String get eqPresetJazz => '재즈';
+
+  @override
+  String get eqPresetClassical => '클래식';
+
+  @override
+  String get eqPresetElectronic => '일렉트로닉';
+
+  @override
+  String get eqPresetHipHop => '힙합';
+
+  @override
+  String get eqPresetAcoustic => '어쿠스틱';
+
+  @override
+  String get eqPresetPiano => '피아노';
+
+  @override
+  String get eqPresetLoudness => '라우드니스';
+
+  @override
+  String get eqPresetSmallSpeakers => '소형 스피커';
+
+  @override
+  String get eqPresetSpokenWord => '음성';
+
+  @override
+  String get eqPresetLateNight => '심야';
+
+  @override
+  String get loginDiscovered => '내 네트워크의 서버';
+
+  @override
+  String get loginDiscoverRefresh => '다시 찾기';
+
+  @override
+  String get loginDiscovering => '서버를 찾는 중…';
+
+  @override
+  String get loginDiscoverNone => '이 네트워크에서 서버를 찾지 못했습니다.';
+
+  @override
+  String get loginErrBadAddress =>
+      '주소가 올바르지 않은 것 같습니다. jellyfin.example.com 또는 192.168.0.10:8096처럼 입력하세요.';
+
+  @override
+  String get loginErrHostNotFound => '주소를 찾을 수 없습니다. 철자를 확인하세요.';
+
+  @override
+  String get loginErrRefused =>
+      '기기는 응답했지만 해당 포트에서 대기 중인 것이 없습니다. 포트(Jellyfin은 8096)와 서버 실행 여부를 확인하세요.';
+
+  @override
+  String get loginErrTimeout => '서버 응답이 너무 늦습니다. 주소와 연결 상태를 확인하세요.';
+
+  @override
+  String get loginErrTls =>
+      '보안 연결에 실패했습니다(인증서가 잘못되었거나 만료되었거나 자체 서명됨). 인증서를 고치거나 집 네트워크에서는 http://를 사용하세요.';
+
+  @override
+  String get loginErrNotJellyfin =>
+      '응답은 있지만 Jellyfin 서버가 아닙니다. 경로(예: /jellyfin)와 포트를 확인하세요.';
+
+  @override
+  String loginErrServer(int code) {
+    return '서버에 오류가 발생했습니다($code). 잠시 후 다시 시도하세요.';
+  }
+
+  @override
+  String get loginErrForbidden => '이 계정은 로그인할 수 없습니다(비활성화 또는 잠김).';
+
+  @override
+  String get loginErrOffline => '이 기기가 네트워크에 연결되어 있지 않습니다.';
+
+  @override
+  String get fxTitle => '효과';
+
+  @override
+  String get fxFollowMusic => '음악 따라가기';
+
+  @override
+  String get fxFollowMusicHint =>
+      '이 기기에서 각 곡을 분석해 효과를 비트에 맞춥니다. 다운로드한 곡은 파일에서 읽고, 나머지는 가벼운 사본(약 2MB)을 사용합니다.';
+
+  @override
+  String get fxLiveAudio => '실시간 오디오';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Pudim이 재생하는 소리에 실시간으로 반응합니다. Android에서는 마이크 권한으로 표시되지만 Pudim은 자신의 소리만 읽으며 아무것도 녹음하거나 전송하지 않습니다.';
+
+  @override
+  String get fxStatusBeat => '비트에 동기화됨';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return '비트에 동기화됨($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => '실시간 오디오를 따라가는 중';
+
+  @override
+  String get fxStatusAnalyzing => '곡 분석 중…';
+
+  @override
+  String get fxStatusTempo => '추정 템포';
+
+  @override
+  String get fxLimitCasting => '다른 기기로 전송 중: 효과가 추정 템포를 따릅니다.';
+
+  @override
+  String get fxLimitPowerSave => '절전 모드 켜짐: 분석 없이 효과가 가벼워집니다.';
+
+  @override
+  String get fxLimitUnsupported => '이 트랙은 여기서 분석할 수 없습니다.';
+
+  @override
+  String get fxLimitFailed => '이 곡을 분석하지 못했습니다.';
+
+  @override
+  String get fxLimitLive => '지금은 실시간 오디오를 사용할 수 없어 곡 분석을 사용합니다.';
+
+  @override
+  String get fxCalm => '동작 줄이기가 켜져 있어 효과가 차분하게 유지됩니다.';
+
+  @override
+  String get fxLiveDenied => '권한이 없으면 효과는 곡 분석을 사용합니다.';
+
+  @override
+  String get fxLiveBlocked => '권한이 차단되었습니다. 시스템 설정에서 허용할 수 있습니다.';
+
+  @override
+  String get fxOpenSettings => '설정 열기';
+
+  @override
+  String get lyricsBackToCurrent => '현재 줄로 돌아가기';
+
+  @override
+  String get a11yTrackPosition => '재생 위치';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$duration 중 $position';
+  }
+
+  @override
+  String get a11yShuffle => '셔플';
+
+  @override
+  String get a11ySmartShuffle => '스마트 셔플';
+
+  @override
+  String get a11yRepeatOff => '반복: 끔';
+
+  @override
+  String get a11yRepeatAll => '반복: 전체';
+
+  @override
+  String get a11yRepeatOne => '반복: 한 곡';
+
+  @override
+  String get a11yLike => '좋아요';
+
+  @override
+  String get a11yPrevious => '이전';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return '재생 중: $title, $artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => '재생 중 화면 열기';
+
+  @override
+  String get a11yVolume => '볼륨';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => '재생 중';
+
+  @override
+  String get a11yLiked => '좋아요 표시함';
+
+  @override
+  String get a11yDownloaded => '다운로드됨';
+
+  @override
+  String get a11yFromCatalog => '카탈로그에서';
+
+  @override
+  String get a11yRecommended => '추천';
+
+  @override
+  String get a11yMoveUp => '위로 이동';
+
+  @override
+  String get a11yMoveDown => '아래로 이동';
+
+  @override
+  String get a11yShowControls => '컨트롤 표시';
+
+  @override
+  String get a11yJumpToLine => '이 줄로 이동';
+
+  @override
+  String get a11yStop => '정지';
+
+  @override
+  String get a11ySend => '보내기';
 }

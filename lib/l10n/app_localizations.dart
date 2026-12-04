@@ -2097,6 +2097,60 @@ abstract class L10n {
   /// **'Sobre'**
   String get settingsSectionAbout;
 
+  /// No description provided for @settingsDiagnosticsShare.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compartilhar diagnóstico'**
+  String get settingsDiagnosticsShare;
+
+  /// No description provided for @settingsDiagnosticsShareSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Registro do app para relatar problemas. Endereços de servidor, nomes e tokens são removidos. Nada sai do aparelho a menos que você compartilhe.'**
+  String get settingsDiagnosticsShareSubtitle;
+
+  /// No description provided for @settingsDiagnosticsCopy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copiar diagnóstico'**
+  String get settingsDiagnosticsCopy;
+
+  /// No description provided for @settingsDiagnosticsCopySubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Copia o mesmo relatório para a área de transferência'**
+  String get settingsDiagnosticsCopySubtitle;
+
+  /// No description provided for @settingsDiagnosticsCopied.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diagnóstico copiado'**
+  String get settingsDiagnosticsCopied;
+
+  /// No description provided for @settingsDiagnosticsSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diagnóstico salvo'**
+  String get settingsDiagnosticsSaved;
+
+  /// No description provided for @settingsDiagnosticsSaveDialog.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar diagnóstico'**
+  String get settingsDiagnosticsSaveDialog;
+
+  /// No description provided for @settingsDiagnosticsFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível gerar o diagnóstico: {error}'**
+  String settingsDiagnosticsFailed(String error);
+
+  /// No description provided for @settingsDiagnosticsSubject.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diagnóstico do Pudim'**
+  String get settingsDiagnosticsSubject;
+
   /// No description provided for @settingsBuild.
   ///
   /// In pt, this message translates to:
@@ -3951,6 +4005,192 @@ abstract class L10n {
   /// **'Downloads para ouvir sem internet esperam uma rede Wi-Fi'**
   String get settingsDownloadWifiOnlySubtitle;
 
+  /// No description provided for @storageTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Armazenamento'**
+  String get storageTitle;
+
+  /// No description provided for @storageSettingsSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaço dos downloads, qualidade do download e cache'**
+  String get storageSettingsSubtitle;
+
+  /// No description provided for @storageDownloadsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Músicas baixadas'**
+  String get storageDownloadsTitle;
+
+  /// No description provided for @storageFree.
+  ///
+  /// In pt, this message translates to:
+  /// **'Livre no aparelho'**
+  String get storageFree;
+
+  /// No description provided for @storageLowSpace.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pouco espaço livre: os downloads param com menos de 300 MB livres'**
+  String get storageLowSpace;
+
+  /// No description provided for @storageImageCache.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cache de imagens'**
+  String get storageImageCache;
+
+  /// No description provided for @storageImageCacheSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Capas guardadas para as páginas abrirem mais rápido'**
+  String get storageImageCacheSubtitle;
+
+  /// No description provided for @storagePageCache.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cache de páginas'**
+  String get storagePageCache;
+
+  /// No description provided for @storagePageCacheSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados para abrir o app sem internet; seus downloads não são afetados'**
+  String get storagePageCacheSubtitle;
+
+  /// No description provided for @storageClear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar'**
+  String get storageClear;
+
+  /// No description provided for @storageCleared.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cache limpo'**
+  String get storageCleared;
+
+  /// No description provided for @storageQuality.
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualidade do download'**
+  String get storageQuality;
+
+  /// No description provided for @storageQualityOriginalHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arquivo original do servidor: o maior (FLAC chega a 300–600 MB por hora)'**
+  String get storageQualityOriginalHint;
+
+  /// No description provided for @storageQualityPerHour.
+  ///
+  /// In pt, this message translates to:
+  /// **'Convertido para AAC: cerca de {size} por hora de música'**
+  String storageQualityPerHour(String size);
+
+  /// No description provided for @storageQualityChanged.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vale para os próximos downloads'**
+  String get storageQualityChanged;
+
+  /// No description provided for @storageRedownloadTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixar de novo na nova qualidade'**
+  String get storageRedownloadTitle;
+
+  /// No description provided for @storageRedownloadSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 música foi baixada em outra qualidade} other{{count} músicas foram baixadas em outra qualidade}}'**
+  String storageRedownloadSubtitle(int count);
+
+  /// No description provided for @storageRedownload.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixar de novo'**
+  String get storageRedownload;
+
+  /// No description provided for @storageRedownloadStarted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixando de novo; enquanto isso as músicas continuam tocando sem internet'**
+  String get storageRedownloadStarted;
+
+  /// No description provided for @storageNoDownloads.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada baixado ainda. Toque na seta de um álbum ou playlist para ouvir sem internet.'**
+  String get storageNoDownloads;
+
+  /// No description provided for @storageRemoveTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover “{name}” do aparelho?'**
+  String storageRemoveTitle(String name);
+
+  /// No description provided for @storageRemoveBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Libera {size}. Músicas que também estão em outro download continuam no aparelho.'**
+  String storageRemoveBody(String size);
+
+  /// No description provided for @storageRemoved.
+  ///
+  /// In pt, this message translates to:
+  /// **'“{name}” removido do aparelho'**
+  String storageRemoved(String name);
+
+  /// No description provided for @storageUndo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer'**
+  String get storageUndo;
+
+  /// No description provided for @storageRemoveAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover todos os downloads'**
+  String get storageRemoveAll;
+
+  /// No description provided for @storageRemoveAllBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Apaga 1 música ({size}) deste aparelho. Isso não pode ser desfeito: para ouvir sem internet de novo, será preciso baixar outra vez.} other{Apaga {count} músicas ({size}) deste aparelho. Isso não pode ser desfeito: para ouvir sem internet de novo, será preciso baixar outra vez.}}'**
+  String storageRemoveAllBody(int count, String size);
+
+  /// No description provided for @storageRemoveAllConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover tudo'**
+  String get storageRemoveAllConfirm;
+
+  /// No description provided for @storageRemovedAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos os downloads foram removidos'**
+  String get storageRemovedAll;
+
+  /// No description provided for @storageSizeUnits.
+  ///
+  /// In pt, this message translates to:
+  /// **'B,KB,MB,GB,TB'**
+  String get storageSizeUnits;
+
+  /// No description provided for @storageCalculating.
+  ///
+  /// In pt, this message translates to:
+  /// **'Calculando…'**
+  String get storageCalculating;
+
+  /// No description provided for @storageCacheTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cache'**
+  String get storageCacheTitle;
+
   /// No description provided for @homeBecauseTitle.
   ///
   /// In pt, this message translates to:
@@ -3986,6 +4226,792 @@ abstract class L10n {
   /// In pt, this message translates to:
   /// **'Fora da sua biblioteca'**
   String get similarNotInLibrary;
+
+  /// No description provided for @queueRemoved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Removida da fila'**
+  String get queueRemoved;
+
+  /// No description provided for @queueUndo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer'**
+  String get queueUndo;
+
+  /// No description provided for @queueClear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar fila'**
+  String get queueClear;
+
+  /// No description provided for @queueClearQueued.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar'**
+  String get queueClearQueued;
+
+  /// No description provided for @queueClearedCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 música removida da fila} other{{count} músicas removidas da fila}}'**
+  String queueClearedCount(int count);
+
+  /// No description provided for @queueSaveAsPlaylist.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar fila como playlist'**
+  String get queueSaveAsPlaylist;
+
+  /// No description provided for @queueSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fila salva como {name}'**
+  String queueSaved(String name);
+
+  /// No description provided for @queueSavedPartial.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Fila salva como {name}. 1 música fora da biblioteca ficou de fora} other{Fila salva como {name}. {count} músicas fora da biblioteca ficaram de fora}}'**
+  String queueSavedPartial(String name, int count);
+
+  /// No description provided for @queueOpen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir'**
+  String get queueOpen;
+
+  /// No description provided for @queuePlaylistName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fila de {date}'**
+  String queuePlaylistName(DateTime date);
+
+  /// No description provided for @queueDragHandle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arrastar para reordenar'**
+  String get queueDragHandle;
+
+  /// No description provided for @soundTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Som'**
+  String get soundTitle;
+
+  /// No description provided for @soundSettingsSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Normalização de volume e equalizador'**
+  String get soundSettingsSubtitle;
+
+  /// No description provided for @soundNormalization.
+  ///
+  /// In pt, this message translates to:
+  /// **'Normalização de volume'**
+  String get soundNormalization;
+
+  /// No description provided for @soundNormOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligada'**
+  String get soundNormOff;
+
+  /// No description provided for @soundNormTrack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por música'**
+  String get soundNormTrack;
+
+  /// No description provided for @soundNormAlbum.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por álbum'**
+  String get soundNormAlbum;
+
+  /// No description provided for @soundNormAuto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Automática'**
+  String get soundNormAuto;
+
+  /// No description provided for @soundNormOffHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cada música toca no volume em que foi gravada.'**
+  String get soundNormOffHint;
+
+  /// No description provided for @soundNormTrackHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todas as músicas no mesmo volume, usando a análise do Jellyfin.'**
+  String get soundNormTrackHint;
+
+  /// No description provided for @soundNormAlbumHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os álbuns ficam no mesmo volume entre si, e cada um mantém seus momentos baixos e altos.'**
+  String get soundNormAlbumHint;
+
+  /// No description provided for @soundNormAutoHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por álbum quando você ouve um álbum em ordem; por música em playlists, rádios e no aleatório.'**
+  String get soundNormAutoHint;
+
+  /// No description provided for @soundNormFallback.
+  ///
+  /// In pt, this message translates to:
+  /// **'Músicas que o Jellyfin ainda não analisou tocam 7 dB mais baixo, como uma música típica já analisada.'**
+  String get soundNormFallback;
+
+  /// No description provided for @soundPreamp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pré-amplificação'**
+  String get soundPreamp;
+
+  /// No description provided for @soundPreampHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Soma a todas as músicas normalizadas. Aumente se tudo parecer baixo demais.'**
+  String get soundPreampHint;
+
+  /// No description provided for @soundPreampCapped.
+  ///
+  /// In pt, this message translates to:
+  /// **'Neste aparelho, o volume não passa do original: ganhos acima de 0 dB ficam limitados.'**
+  String get soundPreampCapped;
+
+  /// No description provided for @soundEqualizer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Equalizador'**
+  String get soundEqualizer;
+
+  /// No description provided for @soundEqOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligado'**
+  String get soundEqOff;
+
+  /// No description provided for @soundEqUnavailableIos.
+  ///
+  /// In pt, this message translates to:
+  /// **'O equalizador ainda não está disponível no iPhone e no iPad.'**
+  String get soundEqUnavailableIos;
+
+  /// No description provided for @soundEqUnavailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'O equalizador não está disponível neste aparelho.'**
+  String get soundEqUnavailable;
+
+  /// No description provided for @soundCastNote.
+  ///
+  /// In pt, this message translates to:
+  /// **'Durante a transmissão, a normalização e o equalizador não se aplicam: o som sai do outro aparelho.'**
+  String get soundCastNote;
+
+  /// No description provided for @soundSystem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sistema'**
+  String get soundSystem;
+
+  /// No description provided for @soundSystemSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações de som do sistema'**
+  String get soundSystemSettings;
+
+  /// No description provided for @soundSystemSettingsHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Efeitos de som do fabricante do aparelho e áudio espacial.'**
+  String get soundSystemSettingsHint;
+
+  /// No description provided for @soundSpatial.
+  ///
+  /// In pt, this message translates to:
+  /// **'Áudio espacial'**
+  String get soundSpatial;
+
+  /// No description provided for @soundSpatialOn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ligado no sistema'**
+  String get soundSpatialOn;
+
+  /// No description provided for @soundSpatialOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desligado no sistema'**
+  String get soundSpatialOff;
+
+  /// No description provided for @soundSpatialUnavailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Indisponível com a saída de som atual'**
+  String get soundSpatialUnavailable;
+
+  /// No description provided for @eqPresets.
+  ///
+  /// In pt, this message translates to:
+  /// **'Predefinições'**
+  String get eqPresets;
+
+  /// No description provided for @eqCustom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Personalizado'**
+  String get eqCustom;
+
+  /// No description provided for @eqPreamp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pré-amplificação'**
+  String get eqPreamp;
+
+  /// No description provided for @eqClipWarning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bandas acima de 0 dB podem distorcer. Baixe a pré-amplificação para {db}.'**
+  String eqClipWarning(String db);
+
+  /// No description provided for @eqFixClipping.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajustar'**
+  String get eqFixClipping;
+
+  /// No description provided for @eqBassBoost.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reforço de graves'**
+  String get eqBassBoost;
+
+  /// No description provided for @eqSurround.
+  ///
+  /// In pt, this message translates to:
+  /// **'Som espacial'**
+  String get eqSurround;
+
+  /// No description provided for @eqSurroundHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abre o som estéreo; melhor com fones de ouvido.'**
+  String get eqSurroundHint;
+
+  /// No description provided for @eqStrength.
+  ///
+  /// In pt, this message translates to:
+  /// **'Intensidade'**
+  String get eqStrength;
+
+  /// No description provided for @eqSaveProfile.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar como perfil'**
+  String get eqSaveProfile;
+
+  /// No description provided for @eqProfileName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do perfil'**
+  String get eqProfileName;
+
+  /// No description provided for @eqRename.
+  ///
+  /// In pt, this message translates to:
+  /// **'Renomear'**
+  String get eqRename;
+
+  /// No description provided for @eqDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir'**
+  String get eqDelete;
+
+  /// No description provided for @eqDeleteConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir o perfil \"{name}\"?'**
+  String eqDeleteConfirm(String name);
+
+  /// No description provided for @eqReset.
+  ///
+  /// In pt, this message translates to:
+  /// **'Redefinir'**
+  String get eqReset;
+
+  /// No description provided for @eqResetConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar o equalizador ao plano, sem pré-amplificação, graves ou som espacial? Seus perfis salvos continuam.'**
+  String get eqResetConfirm;
+
+  /// No description provided for @eqProfileSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perfil salvo'**
+  String get eqProfileSaved;
+
+  /// No description provided for @eqPresetFlat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Plano'**
+  String get eqPresetFlat;
+
+  /// No description provided for @eqPresetBassBoost.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais graves'**
+  String get eqPresetBassBoost;
+
+  /// No description provided for @eqPresetBassReducer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Menos graves'**
+  String get eqPresetBassReducer;
+
+  /// No description provided for @eqPresetTrebleBoost.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais agudos'**
+  String get eqPresetTrebleBoost;
+
+  /// No description provided for @eqPresetTrebleReducer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Menos agudos'**
+  String get eqPresetTrebleReducer;
+
+  /// No description provided for @eqPresetVocal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voz'**
+  String get eqPresetVocal;
+
+  /// No description provided for @eqPresetRock.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rock'**
+  String get eqPresetRock;
+
+  /// No description provided for @eqPresetPop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pop'**
+  String get eqPresetPop;
+
+  /// No description provided for @eqPresetJazz.
+  ///
+  /// In pt, this message translates to:
+  /// **'Jazz'**
+  String get eqPresetJazz;
+
+  /// No description provided for @eqPresetClassical.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clássica'**
+  String get eqPresetClassical;
+
+  /// No description provided for @eqPresetElectronic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Eletrônica'**
+  String get eqPresetElectronic;
+
+  /// No description provided for @eqPresetHipHop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hip-hop'**
+  String get eqPresetHipHop;
+
+  /// No description provided for @eqPresetAcoustic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acústico'**
+  String get eqPresetAcoustic;
+
+  /// No description provided for @eqPresetPiano.
+  ///
+  /// In pt, this message translates to:
+  /// **'Piano'**
+  String get eqPresetPiano;
+
+  /// No description provided for @eqPresetLoudness.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume baixo'**
+  String get eqPresetLoudness;
+
+  /// No description provided for @eqPresetSmallSpeakers.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alto-falantes pequenos'**
+  String get eqPresetSmallSpeakers;
+
+  /// No description provided for @eqPresetSpokenWord.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fala e podcasts'**
+  String get eqPresetSpokenWord;
+
+  /// No description provided for @eqPresetLateNight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Noite'**
+  String get eqPresetLateNight;
+
+  /// No description provided for @loginDiscovered.
+  ///
+  /// In pt, this message translates to:
+  /// **'Servidores na sua rede'**
+  String get loginDiscovered;
+
+  /// No description provided for @loginDiscoverRefresh.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procurar de novo'**
+  String get loginDiscoverRefresh;
+
+  /// No description provided for @loginDiscovering.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procurando servidores…'**
+  String get loginDiscovering;
+
+  /// No description provided for @loginDiscoverNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum servidor encontrado nesta rede.'**
+  String get loginDiscoverNone;
+
+  /// No description provided for @loginErrBadAddress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esse endereço não parece válido. Use algo como jellyfin.exemplo.com ou 192.168.0.10:8096.'**
+  String get loginErrBadAddress;
+
+  /// No description provided for @loginErrHostNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não encontrei esse endereço. Confira se está escrito certo.'**
+  String get loginErrHostNotFound;
+
+  /// No description provided for @loginErrRefused.
+  ///
+  /// In pt, this message translates to:
+  /// **'O aparelho respondeu, mas nada atende nessa porta. Confira a porta (o Jellyfin usa 8096) e se o servidor está ligado.'**
+  String get loginErrRefused;
+
+  /// No description provided for @loginErrTimeout.
+  ///
+  /// In pt, this message translates to:
+  /// **'O servidor demorou demais para responder. Confira o endereço e a conexão.'**
+  String get loginErrTimeout;
+
+  /// No description provided for @loginErrTls.
+  ///
+  /// In pt, this message translates to:
+  /// **'A conexão segura falhou (certificado inválido, vencido ou autoassinado). Corrija o certificado ou, na rede de casa, use http://.'**
+  String get loginErrTls;
+
+  /// No description provided for @loginErrNotJellyfin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esse endereço respondeu, mas não é um servidor Jellyfin. Confira o caminho (ex.: /jellyfin) e a porta.'**
+  String get loginErrNotJellyfin;
+
+  /// No description provided for @loginErrServer.
+  ///
+  /// In pt, this message translates to:
+  /// **'O servidor teve um erro ({code}). Tente de novo daqui a pouco.'**
+  String loginErrServer(int code);
+
+  /// No description provided for @loginErrForbidden.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta conta não tem permissão para entrar (desativada ou bloqueada).'**
+  String get loginErrForbidden;
+
+  /// No description provided for @loginErrOffline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este aparelho está sem conexão com a rede.'**
+  String get loginErrOffline;
+
+  /// No description provided for @fxTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Efeitos'**
+  String get fxTitle;
+
+  /// No description provided for @fxFollowMusic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acompanhar a música'**
+  String get fxFollowMusic;
+
+  /// No description provided for @fxFollowMusicHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Analisa cada música neste aparelho para sincronizar os efeitos com a batida. Músicas baixadas são lidas do arquivo; as outras usam uma cópia leve (cerca de 2 MB).'**
+  String get fxFollowMusicHint;
+
+  /// No description provided for @fxLiveAudio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Áudio ao vivo'**
+  String get fxLiveAudio;
+
+  /// No description provided for @fxLiveAudioHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reage em tempo real ao som que o Pudim toca. O Android chama isso de permissão do microfone, mas o Pudim só lê o próprio som: nada é gravado nem enviado.'**
+  String get fxLiveAudioHint;
+
+  /// No description provided for @fxStatusBeat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizado com a batida'**
+  String get fxStatusBeat;
+
+  /// No description provided for @fxStatusBeatBpm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizado com a batida ({bpm} BPM)'**
+  String fxStatusBeatBpm(int bpm);
+
+  /// No description provided for @fxStatusLive.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seguindo o áudio ao vivo'**
+  String get fxStatusLive;
+
+  /// No description provided for @fxStatusAnalyzing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Analisando a música…'**
+  String get fxStatusAnalyzing;
+
+  /// No description provided for @fxStatusTempo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ritmo estimado'**
+  String get fxStatusTempo;
+
+  /// No description provided for @fxLimitCasting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Transmitindo para outro aparelho: os efeitos seguem um ritmo estimado.'**
+  String get fxLimitCasting;
+
+  /// No description provided for @fxLimitPowerSave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Economia de bateria ligada: sem análise, e os efeitos ficam mais leves.'**
+  String get fxLimitPowerSave;
+
+  /// No description provided for @fxLimitUnsupported.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta faixa não pode ser analisada aqui.'**
+  String get fxLimitUnsupported;
+
+  /// No description provided for @fxLimitFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não consegui analisar esta música.'**
+  String get fxLimitFailed;
+
+  /// No description provided for @fxLimitLive.
+  ///
+  /// In pt, this message translates to:
+  /// **'O áudio ao vivo não está disponível agora; usando a análise da música.'**
+  String get fxLimitLive;
+
+  /// No description provided for @fxCalm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reduzir movimento está ligado: os efeitos ficam calmos.'**
+  String get fxCalm;
+
+  /// No description provided for @fxLiveDenied.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem a permissão, os efeitos usam a análise da música.'**
+  String get fxLiveDenied;
+
+  /// No description provided for @fxLiveBlocked.
+  ///
+  /// In pt, this message translates to:
+  /// **'A permissão está bloqueada. Você pode liberar nas configurações do sistema.'**
+  String get fxLiveBlocked;
+
+  /// No description provided for @fxOpenSettings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir configurações'**
+  String get fxOpenSettings;
+
+  /// No description provided for @lyricsBackToCurrent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar à linha atual'**
+  String get lyricsBackToCurrent;
+
+  /// No description provided for @a11yTrackPosition.
+  ///
+  /// In pt, this message translates to:
+  /// **'Posição na música'**
+  String get a11yTrackPosition;
+
+  /// No description provided for @a11ySeekValue.
+  ///
+  /// In pt, this message translates to:
+  /// **'{position} de {duration}'**
+  String a11ySeekValue(String position, String duration);
+
+  /// No description provided for @a11yShuffle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordem aleatória'**
+  String get a11yShuffle;
+
+  /// No description provided for @a11ySmartShuffle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordem aleatória inteligente'**
+  String get a11ySmartShuffle;
+
+  /// No description provided for @a11yRepeatOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repetir: desligado'**
+  String get a11yRepeatOff;
+
+  /// No description provided for @a11yRepeatAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repetir: todas'**
+  String get a11yRepeatAll;
+
+  /// No description provided for @a11yRepeatOne.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repetir: uma'**
+  String get a11yRepeatOne;
+
+  /// No description provided for @a11yLike.
+  ///
+  /// In pt, this message translates to:
+  /// **'Curtir'**
+  String get a11yLike;
+
+  /// No description provided for @a11yPrevious.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anterior'**
+  String get a11yPrevious;
+
+  /// No description provided for @a11yMiniPlayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tocando agora: {title}, {artist}'**
+  String a11yMiniPlayer(String title, String artist);
+
+  /// No description provided for @a11yOpenNowPlaying.
+  ///
+  /// In pt, this message translates to:
+  /// **'abrir a tela Tocando agora'**
+  String get a11yOpenNowPlaying;
+
+  /// No description provided for @a11yVolume.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume'**
+  String get a11yVolume;
+
+  /// No description provided for @a11yHertz.
+  ///
+  /// In pt, this message translates to:
+  /// **'{value} Hz'**
+  String a11yHertz(String value);
+
+  /// No description provided for @a11yKilohertz.
+  ///
+  /// In pt, this message translates to:
+  /// **'{value} kHz'**
+  String a11yKilohertz(String value);
+
+  /// No description provided for @a11yPlayingNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'tocando agora'**
+  String get a11yPlayingNow;
+
+  /// No description provided for @a11yLiked.
+  ///
+  /// In pt, this message translates to:
+  /// **'curtida'**
+  String get a11yLiked;
+
+  /// No description provided for @a11yDownloaded.
+  ///
+  /// In pt, this message translates to:
+  /// **'baixada'**
+  String get a11yDownloaded;
+
+  /// No description provided for @a11yFromCatalog.
+  ///
+  /// In pt, this message translates to:
+  /// **'do catálogo'**
+  String get a11yFromCatalog;
+
+  /// No description provided for @a11yRecommended.
+  ///
+  /// In pt, this message translates to:
+  /// **'recomendada'**
+  String get a11yRecommended;
+
+  /// No description provided for @a11yMoveUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mover para cima'**
+  String get a11yMoveUp;
+
+  /// No description provided for @a11yMoveDown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mover para baixo'**
+  String get a11yMoveDown;
+
+  /// No description provided for @a11yShowControls.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar controles'**
+  String get a11yShowControls;
+
+  /// No description provided for @a11yJumpToLine.
+  ///
+  /// In pt, this message translates to:
+  /// **'ir para esta linha'**
+  String get a11yJumpToLine;
+
+  /// No description provided for @a11yStop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar'**
+  String get a11yStop;
+
+  /// No description provided for @a11ySend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar'**
+  String get a11ySend;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

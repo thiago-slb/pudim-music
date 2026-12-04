@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +17,7 @@ import '../widgets/actions.dart';
 import '../widgets/common.dart';
 import '../widgets/track_table.dart';
 import '../widgets/disk_image.dart';
+import '../widgets/queue_actions.dart';
 import '../widgets/theme_bits.dart';
 import '../widgets/themed.dart';
 
@@ -45,13 +47,15 @@ class RightPanelView extends ConsumerWidget {
 
 class _PanelHeader extends ConsumerWidget {
   final String title;
-  const _PanelHeader(this.title);
+  final List<Widget> actions;
+  const _PanelHeader(this.title, {this.actions = const []});
   @override
   Widget build(BuildContext context, WidgetRef ref) => Padding(
     padding: const EdgeInsets.fromLTRB(16, 12, 4, 4),
     child: Row(
       children: [
         Expanded(child: SmallHeading(title)),
+        ...actions,
         IconBtn(
           Icons.close,
           tooltip: context.l10n.commonClose,
@@ -386,6 +390,9 @@ class NextUpCard extends ConsumerWidget {
 }
 
 /// "Queue" panel: Now Playing, Up next in queue, Next from: `<context>`.
+/// Built lazily (any queue length). What comes next can be dragged to reorder (phone: the handle
+/// or a long press; computer: drag the row with the mouse), swiped away on the phone, removed from
+/// the menu, cleared and saved as a playlist; removals and clears can be undone.
 class QueueView extends ConsumerWidget {
   const QueueView({super.key});
 
@@ -394,18 +401,6 @@ class QueueView extends ConsumerWidget {
     final q = ref.watch(playerProvider);
     final c = ref.read(playerProvider.notifier);
     final cur = q.current;
-    Widget title(String t) => Padding(
-      padding: const EdgeInsets.fromLTRB(8, 20, 8, 8),
-      child: SmallHeading(t),
-    );
-    Widget row(Item t, int queueIndex) => TrackRow(
-      key: ValueKey('q$queueIndex-${t.id}'),
-      track: t,
-      number: queueIndex,
-      showAlbum: false,
-      queueIndex: queueIndex,
-      onPlay: () => c.jumpTo(queueIndex),
-    );
     if (cur == null) {
       return Column(
         children: [
@@ -420,36 +415,280 @@ class QueueView extends ConsumerWidget {
         ],
       );
     }
-    final manual = q.manualNext;
-    final rest = q.contextNext;
-    final restStart = q.index + 1 + manual.length;
+    final editable = c.canEditQueue;
+    final hasNext = q.queue.length > q.index + 1;
     return Column(
       children: [
-        _PanelHeader(context.l10n.commonQueue),
+        _PanelHeader(
+          context.l10n.commonQueue,
+          actions: [_QueueMenu(canClear: editable && hasNext)],
+        ),
         Expanded(
-          child: ListView(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            children: [
-              title(context.l10n.rightPanelNowPlaying),
-              row(cur, q.index),
-              if (manual.isNotEmpty) ...[
-                title(context.l10n.rightPanelNextInQueue),
-                for (var i = 0; i < manual.length; i++)
-                  row(manual[i], q.index + 1 + i),
-              ],
-              if (rest.isNotEmpty) ...[
-                title(
-                  q.contextName.isEmpty
-                      ? context.l10n.rightPanelNextUp
-                      : context.l10n.rightPanelNextFrom(q.contextName),
+          child: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                sliver: SliverList.list(
+                  children: [
+                    _QueueTitle(context.l10n.rightPanelNowPlaying),
+                    TrackRow(
+                      key: ValueKey('q${q.index}-${cur.id}'),
+                      track: cur,
+                      number: q.index,
+                      showAlbum: false,
+                      queueIndex: q.index,
+                      onPlay: () => c.jumpTo(q.index),
+                    ),
+                  ],
                 ),
-                for (var i = 0; i < rest.length && i < 200; i++)
-                  row(rest[i], restStart + i),
-              ],
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(8, 0, 8, 24),
+                sliver: _UpcomingList(q: q, editable: editable),
+              ),
             ],
           ),
         ),
       ],
+    );
+  }
+}
+
+class _QueueTitle extends StatelessWidget {
+  final String text;
+  final Widget? trailing;
+  const _QueueTitle(this.text, {super.key, this.trailing});
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.fromLTRB(8, trailing == null ? 20 : 8, 0, 8),
+    child: Row(
+      children: [
+        Expanded(child: SmallHeading(text)),
+        ?trailing,
+      ],
+    ),
+  );
+}
+
+/// "⋯" of the queue: save as playlist, clear.
+class _QueueMenu extends ConsumerWidget {
+  final bool canClear;
+  const _QueueMenu({required this.canClear});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    return PopupMenuButton<void Function()>(
+      tooltip: l.widgetTracksMoreOptions,
+      icon: Icon(Icons.more_horiz, size: 20, color: Pm.subdued),
+      onSelected: (f) => f(),
+      itemBuilder: (_) => [
+        PopupMenuItem(
+          value: () => saveQueueAsPlaylist(context, ref),
+          child: Row(
+            children: [
+              Icon(Icons.playlist_add, size: 18, color: Pm.subdued),
+              const SizedBox(width: 12),
+              Flexible(child: Text(l.queueSaveAsPlaylist)),
+            ],
+          ),
+        ),
+        PopupMenuItem(
+          enabled: canClear,
+          value: () => clearQueueWithUndo(context, ref),
+          child: Row(
+            children: [
+              Icon(Icons.clear_all, size: 18, color: Pm.subdued),
+              const SizedBox(width: 12),
+              Flexible(child: Text(l.queueClear)),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One line of the upcoming list: a section title or a track at [queueIndex].
+class _Entry {
+  final Item? track;
+  final int queueIndex;
+
+  /// Title of "Next in queue" (true) or "Next from" (false), when [track] is null.
+  final bool manualTitle;
+  final Key key;
+  const _Entry.track(this.track, this.queueIndex, this.key)
+    : manualTitle = false;
+  const _Entry.title(this.manualTitle, this.key)
+    : track = null,
+      queueIndex = -1;
+  bool get isTitle => track == null;
+}
+
+/// What comes after the current track, as one reorderable list with the section titles inside it,
+/// so a track can be dragged from one section to the other.
+class _UpcomingList extends ConsumerWidget {
+  final QueueState q;
+  final bool editable;
+  const _UpcomingList({required this.q, required this.editable});
+
+  /// Titles and tracks in display order. A track's key is its id; a track that appears more than
+  /// once also gets its occurrence and the queue length, so a removed (swiped) row's key is never
+  /// handed to another row.
+  List<_Entry> _entries() {
+    final m = q.manualCount;
+    final start = q.index + 1;
+    final n = q.queue.length;
+    final seen = <String, int>{};
+    final dup = <String>{};
+    for (var i = start; i < n; i++) {
+      final id = q.queue[i].id;
+      if (seen.containsKey(id)) dup.add(id);
+      seen[id] = 0;
+    }
+    final out = <_Entry>[];
+    for (var i = start; i < n; i++) {
+      if (i == start && m > 0) {
+        out.add(const _Entry.title(true, ValueKey('t:manual')));
+      }
+      if (i == start + m) {
+        out.add(const _Entry.title(false, ValueKey('t:context')));
+      }
+      final id = q.queue[i].id;
+      final k = dup.contains(id)
+          ? ValueKey('q:$id#${seen[id] = seen[id]! + 1}#$n')
+          : ValueKey('q:$id');
+      out.add(_Entry.track(q.queue[i], i, k));
+    }
+    return out;
+  }
+
+  /// Turns a drop in the list (entry [from] ends up at entry index [to], counted after taking it
+  /// out) into a queue move: the section is the title above the drop point (above every title =
+  /// "Next in queue").
+  void _reorder(PlayerController c, List<_Entry> e, int from, int to) {
+    final moving = e[from];
+    if (moving.isTitle) return;
+    final rest = List.of(e)..removeAt(from);
+    final at = to.clamp(0, rest.length);
+    var manual = true;
+    var pos = 0;
+    for (var i = 0; i < at; i++) {
+      final x = rest[i];
+      if (x.isTitle) {
+        manual = x.manualTitle;
+        pos = 0;
+      } else {
+        pos++;
+      }
+    }
+    final wasManual = moving.queueIndex <= q.index + q.manualCount;
+    final mLeft = q.manualCount - (wasManual ? 1 : 0);
+    c.moveTo(
+      moving.queueIndex,
+      q.index + 1 + (manual ? pos : mLeft + pos),
+      manual: manual,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = ref.read(playerProvider.notifier);
+    final l = context.l10n;
+    final e = _entries();
+    final compact = isCompact(context);
+
+    Widget title(_Entry x) => x.manualTitle
+        ? _QueueTitle(
+            key: x.key,
+            l.rightPanelNextInQueue,
+            trailing: editable
+                ? TextButton(
+                    onPressed: () =>
+                        clearQueueWithUndo(context, ref, queuedOnly: true),
+                    child: Text(
+                      l.queueClearQueued,
+                      style: TextStyle(color: Pm.subdued),
+                    ),
+                  )
+                : null,
+          )
+        : _QueueTitle(
+            key: x.key,
+            q.contextName.isEmpty
+                ? l.rightPanelNextUp
+                : l.rightPanelNextFrom(q.contextName),
+          );
+
+    Widget row(_Entry x, int i) {
+      final t = x.track!;
+      final qi = x.queueIndex;
+      final base = TrackRow(
+        track: t,
+        number: qi,
+        showAlbum: false,
+        queueIndex: qi,
+        onPlay: () => c.jumpTo(qi),
+        // Reorder and remove without dragging or swiping (screen readers, switch access).
+        extraActions: editable
+            ? {
+                if (qi > q.index + 1)
+                  CustomSemanticsAction(label: l.a11yMoveUp): () =>
+                      c.moveTo(qi, qi - 1),
+                if (qi < q.queue.length - 1)
+                  CustomSemanticsAction(label: l.a11yMoveDown): () =>
+                      c.moveTo(qi, qi + 1),
+                CustomSemanticsAction(
+                  label: l.widgetActionsRemoveFromQueue,
+                ): () =>
+                    removeFromQueueWithUndo(context, ref, qi),
+              }
+            : null,
+        dragHandle: editable && compact
+            ? ReorderableDragStartListener(
+                index: i,
+                child: Tooltip(
+                  message: l.queueDragHandle,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Icon(Icons.drag_handle, color: Pm.muted, size: 22),
+                  ),
+                ),
+              )
+            : null,
+      );
+      if (!editable) return KeyedSubtree(key: x.key, child: base);
+      if (!compact) {
+        // Computer: the whole row drags with the mouse (a click or double click still plays).
+        return ReorderableDragStartListener(key: x.key, index: i, child: base);
+      }
+      return Dismissible(
+        key: x.key,
+        direction: DismissDirection.endToStart,
+        background: Container(
+          alignment: AlignmentDirectional.centerEnd,
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          color: Colors.red.shade700,
+          child: const Icon(Icons.delete_outline, color: Colors.white),
+        ),
+        onDismissed: (_) => removeFromQueueWithUndo(context, ref, qi),
+        child: ReorderableDelayedDragStartListener(index: i, child: base),
+      );
+    }
+
+    return SliverReorderableList(
+      itemCount: e.length,
+      onReorderItem: (from, to) => _reorder(c, e, from, to),
+      proxyDecorator: (child, _, anim) => AnimatedBuilder(
+        animation: anim,
+        builder: (_, child) => Material(
+          color: Pm.elevated,
+          elevation: 6 * anim.value,
+          borderRadius: BorderRadius.circular(6),
+          child: child,
+        ),
+        child: child,
+      ),
+      itemBuilder: (_, i) => e[i].isTitle ? title(e[i]) : row(e[i], i),
     );
   }
 }

@@ -306,6 +306,7 @@ class _PodcastsHomeState extends ConsumerState<PodcastsHome> {
               suffixIcon: _query.isEmpty
                   ? null
                   : IconButton(
+                      tooltip: context.l10n.searchClear,
                       icon: Icon(Icons.close, color: Pm.subdued),
                       onPressed: () => setState(() {
                         _q.clear();

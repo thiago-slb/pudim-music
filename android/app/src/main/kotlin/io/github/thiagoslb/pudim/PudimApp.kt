@@ -49,11 +49,20 @@ class PudimApp : Application() {
                     }
                     "pause" -> { Downloads.pause(context); result.success(null) }
                     "cancel" -> { Downloads.cancel(context); result.success(null) }
+                    // Free space for the Storage screen (and the same check the worker makes).
+                    "freeBytes" -> {
+                        val dir = call.argument<String>("dir")
+                        result.success(if (dir.isNullOrEmpty()) null else java.io.File(dir).usableSpace)
+                    }
                     else -> result.notImplemented()
                 }
             } catch (e: Exception) {
                 result.error("downloads", e.message, null)
             }
+        }
+        // Sound settings: bass boost, surround and what the device supports (AudioFx).
+        MethodChannel(messenger, "pudim/audiofx").setMethodCallHandler { call, result ->
+            AudioFx.handle(context, call, result)
         }
         // Home screen widget (PudimWidget): track, artist, playing state and cover.
         MethodChannel(messenger, "pudim/widget").setMethodCallHandler { call, result ->

@@ -7,6 +7,7 @@ import '../api/catalog.dart';
 import '../api/models.dart';
 import '../audio/player.dart';
 import 'session.dart';
+import '../diag/diag.dart';
 
 /// Jam: listening together with other accounts.
 ///
@@ -57,7 +58,9 @@ class JamController extends Notifier<JamState?> {
         _apply(st);
         if (!st.isHost) await _follow(st, force: true);
       }
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('jam', 'rejoin failed', e);
+    }
   }
 
   // ---------- actions ----------
@@ -80,7 +83,9 @@ class JamController extends Notifier<JamState?> {
     if (s != null) {
       try {
         await _cat.leaveJam(s.id);
-      } catch (_) {}
+      } catch (e) {
+        Diag.w('jam', 'leave failed', e);
+      }
     }
   }
 
@@ -129,12 +134,14 @@ class JamController extends Notifier<JamState?> {
           revChanged: changed,
         ).timeout(_stepLimit);
       }
+      Diag.recovered('jam:poll', 'jam', 'sync');
     } on CatalogException catch (_) {
       // the Jam is gone (panel restarted or it ended): leave quietly
       final again = await _cat.jam().catchError((_) => null);
       if (again == null) _stop();
-    } catch (_) {
+    } catch (e) {
       // no internet for a moment: try again on the next poll
+      Diag.changed('jam:poll', DiagLevel.warn, 'jam', 'sync failed', e);
     } finally {
       _busy = false;
     }
@@ -149,7 +156,8 @@ class JamController extends Notifier<JamState?> {
       _busy = true;
       try {
         await _push().timeout(_stepLimit);
-      } catch (_) {
+      } catch (e) {
+        Diag.changed('jam:push', DiagLevel.warn, 'jam', 'push failed', e);
       } finally {
         _busy = false;
       }

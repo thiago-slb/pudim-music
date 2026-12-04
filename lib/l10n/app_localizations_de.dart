@@ -1268,6 +1268,37 @@ class L10nDe extends L10n {
   String get settingsSectionAbout => 'Info';
 
   @override
+  String get settingsDiagnosticsShare => 'Diagnose teilen';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'App-Protokoll für Fehlerberichte. Serveradressen, Namen und Tokens werden entfernt. Nichts verlässt das Gerät, solange du es nicht teilst.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Diagnose kopieren';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle =>
+      'Kopiert denselben Bericht in die Zwischenablage';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Diagnose kopiert';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Diagnose gespeichert';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Diagnose speichern';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Diagnose konnte nicht erstellt werden: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim-Diagnose';
+
+  @override
   String settingsBuild(int build) {
     return 'Build $build';
   }
@@ -2404,6 +2435,133 @@ class L10nDe extends L10n {
       'Downloads zum Offline-Hören warten auf ein WLAN';
 
   @override
+  String get storageTitle => 'Speicher';
+
+  @override
+  String get storageSettingsSubtitle =>
+      'Platz für Downloads, Download-Qualität und Cache';
+
+  @override
+  String get storageDownloadsTitle => 'Heruntergeladene Musik';
+
+  @override
+  String get storageFree => 'Frei auf dem Gerät';
+
+  @override
+  String get storageLowSpace =>
+      'Wenig Speicher: Downloads pausieren unter 300 MB freiem Platz';
+
+  @override
+  String get storageImageCache => 'Bild-Cache';
+
+  @override
+  String get storageImageCacheSubtitle =>
+      'Gespeicherte Cover, damit Seiten schneller öffnen';
+
+  @override
+  String get storagePageCache => 'Seiten-Cache';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      'Daten, um die App ohne Internet zu öffnen; deine Downloads sind nicht betroffen';
+
+  @override
+  String get storageClear => 'Leeren';
+
+  @override
+  String get storageCleared => 'Cache geleert';
+
+  @override
+  String get storageQuality => 'Download-Qualität';
+
+  @override
+  String get storageQualityOriginalHint =>
+      'Die Originaldatei vom Server: die größte (FLAC braucht 300–600 MB pro Stunde)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'In AAC umgewandelt: etwa $size pro Stunde Musik';
+  }
+
+  @override
+  String get storageQualityChanged => 'Gilt für neue Downloads';
+
+  @override
+  String get storageRedownloadTitle =>
+      'In der neuen Qualität neu herunterladen';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Songs wurden in einer anderen Qualität heruntergeladen',
+      one: '1 Song wurde in einer anderen Qualität heruntergeladen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => 'Neu herunterladen';
+
+  @override
+  String get storageRedownloadStarted =>
+      'Wird neu heruntergeladen; die Songs laufen solange weiter offline';
+
+  @override
+  String get storageNoDownloads =>
+      'Noch nichts heruntergeladen. Tippe auf den Pfeil bei einem Album oder einer Playlist, um offline zu hören.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return '„$name“ vom Gerät entfernen?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return 'Gibt $size frei. Songs, die auch in einem anderen Download sind, bleiben auf dem Gerät.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '„$name“ vom Gerät entfernt';
+  }
+
+  @override
+  String get storageUndo => 'Rückgängig';
+
+  @override
+  String get storageRemoveAll => 'Alle Downloads entfernen';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Löscht $count Songs ($size) von diesem Gerät. Das kann nicht rückgängig gemacht werden: Um wieder offline zu hören, musst du sie neu herunterladen.',
+      one:
+          'Löscht 1 Song ($size) von diesem Gerät. Das kann nicht rückgängig gemacht werden: Um wieder offline zu hören, musst du ihn neu herunterladen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => 'Alles entfernen';
+
+  @override
+  String get storageRemovedAll => 'Alle Downloads wurden entfernt';
+
+  @override
+  String get storageSizeUnits => 'B,KB,MB,GB,TB';
+
+  @override
+  String get storageCalculating => 'Wird berechnet…';
+
+  @override
+  String get storageCacheTitle => 'Cache';
+
+  @override
   String get homeBecauseTitle => 'Wenn du … magst';
 
   @override
@@ -2422,4 +2580,468 @@ class L10nDe extends L10n {
 
   @override
   String get similarNotInLibrary => 'Nicht in deiner Bibliothek';
+
+  @override
+  String get queueRemoved => 'Aus der Warteschlange entfernt';
+
+  @override
+  String get queueUndo => 'Rückgängig';
+
+  @override
+  String get queueClear => 'Warteschlange leeren';
+
+  @override
+  String get queueClearQueued => 'Leeren';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Songs aus der Warteschlange entfernt',
+      one: '1 Song aus der Warteschlange entfernt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Warteschlange als Playlist speichern';
+
+  @override
+  String queueSaved(String name) {
+    return 'Warteschlange als $name gespeichert';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Warteschlange als $name gespeichert. $count Songs, die nicht in deiner Mediathek sind, wurden ausgelassen',
+      one:
+          'Warteschlange als $name gespeichert. 1 Song, der nicht in deiner Mediathek ist, wurde ausgelassen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Öffnen';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Warteschlange vom $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Zum Neuordnen ziehen';
+
+  @override
+  String get soundTitle => 'Klang';
+
+  @override
+  String get soundSettingsSubtitle => 'Lautstärkeausgleich und Equalizer';
+
+  @override
+  String get soundNormalization => 'Lautstärkeausgleich';
+
+  @override
+  String get soundNormOff => 'Aus';
+
+  @override
+  String get soundNormTrack => 'Pro Titel';
+
+  @override
+  String get soundNormAlbum => 'Pro Album';
+
+  @override
+  String get soundNormAuto => 'Automatisch';
+
+  @override
+  String get soundNormOffHint =>
+      'Jeder Titel spielt so laut, wie er gemastert wurde.';
+
+  @override
+  String get soundNormTrackHint =>
+      'Alle Titel gleich laut, anhand der Analyse von Jellyfin.';
+
+  @override
+  String get soundNormAlbumHint =>
+      'Alben sind untereinander gleich laut und behalten ihre leisen und lauten Stellen.';
+
+  @override
+  String get soundNormAutoHint =>
+      'Pro Album, wenn du ein Album der Reihe nach hörst; pro Titel in Playlists, Radios und bei Zufallswiedergabe.';
+
+  @override
+  String get soundNormFallback =>
+      'Titel, die Jellyfin noch nicht analysiert hat, spielen 7 dB leiser, wie ein typischer analysierter Titel.';
+
+  @override
+  String get soundPreamp => 'Vorverstärkung';
+
+  @override
+  String get soundPreampHint =>
+      'Wird zu jedem ausgeglichenen Titel addiert. Erhöhe sie, wenn alles zu leise klingt.';
+
+  @override
+  String get soundPreampCapped =>
+      'Auf diesem Gerät kann der Pegel nicht über das Original steigen: Verstärkung über 0 dB wird begrenzt.';
+
+  @override
+  String get soundEqualizer => 'Equalizer';
+
+  @override
+  String get soundEqOff => 'Aus';
+
+  @override
+  String get soundEqUnavailableIos =>
+      'Der Equalizer ist auf iPhone und iPad noch nicht verfügbar.';
+
+  @override
+  String get soundEqUnavailable =>
+      'Der Equalizer ist auf diesem Gerät nicht verfügbar.';
+
+  @override
+  String get soundCastNote =>
+      'Beim Streamen auf ein anderes Gerät gelten Lautstärkeausgleich und Equalizer nicht: Der Ton kommt von dort.';
+
+  @override
+  String get soundSystem => 'System';
+
+  @override
+  String get soundSystemSettings => 'Toneinstellungen des Systems';
+
+  @override
+  String get soundSystemSettingsHint =>
+      'Klangeffekte des Herstellers und 3D-Audio.';
+
+  @override
+  String get soundSpatial => '3D-Audio';
+
+  @override
+  String get soundSpatialOn => 'Im System aktiviert';
+
+  @override
+  String get soundSpatialOff => 'Im System deaktiviert';
+
+  @override
+  String get soundSpatialUnavailable =>
+      'Mit der aktuellen Audioausgabe nicht verfügbar';
+
+  @override
+  String get eqPresets => 'Voreinstellungen';
+
+  @override
+  String get eqCustom => 'Eigene';
+
+  @override
+  String get eqPreamp => 'Vorverstärkung';
+
+  @override
+  String eqClipWarning(String db) {
+    return 'Bänder über 0 dB können verzerren. Senke die Vorverstärkung auf $db.';
+  }
+
+  @override
+  String get eqFixClipping => 'Anpassen';
+
+  @override
+  String get eqBassBoost => 'Bassverstärkung';
+
+  @override
+  String get eqSurround => 'Raumklang';
+
+  @override
+  String get eqSurroundHint =>
+      'Erweitert das Stereobild; am besten mit Kopfhörern.';
+
+  @override
+  String get eqStrength => 'Stärke';
+
+  @override
+  String get eqSaveProfile => 'Als Profil speichern';
+
+  @override
+  String get eqProfileName => 'Profilname';
+
+  @override
+  String get eqRename => 'Umbenennen';
+
+  @override
+  String get eqDelete => 'Löschen';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return 'Profil „$name“ löschen?';
+  }
+
+  @override
+  String get eqReset => 'Zurücksetzen';
+
+  @override
+  String get eqResetConfirm =>
+      'Equalizer auf linear zurücksetzen, ohne Vorverstärkung, Bassverstärkung oder Raumklang? Deine gespeicherten Profile bleiben.';
+
+  @override
+  String get eqProfileSaved => 'Profil gespeichert';
+
+  @override
+  String get eqPresetFlat => 'Linear';
+
+  @override
+  String get eqPresetBassBoost => 'Mehr Bass';
+
+  @override
+  String get eqPresetBassReducer => 'Weniger Bass';
+
+  @override
+  String get eqPresetTrebleBoost => 'Mehr Höhen';
+
+  @override
+  String get eqPresetTrebleReducer => 'Weniger Höhen';
+
+  @override
+  String get eqPresetVocal => 'Gesang';
+
+  @override
+  String get eqPresetRock => 'Rock';
+
+  @override
+  String get eqPresetPop => 'Pop';
+
+  @override
+  String get eqPresetJazz => 'Jazz';
+
+  @override
+  String get eqPresetClassical => 'Klassik';
+
+  @override
+  String get eqPresetElectronic => 'Elektronisch';
+
+  @override
+  String get eqPresetHipHop => 'Hip-Hop';
+
+  @override
+  String get eqPresetAcoustic => 'Akustisch';
+
+  @override
+  String get eqPresetPiano => 'Klavier';
+
+  @override
+  String get eqPresetLoudness => 'Loudness';
+
+  @override
+  String get eqPresetSmallSpeakers => 'Kleine Lautsprecher';
+
+  @override
+  String get eqPresetSpokenWord => 'Sprache';
+
+  @override
+  String get eqPresetLateNight => 'Nachts';
+
+  @override
+  String get loginDiscovered => 'Server in deinem Netzwerk';
+
+  @override
+  String get loginDiscoverRefresh => 'Erneut suchen';
+
+  @override
+  String get loginDiscovering => 'Suche nach Servern…';
+
+  @override
+  String get loginDiscoverNone => 'Keine Server in diesem Netzwerk gefunden.';
+
+  @override
+  String get loginErrBadAddress =>
+      'Diese Adresse scheint ungültig. Nutze etwa jellyfin.beispiel.de oder 192.168.0.10:8096.';
+
+  @override
+  String get loginErrHostNotFound =>
+      'Diese Adresse wurde nicht gefunden. Prüfe die Schreibweise.';
+
+  @override
+  String get loginErrRefused =>
+      'Das Gerät antwortet, aber auf diesem Port lauscht nichts. Prüfe den Port (Jellyfin nutzt 8096) und ob der Server läuft.';
+
+  @override
+  String get loginErrTimeout =>
+      'Der Server hat zu lange gebraucht. Prüfe die Adresse und deine Verbindung.';
+
+  @override
+  String get loginErrTls =>
+      'Die sichere Verbindung ist fehlgeschlagen (ungültiges, abgelaufenes oder selbst signiertes Zertifikat). Korrigiere das Zertifikat oder nutze im Heimnetz http://.';
+
+  @override
+  String get loginErrNotJellyfin =>
+      'Diese Adresse antwortet, ist aber kein Jellyfin-Server. Prüfe den Pfad (z. B. /jellyfin) und den Port.';
+
+  @override
+  String loginErrServer(int code) {
+    return 'Der Server hatte einen Fehler ($code). Versuch es gleich noch einmal.';
+  }
+
+  @override
+  String get loginErrForbidden =>
+      'Dieses Konto darf sich nicht anmelden (deaktiviert oder gesperrt).';
+
+  @override
+  String get loginErrOffline => 'Dieses Gerät hat keine Netzwerkverbindung.';
+
+  @override
+  String get fxTitle => 'Effekte';
+
+  @override
+  String get fxFollowMusic => 'Der Musik folgen';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Analysiert jeden Song auf diesem Gerät, damit die Effekte im Takt bleiben. Heruntergeladene Songs werden aus der Datei gelesen, andere über eine leichte Kopie (etwa 2 MB).';
+
+  @override
+  String get fxLiveAudio => 'Live-Audio';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Reagiert in Echtzeit auf den Klang, den Pudim abspielt. Android nennt das Mikrofonberechtigung, aber Pudim liest nur seinen eigenen Klang: Nichts wird aufgenommen oder gesendet.';
+
+  @override
+  String get fxStatusBeat => 'Im Takt synchronisiert';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Im Takt synchronisiert ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Folgt dem Live-Audio';
+
+  @override
+  String get fxStatusAnalyzing => 'Song wird analysiert…';
+
+  @override
+  String get fxStatusTempo => 'Geschätztes Tempo';
+
+  @override
+  String get fxLimitCasting =>
+      'Wiedergabe auf einem anderen Gerät: Die Effekte folgen einem geschätzten Tempo.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Energiesparmodus an: keine Analyse, leichtere Effekte.';
+
+  @override
+  String get fxLimitUnsupported =>
+      'Dieser Titel kann hier nicht analysiert werden.';
+
+  @override
+  String get fxLimitFailed => 'Dieser Song konnte nicht analysiert werden.';
+
+  @override
+  String get fxLimitLive =>
+      'Live-Audio ist gerade nicht verfügbar; die Song-Analyse wird verwendet.';
+
+  @override
+  String get fxCalm =>
+      '„Bewegung reduzieren“ ist an: Die Effekte bleiben ruhig.';
+
+  @override
+  String get fxLiveDenied =>
+      'Ohne die Berechtigung nutzen die Effekte die Song-Analyse.';
+
+  @override
+  String get fxLiveBlocked =>
+      'Die Berechtigung ist blockiert. Du kannst sie in den Systemeinstellungen erlauben.';
+
+  @override
+  String get fxOpenSettings => 'Einstellungen öffnen';
+
+  @override
+  String get lyricsBackToCurrent => 'Zur aktuellen Zeile';
+
+  @override
+  String get a11yTrackPosition => 'Position im Titel';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$position von $duration';
+  }
+
+  @override
+  String get a11yShuffle => 'Zufallswiedergabe';
+
+  @override
+  String get a11ySmartShuffle => 'Smarte Zufallswiedergabe';
+
+  @override
+  String get a11yRepeatOff => 'Wiederholen: aus';
+
+  @override
+  String get a11yRepeatAll => 'Wiederholen: alle';
+
+  @override
+  String get a11yRepeatOne => 'Wiederholen: einen Titel';
+
+  @override
+  String get a11yLike => 'Gefällt mir';
+
+  @override
+  String get a11yPrevious => 'Zurück';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return 'Läuft gerade: $title, $artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => '„Läuft gerade“ öffnen';
+
+  @override
+  String get a11yVolume => 'Lautstärke';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => 'läuft gerade';
+
+  @override
+  String get a11yLiked => 'gefällt dir';
+
+  @override
+  String get a11yDownloaded => 'heruntergeladen';
+
+  @override
+  String get a11yFromCatalog => 'aus dem Katalog';
+
+  @override
+  String get a11yRecommended => 'empfohlen';
+
+  @override
+  String get a11yMoveUp => 'Nach oben';
+
+  @override
+  String get a11yMoveDown => 'Nach unten';
+
+  @override
+  String get a11yShowControls => 'Steuerung anzeigen';
+
+  @override
+  String get a11yJumpToLine => 'zu dieser Zeile springen';
+
+  @override
+  String get a11yStop => 'Stopp';
+
+  @override
+  String get a11ySend => 'Senden';
 }

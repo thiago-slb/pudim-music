@@ -1228,6 +1228,36 @@ class L10nZh extends L10n {
   String get settingsSectionAbout => '关于';
 
   @override
+  String get settingsDiagnosticsShare => '分享诊断信息';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      '用于报告问题的应用日志。服务器地址、名称和令牌会被移除。除非你分享，否则不会离开设备。';
+
+  @override
+  String get settingsDiagnosticsCopy => '复制诊断信息';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle => '将同一份报告复制到剪贴板';
+
+  @override
+  String get settingsDiagnosticsCopied => '已复制诊断信息';
+
+  @override
+  String get settingsDiagnosticsSaved => '已保存诊断信息';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => '保存诊断信息';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return '无法生成诊断信息：$error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim 诊断信息';
+
+  @override
   String settingsBuild(int build) {
     return '版本号 $build';
   }
@@ -2327,6 +2357,124 @@ class L10nZh extends L10n {
   String get settingsDownloadWifiOnlySubtitle => '离线收听的下载会等待 Wi-Fi 网络';
 
   @override
+  String get storageTitle => '存储空间';
+
+  @override
+  String get storageSettingsSubtitle => '下载占用、下载音质和缓存';
+
+  @override
+  String get storageDownloadsTitle => '已下载的音乐';
+
+  @override
+  String get storageFree => '设备可用空间';
+
+  @override
+  String get storageLowSpace => '存储空间不足：可用空间低于 300 MB 时下载会暂停';
+
+  @override
+  String get storageImageCache => '图片缓存';
+
+  @override
+  String get storageImageCacheSubtitle => '保存的封面，让页面打开更快';
+
+  @override
+  String get storagePageCache => '页面缓存';
+
+  @override
+  String get storagePageCacheSubtitle => '用于在没有网络时打开应用的数据；不会影响你的下载';
+
+  @override
+  String get storageClear => '清除';
+
+  @override
+  String get storageCleared => '缓存已清除';
+
+  @override
+  String get storageQuality => '下载音质';
+
+  @override
+  String get storageQualityOriginalHint =>
+      '服务器上的原始文件：体积最大（FLAC 每小时约 300–600 MB）';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return '转换为 AAC：每小时音乐约 $size';
+  }
+
+  @override
+  String get storageQualityChanged => '仅对之后的下载生效';
+
+  @override
+  String get storageRedownloadTitle => '以新音质重新下载';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 首歌曲以其他音质下载',
+      one: '有 1 首歌曲以其他音质下载',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => '重新下载';
+
+  @override
+  String get storageRedownloadStarted => '正在重新下载；在此期间歌曲仍可离线播放';
+
+  @override
+  String get storageNoDownloads => '还没有下载任何内容。点按专辑或歌单上的箭头即可离线收听。';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return '要从设备中移除“$name”吗？';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return '将释放 $size。同时属于其他下载的歌曲会保留在设备上。';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '已从设备中移除“$name”';
+  }
+
+  @override
+  String get storageUndo => '撤销';
+
+  @override
+  String get storageRemoveAll => '移除所有下载';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '将从此设备删除 $count 首歌曲（$size）。此操作无法撤销：如需再次离线收听，需要重新下载。',
+      one: '将从此设备删除 1 首歌曲（$size）。此操作无法撤销：如需再次离线收听，需要重新下载。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => '全部移除';
+
+  @override
+  String get storageRemovedAll => '已移除所有下载';
+
+  @override
+  String get storageSizeUnits => 'B,KB,MB,GB,TB';
+
+  @override
+  String get storageCalculating => '正在计算…';
+
+  @override
+  String get storageCacheTitle => '缓存';
+
+  @override
   String get homeBecauseTitle => '如果你喜欢…';
 
   @override
@@ -2345,4 +2493,439 @@ class L10nZh extends L10n {
 
   @override
   String get similarNotInLibrary => '不在你的资料库中';
+
+  @override
+  String get queueRemoved => '已从播放队列中移除';
+
+  @override
+  String get queueUndo => '撤销';
+
+  @override
+  String get queueClear => '清空播放队列';
+
+  @override
+  String get queueClearQueued => '清空';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已从播放队列中移除 $count 首歌曲',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => '将播放队列保存为歌单';
+
+  @override
+  String queueSaved(String name) {
+    return '播放队列已保存为“$name”';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '播放队列已保存为“$name”。$count 首不在资料库中的歌曲未包含在内',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => '打开';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString 的播放队列';
+  }
+
+  @override
+  String get queueDragHandle => '拖动以重新排序';
+
+  @override
+  String get soundTitle => '声音';
+
+  @override
+  String get soundSettingsSubtitle => '音量标准化和均衡器';
+
+  @override
+  String get soundNormalization => '音量标准化';
+
+  @override
+  String get soundNormOff => '关闭';
+
+  @override
+  String get soundNormTrack => '按曲目';
+
+  @override
+  String get soundNormAlbum => '按专辑';
+
+  @override
+  String get soundNormAuto => '自动';
+
+  @override
+  String get soundNormOffHint => '每首歌按其母带原本的音量播放。';
+
+  @override
+  String get soundNormTrackHint => '根据 Jellyfin 的分析，让所有歌曲音量一致。';
+
+  @override
+  String get soundNormAlbumHint => '专辑之间音量一致，每张专辑保留各自的轻响起伏。';
+
+  @override
+  String get soundNormAutoHint => '按顺序播放专辑时按专辑；播放列表、电台和随机播放时按曲目。';
+
+  @override
+  String get soundNormFallback => 'Jellyfin 尚未分析的歌曲会降低 7 dB 播放，与一般已分析的歌曲相当。';
+
+  @override
+  String get soundPreamp => '前置增益';
+
+  @override
+  String get soundPreampHint => '叠加到所有标准化后的歌曲上。如果整体太小声，请调高。';
+
+  @override
+  String get soundPreampCapped => '此设备上音量不能超过原始电平：高于 0 dB 的增益会被限制。';
+
+  @override
+  String get soundEqualizer => '均衡器';
+
+  @override
+  String get soundEqOff => '已关闭';
+
+  @override
+  String get soundEqUnavailableIos => 'iPhone 和 iPad 暂不支持均衡器。';
+
+  @override
+  String get soundEqUnavailable => '此设备不支持均衡器。';
+
+  @override
+  String get soundCastNote => '投放时音量标准化和均衡器不生效：声音来自另一台设备。';
+
+  @override
+  String get soundSystem => '系统';
+
+  @override
+  String get soundSystemSettings => '系统声音设置';
+
+  @override
+  String get soundSystemSettingsHint => '设备厂商的音效和空间音频。';
+
+  @override
+  String get soundSpatial => '空间音频';
+
+  @override
+  String get soundSpatialOn => '已在系统中开启';
+
+  @override
+  String get soundSpatialOff => '已在系统中关闭';
+
+  @override
+  String get soundSpatialUnavailable => '当前输出设备不可用';
+
+  @override
+  String get eqPresets => '预设';
+
+  @override
+  String get eqCustom => '自定义';
+
+  @override
+  String get eqPreamp => '前置增益';
+
+  @override
+  String eqClipWarning(String db) {
+    return '高于 0 dB 的频段可能失真。请将前置增益降到 $db。';
+  }
+
+  @override
+  String get eqFixClipping => '调整';
+
+  @override
+  String get eqBassBoost => '低音增强';
+
+  @override
+  String get eqSurround => '环绕声';
+
+  @override
+  String get eqSurroundHint => '拓宽立体声声场，戴耳机效果最佳。';
+
+  @override
+  String get eqStrength => '强度';
+
+  @override
+  String get eqSaveProfile => '另存为配置';
+
+  @override
+  String get eqProfileName => '配置名称';
+
+  @override
+  String get eqRename => '重命名';
+
+  @override
+  String get eqDelete => '删除';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return '删除配置“$name”？';
+  }
+
+  @override
+  String get eqReset => '重置';
+
+  @override
+  String get eqResetConfirm => '将均衡器恢复为平直，并关闭前置增益、低音增强和环绕声？已保存的配置会保留。';
+
+  @override
+  String get eqProfileSaved => '配置已保存';
+
+  @override
+  String get eqPresetFlat => '平直';
+
+  @override
+  String get eqPresetBassBoost => '低音增强';
+
+  @override
+  String get eqPresetBassReducer => '低音减弱';
+
+  @override
+  String get eqPresetTrebleBoost => '高音增强';
+
+  @override
+  String get eqPresetTrebleReducer => '高音减弱';
+
+  @override
+  String get eqPresetVocal => '人声';
+
+  @override
+  String get eqPresetRock => '摇滚';
+
+  @override
+  String get eqPresetPop => '流行';
+
+  @override
+  String get eqPresetJazz => '爵士';
+
+  @override
+  String get eqPresetClassical => '古典';
+
+  @override
+  String get eqPresetElectronic => '电子';
+
+  @override
+  String get eqPresetHipHop => '嘻哈';
+
+  @override
+  String get eqPresetAcoustic => '原声';
+
+  @override
+  String get eqPresetPiano => '钢琴';
+
+  @override
+  String get eqPresetLoudness => '响度补偿';
+
+  @override
+  String get eqPresetSmallSpeakers => '小音箱';
+
+  @override
+  String get eqPresetSpokenWord => '人声播客';
+
+  @override
+  String get eqPresetLateNight => '深夜';
+
+  @override
+  String get loginDiscovered => '你网络中的服务器';
+
+  @override
+  String get loginDiscoverRefresh => '重新搜索';
+
+  @override
+  String get loginDiscovering => '正在查找服务器…';
+
+  @override
+  String get loginDiscoverNone => '在此网络中未找到服务器。';
+
+  @override
+  String get loginErrBadAddress =>
+      '该地址似乎无效。请使用类似 jellyfin.example.com 或 192.168.0.10:8096 的地址。';
+
+  @override
+  String get loginErrHostNotFound => '找不到该地址，请检查拼写。';
+
+  @override
+  String get loginErrRefused =>
+      '设备有响应，但该端口没有服务在监听。请检查端口（Jellyfin 使用 8096）以及服务器是否在运行。';
+
+  @override
+  String get loginErrTimeout => '服务器响应超时。请检查地址和网络连接。';
+
+  @override
+  String get loginErrTls => '安全连接失败（证书无效、过期或为自签名）。请修复证书，或在家庭网络中使用 http://。';
+
+  @override
+  String get loginErrNotJellyfin =>
+      '该地址有响应，但不是 Jellyfin 服务器。请检查路径（如 /jellyfin）和端口。';
+
+  @override
+  String loginErrServer(int code) {
+    return '服务器出错（$code）。请稍后重试。';
+  }
+
+  @override
+  String get loginErrForbidden => '此账户不允许登录（已停用或被锁定）。';
+
+  @override
+  String get loginErrOffline => '此设备没有网络连接。';
+
+  @override
+  String get fxTitle => '效果';
+
+  @override
+  String get fxFollowMusic => '跟随音乐';
+
+  @override
+  String get fxFollowMusicHint =>
+      '在此设备上分析每首歌曲，让效果卡准节拍。已下载的歌曲直接读取文件；其他歌曲使用轻量副本（约 2 MB）。';
+
+  @override
+  String get fxLiveAudio => '实时音频';
+
+  @override
+  String get fxLiveAudioHint =>
+      '实时响应 Pudim 正在播放的声音。Android 将其称为麦克风权限，但 Pudim 只读取自己的声音：不会录制或发送任何内容。';
+
+  @override
+  String get fxStatusBeat => '已与节拍同步';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return '已与节拍同步（$bpm BPM）';
+  }
+
+  @override
+  String get fxStatusLive => '正在跟随实时音频';
+
+  @override
+  String get fxStatusAnalyzing => '正在分析歌曲…';
+
+  @override
+  String get fxStatusTempo => '估计节奏';
+
+  @override
+  String get fxLimitCasting => '正在投放到其他设备：效果跟随估计节奏。';
+
+  @override
+  String get fxLimitPowerSave => '省电模式已开启：不进行分析，效果更轻量。';
+
+  @override
+  String get fxLimitUnsupported => '此曲目无法在此分析。';
+
+  @override
+  String get fxLimitFailed => '无法分析这首歌曲。';
+
+  @override
+  String get fxLimitLive => '实时音频暂不可用，正在使用歌曲分析。';
+
+  @override
+  String get fxCalm => '已开启“减少动态效果”：效果保持平静。';
+
+  @override
+  String get fxLiveDenied => '没有该权限时，效果将使用歌曲分析。';
+
+  @override
+  String get fxLiveBlocked => '权限已被阻止。你可以在系统设置中允许。';
+
+  @override
+  String get fxOpenSettings => '打开设置';
+
+  @override
+  String get lyricsBackToCurrent => '回到当前行';
+
+  @override
+  String get a11yTrackPosition => '播放位置';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$position/$duration';
+  }
+
+  @override
+  String get a11yShuffle => '随机播放';
+
+  @override
+  String get a11ySmartShuffle => '智能随机播放';
+
+  @override
+  String get a11yRepeatOff => '重复：关';
+
+  @override
+  String get a11yRepeatAll => '重复：全部';
+
+  @override
+  String get a11yRepeatOne => '重复：单曲';
+
+  @override
+  String get a11yLike => '喜欢';
+
+  @override
+  String get a11yPrevious => '上一首';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return '正在播放：$title，$artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => '打开正在播放';
+
+  @override
+  String get a11yVolume => '音量';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => '正在播放';
+
+  @override
+  String get a11yLiked => '已喜欢';
+
+  @override
+  String get a11yDownloaded => '已下载';
+
+  @override
+  String get a11yFromCatalog => '来自目录';
+
+  @override
+  String get a11yRecommended => '推荐';
+
+  @override
+  String get a11yMoveUp => '上移';
+
+  @override
+  String get a11yMoveDown => '下移';
+
+  @override
+  String get a11yShowControls => '显示控件';
+
+  @override
+  String get a11yJumpToLine => '跳到这一行';
+
+  @override
+  String get a11yStop => '停止';
+
+  @override
+  String get a11ySend => '发送';
 }

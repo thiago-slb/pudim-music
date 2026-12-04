@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
 
+import '../diag/diag.dart';
+
 /// Windows data folder of an older build, relative to %APPDATA% (e.g. `OldCompany\Pudim`).
 ///
 /// The data folder comes from CompanyName/ProductName in `windows/runner/Runner.rc`. If a
@@ -26,8 +28,9 @@ Future<void> migrateLegacyData() async {
       return;
     }
     await _copy(old, now);
-  } catch (_) {
+  } catch (e) {
     // Worst case the app starts empty, as it would without this.
+    Diag.w('legacy', 'old data copy failed', e);
   }
 }
 

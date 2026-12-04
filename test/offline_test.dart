@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pudim_music/api/models.dart';
+import 'package:pudim_music/state/download_quality.dart';
 import 'package:pudim_music/state/offline.dart';
 
 void main() {
@@ -86,10 +87,44 @@ void main() {
         albumPrimaryTag: 'tag',
         artists: const [NameId('a1', 'Artist')],
       );
-      expect(nativeQueue([t]), [
-        {'id': 't1', 'n': 'Song', 'ar': 'Artist', 'img': 'al1'},
+      expect(nativeQueue([t], deviceId: 'dev'), [
+        {
+          'id': 't1',
+          'n': 'Song',
+          'ar': 'Artist',
+          'img': 'al1',
+          'q': 0,
+          'p': '/Audio/t1/stream?static=true&deviceId=dev',
+          'd': 0,
+        },
       ]);
     });
+
+    test(
+      'queue.json carries the quality, its path, the duration and re-downloads',
+      () {
+        final a = Item(
+          id: 'a',
+          name: 'A',
+          kind: ItemKind.track,
+          duration: const Duration(minutes: 3),
+        );
+        final b = Item(id: 'b', name: 'B', kind: ItemKind.track);
+        final q = nativeQueue(
+          [a, b],
+          quality: {'a': 256, 'b': 0},
+          redo: {'a'},
+          deviceId: 'dev',
+        );
+        expect(q[0]['q'], 256);
+        expect(q[0]['p'], downloadPath('a', 256, deviceId: 'dev'));
+        expect(q[0]['p'], contains('/universal?'));
+        expect(q[0]['d'], 180);
+        expect(q[0]['re'], isTrue);
+        expect(q[1]['q'], 0);
+        expect(q[1].containsKey('re'), isFalse);
+      },
+    );
 
     test(
       'finished files are picked up, skipped ones dropped, the rest stays',

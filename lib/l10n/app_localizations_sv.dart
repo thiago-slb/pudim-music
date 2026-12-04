@@ -1264,6 +1264,37 @@ class L10nSv extends L10n {
   String get settingsSectionAbout => 'Om';
 
   @override
+  String get settingsDiagnosticsShare => 'Dela diagnostik';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'Applogg för felrapporter. Serveradresser, namn och token tas bort. Inget lämnar enheten om du inte delar det.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Kopiera diagnostik';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle =>
+      'Kopierar samma rapport till urklipp';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Diagnostik kopierad';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Diagnostik sparad';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Spara diagnostik';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Kunde inte skapa diagnostiken: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim-diagnostik';
+
+  @override
   String settingsBuild(int build) {
     return 'Bygge $build';
   }
@@ -2392,6 +2423,132 @@ class L10nSv extends L10n {
       'Nedladdningar för offlinelyssning väntar på wifi';
 
   @override
+  String get storageTitle => 'Lagring';
+
+  @override
+  String get storageSettingsSubtitle =>
+      'Utrymme för nedladdningar, nedladdningskvalitet och cache';
+
+  @override
+  String get storageDownloadsTitle => 'Nedladdad musik';
+
+  @override
+  String get storageFree => 'Ledigt på enheten';
+
+  @override
+  String get storageLowSpace =>
+      'Lite lagring kvar: nedladdningar pausas under 300 MB ledigt';
+
+  @override
+  String get storageImageCache => 'Bildcache';
+
+  @override
+  String get storageImageCacheSubtitle =>
+      'Sparade omslag så att sidor öppnas snabbare';
+
+  @override
+  String get storagePageCache => 'Sidcache';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      'Data för att öppna appen utan internet; dina nedladdningar påverkas inte';
+
+  @override
+  String get storageClear => 'Rensa';
+
+  @override
+  String get storageCleared => 'Cachen rensad';
+
+  @override
+  String get storageQuality => 'Nedladdningskvalitet';
+
+  @override
+  String get storageQualityOriginalHint =>
+      'Serverns originalfil: den största (FLAC tar 300–600 MB per timme)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'Konverteras till AAC: ungefär $size per timme musik';
+  }
+
+  @override
+  String get storageQualityChanged => 'Gäller nya nedladdningar';
+
+  @override
+  String get storageRedownloadTitle => 'Ladda ner igen i den nya kvaliteten';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count låtar laddades ner i en annan kvalitet',
+      one: '1 låt laddades ner i en annan kvalitet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => 'Ladda ner igen';
+
+  @override
+  String get storageRedownloadStarted =>
+      'Laddar ner igen; under tiden spelas låtarna fortfarande offline';
+
+  @override
+  String get storageNoDownloads =>
+      'Inget nedladdat än. Tryck på pilen vid ett album eller en spellista för att lyssna offline.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return 'Ta bort ”$name” från enheten?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return 'Frigör $size. Låtar som också finns i en annan nedladdning blir kvar på enheten.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '”$name” borttagen från enheten';
+  }
+
+  @override
+  String get storageUndo => 'Ångra';
+
+  @override
+  String get storageRemoveAll => 'Ta bort alla nedladdningar';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Raderar $count låtar ($size) från den här enheten. Det går inte att ångra: för att lyssna offline igen måste du ladda ner dem på nytt.',
+      one:
+          'Raderar 1 låt ($size) från den här enheten. Det går inte att ångra: för att lyssna offline igen måste du ladda ner den på nytt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => 'Ta bort allt';
+
+  @override
+  String get storageRemovedAll => 'Alla nedladdningar har tagits bort';
+
+  @override
+  String get storageSizeUnits => 'B,kB,MB,GB,TB';
+
+  @override
+  String get storageCalculating => 'Beräknar…';
+
+  @override
+  String get storageCacheTitle => 'Cache';
+
+  @override
   String get homeBecauseTitle => 'Om du gillar…';
 
   @override
@@ -2410,4 +2567,465 @@ class L10nSv extends L10n {
 
   @override
   String get similarNotInLibrary => 'Inte i ditt bibliotek';
+
+  @override
+  String get queueRemoved => 'Borttagen från kön';
+
+  @override
+  String get queueUndo => 'Ångra';
+
+  @override
+  String get queueClear => 'Rensa kön';
+
+  @override
+  String get queueClearQueued => 'Rensa';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count låtar borttagna från kön',
+      one: '1 låt borttagen från kön',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Spara kön som spellista';
+
+  @override
+  String queueSaved(String name) {
+    return 'Kön sparad som $name';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Kön sparad som $name. $count låtar som inte finns i ditt bibliotek utelämnades',
+      one:
+          'Kön sparad som $name. 1 låt som inte finns i ditt bibliotek utelämnades',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Öppna';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Kö från $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Dra för att ändra ordning';
+
+  @override
+  String get soundTitle => 'Ljud';
+
+  @override
+  String get soundSettingsSubtitle => 'Volymnormalisering och equalizer';
+
+  @override
+  String get soundNormalization => 'Volymnormalisering';
+
+  @override
+  String get soundNormOff => 'Av';
+
+  @override
+  String get soundNormTrack => 'Per spår';
+
+  @override
+  String get soundNormAlbum => 'Per album';
+
+  @override
+  String get soundNormAuto => 'Automatisk';
+
+  @override
+  String get soundNormOffHint =>
+      'Varje låt spelas på den nivå den mastrades på.';
+
+  @override
+  String get soundNormTrackHint =>
+      'Alla låtar lika starka, enligt Jellyfins analys.';
+
+  @override
+  String get soundNormAlbumHint =>
+      'Albumen är lika starka sinsemellan och vart och ett behåller sina tysta och starka partier.';
+
+  @override
+  String get soundNormAutoHint =>
+      'Per album när du spelar ett album i ordning; per spår i spellistor, radio och blandat.';
+
+  @override
+  String get soundNormFallback =>
+      'Låtar som Jellyfin inte har analyserat än spelas 7 dB lägre, som en typisk analyserad låt.';
+
+  @override
+  String get soundPreamp => 'Förförstärkning';
+
+  @override
+  String get soundPreampHint =>
+      'Läggs till varje normaliserad låt. Höj om allt låter för tyst.';
+
+  @override
+  String get soundPreampCapped =>
+      'På den här enheten kan nivån inte gå över originalet: förstärkning över 0 dB begränsas.';
+
+  @override
+  String get soundEqualizer => 'Equalizer';
+
+  @override
+  String get soundEqOff => 'Av';
+
+  @override
+  String get soundEqUnavailableIos =>
+      'Equalizern finns inte på iPhone och iPad än.';
+
+  @override
+  String get soundEqUnavailable =>
+      'Equalizern är inte tillgänglig på den här enheten.';
+
+  @override
+  String get soundCastNote =>
+      'Vid castning gäller inte normalisering och equalizer: ljudet kommer från den andra enheten.';
+
+  @override
+  String get soundSystem => 'System';
+
+  @override
+  String get soundSystemSettings => 'Systemets ljudinställningar';
+
+  @override
+  String get soundSystemSettingsHint =>
+      'Tillverkarens ljudeffekter och rumsligt ljud.';
+
+  @override
+  String get soundSpatial => 'Rumsligt ljud';
+
+  @override
+  String get soundSpatialOn => 'På i systemet';
+
+  @override
+  String get soundSpatialOff => 'Av i systemet';
+
+  @override
+  String get soundSpatialUnavailable =>
+      'Inte tillgängligt med nuvarande utgång';
+
+  @override
+  String get eqPresets => 'Förinställningar';
+
+  @override
+  String get eqCustom => 'Anpassad';
+
+  @override
+  String get eqPreamp => 'Förförstärkning';
+
+  @override
+  String eqClipWarning(String db) {
+    return 'Band över 0 dB kan förvränga. Sänk förförstärkningen till $db.';
+  }
+
+  @override
+  String get eqFixClipping => 'Justera';
+
+  @override
+  String get eqBassBoost => 'Basförstärkning';
+
+  @override
+  String get eqSurround => 'Surround';
+
+  @override
+  String get eqSurroundHint => 'Breddar stereoljudet; bäst med hörlurar.';
+
+  @override
+  String get eqStrength => 'Styrka';
+
+  @override
+  String get eqSaveProfile => 'Spara som profil';
+
+  @override
+  String get eqProfileName => 'Profilnamn';
+
+  @override
+  String get eqRename => 'Byt namn';
+
+  @override
+  String get eqDelete => 'Ta bort';
+
+  @override
+  String eqDeleteConfirm(String name) {
+    return 'Ta bort profilen \"$name\"?';
+  }
+
+  @override
+  String get eqReset => 'Återställ';
+
+  @override
+  String get eqResetConfirm =>
+      'Återställa equalizern till rak, utan förförstärkning, basförstärkning eller surround? Dina sparade profiler finns kvar.';
+
+  @override
+  String get eqProfileSaved => 'Profilen sparades';
+
+  @override
+  String get eqPresetFlat => 'Rak';
+
+  @override
+  String get eqPresetBassBoost => 'Mer bas';
+
+  @override
+  String get eqPresetBassReducer => 'Mindre bas';
+
+  @override
+  String get eqPresetTrebleBoost => 'Mer diskant';
+
+  @override
+  String get eqPresetTrebleReducer => 'Mindre diskant';
+
+  @override
+  String get eqPresetVocal => 'Sång';
+
+  @override
+  String get eqPresetRock => 'Rock';
+
+  @override
+  String get eqPresetPop => 'Pop';
+
+  @override
+  String get eqPresetJazz => 'Jazz';
+
+  @override
+  String get eqPresetClassical => 'Klassiskt';
+
+  @override
+  String get eqPresetElectronic => 'Elektroniskt';
+
+  @override
+  String get eqPresetHipHop => 'Hiphop';
+
+  @override
+  String get eqPresetAcoustic => 'Akustiskt';
+
+  @override
+  String get eqPresetPiano => 'Piano';
+
+  @override
+  String get eqPresetLoudness => 'Loudness';
+
+  @override
+  String get eqPresetSmallSpeakers => 'Små högtalare';
+
+  @override
+  String get eqPresetSpokenWord => 'Tal';
+
+  @override
+  String get eqPresetLateNight => 'Sen kväll';
+
+  @override
+  String get loginDiscovered => 'Servrar i ditt nätverk';
+
+  @override
+  String get loginDiscoverRefresh => 'Sök igen';
+
+  @override
+  String get loginDiscovering => 'Söker efter servrar…';
+
+  @override
+  String get loginDiscoverNone => 'Inga servrar hittades i det här nätverket.';
+
+  @override
+  String get loginErrBadAddress =>
+      'Adressen ser inte giltig ut. Använd till exempel jellyfin.exempel.se eller 192.168.0.10:8096.';
+
+  @override
+  String get loginErrHostNotFound =>
+      'Adressen hittades inte. Kontrollera stavningen.';
+
+  @override
+  String get loginErrRefused =>
+      'Datorn svarar, men inget lyssnar på den porten. Kontrollera porten (Jellyfin använder 8096) och att servern körs.';
+
+  @override
+  String get loginErrTimeout =>
+      'Servern tog för lång tid att svara. Kontrollera adressen och anslutningen.';
+
+  @override
+  String get loginErrTls =>
+      'Den säkra anslutningen misslyckades (ogiltigt, utgånget eller självsignerat certifikat). Åtgärda certifikatet eller använd http:// i hemnätverket.';
+
+  @override
+  String get loginErrNotJellyfin =>
+      'Adressen svarar, men det är ingen Jellyfin-server. Kontrollera sökvägen (t.ex. /jellyfin) och porten.';
+
+  @override
+  String loginErrServer(int code) {
+    return 'Servern fick ett fel ($code). Försök igen om en stund.';
+  }
+
+  @override
+  String get loginErrForbidden =>
+      'Det här kontot får inte logga in (inaktiverat eller låst).';
+
+  @override
+  String get loginErrOffline => 'Enheten har ingen nätverksanslutning.';
+
+  @override
+  String get fxTitle => 'Effekter';
+
+  @override
+  String get fxFollowMusic => 'Följ musiken';
+
+  @override
+  String get fxFollowMusicHint =>
+      'Analyserar varje låt på den här enheten så att effekterna följer takten. Nedladdade låtar läses från filen; andra använder en lätt kopia (cirka 2 MB).';
+
+  @override
+  String get fxLiveAudio => 'Liveljud';
+
+  @override
+  String get fxLiveAudioHint =>
+      'Reagerar i realtid på ljudet som Pudim spelar. Android kallar det mikrofonbehörighet, men Pudim läser bara sitt eget ljud: inget spelas in eller skickas.';
+
+  @override
+  String get fxStatusBeat => 'Synkat med takten';
+
+  @override
+  String fxStatusBeatBpm(int bpm) {
+    return 'Synkat med takten ($bpm BPM)';
+  }
+
+  @override
+  String get fxStatusLive => 'Följer liveljudet';
+
+  @override
+  String get fxStatusAnalyzing => 'Analyserar låten…';
+
+  @override
+  String get fxStatusTempo => 'Uppskattat tempo';
+
+  @override
+  String get fxLimitCasting =>
+      'Castar till en annan enhet: effekterna följer ett uppskattat tempo.';
+
+  @override
+  String get fxLimitPowerSave =>
+      'Batterisparläget är på: ingen analys och lättare effekter.';
+
+  @override
+  String get fxLimitUnsupported => 'Det här spåret kan inte analyseras här.';
+
+  @override
+  String get fxLimitFailed => 'Kunde inte analysera den här låten.';
+
+  @override
+  String get fxLimitLive =>
+      'Liveljud är inte tillgängligt just nu; låtanalysen används.';
+
+  @override
+  String get fxCalm => 'Minska rörelse är på: effekterna förblir lugna.';
+
+  @override
+  String get fxLiveDenied =>
+      'Utan behörigheten använder effekterna låtanalysen.';
+
+  @override
+  String get fxLiveBlocked =>
+      'Behörigheten är blockerad. Du kan tillåta den i systeminställningarna.';
+
+  @override
+  String get fxOpenSettings => 'Öppna inställningar';
+
+  @override
+  String get lyricsBackToCurrent => 'Tillbaka till aktuell rad';
+
+  @override
+  String get a11yTrackPosition => 'Position i låten';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$position av $duration';
+  }
+
+  @override
+  String get a11yShuffle => 'Blanda';
+
+  @override
+  String get a11ySmartShuffle => 'Smart blandning';
+
+  @override
+  String get a11yRepeatOff => 'Upprepa: av';
+
+  @override
+  String get a11yRepeatAll => 'Upprepa: alla';
+
+  @override
+  String get a11yRepeatOne => 'Upprepa: en';
+
+  @override
+  String get a11yLike => 'Gilla';
+
+  @override
+  String get a11yPrevious => 'Föregående';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return 'Spelas nu: $title, $artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => 'öppna Spelas nu';
+
+  @override
+  String get a11yVolume => 'Volym';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => 'spelas nu';
+
+  @override
+  String get a11yLiked => 'gillad';
+
+  @override
+  String get a11yDownloaded => 'nedladdad';
+
+  @override
+  String get a11yFromCatalog => 'från katalogen';
+
+  @override
+  String get a11yRecommended => 'rekommenderad';
+
+  @override
+  String get a11yMoveUp => 'Flytta upp';
+
+  @override
+  String get a11yMoveDown => 'Flytta ned';
+
+  @override
+  String get a11yShowControls => 'Visa kontroller';
+
+  @override
+  String get a11yJumpToLine => 'hoppa till den här raden';
+
+  @override
+  String get a11yStop => 'Stoppa';
+
+  @override
+  String get a11ySend => 'Skicka';
 }

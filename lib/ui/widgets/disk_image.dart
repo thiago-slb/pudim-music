@@ -7,6 +7,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import '../../diag/diag.dart';
+
 /// Network image stored on the device: opens instantly (and without internet) from the local copy
 /// and refreshes in the background when the copy is more than 7 days old.
 class DiskImage extends ImageProvider<DiskImage> {
@@ -22,6 +24,9 @@ class DiskImage extends ImageProvider<DiskImage> {
     ),
   );
   static final _inFlight = <String, Future<Uint8List>>{};
+
+  /// Folder of the cover cache (Settings > Storage measures and clears it).
+  static Directory? get directory => _dir;
 
   /// Lets tests serve the covers.
   @visibleForTesting
@@ -50,7 +55,9 @@ class DiskImage extends ImageProvider<DiskImage> {
         total -= e.value.size;
         await e.key.delete();
       }
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('images', 'cache trim failed', e);
+    }
   }
 
   /// The key ignores the server address: the same cover is valid at home and away.
@@ -103,7 +110,16 @@ class DiskImage extends ImageProvider<DiskImage> {
     if (f == null || await f.exists()) return;
     try {
       await _download(url);
-    } catch (_) {}
+    } catch (e) {
+      // Offline would fail every cover the same way: one line per kind of failure.
+      Diag.changed(
+        'images:prefetch',
+        DiagLevel.debug,
+        'images',
+        'prefetch failed',
+        e,
+      );
+    }
   }
 
   static Future<Uint8List> _download(String url) =>

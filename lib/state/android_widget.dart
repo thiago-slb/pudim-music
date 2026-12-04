@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../audio/player.dart';
 import 'session.dart';
+import '../diag/diag.dart';
 
 /// Keeps the Android home-screen widget in sync with the player (song, artist, playing, cover).
 final androidWidgetProvider = Provider<void>((ref) {
@@ -36,7 +37,8 @@ final androidWidgetProvider = Provider<void>((ref) {
       coverFor = imageId;
       coverPath = f.path;
       return f.path;
-    } catch (_) {
+    } catch (e) {
+      Diag.changed('widget:cover', DiagLevel.warn, 'widget', 'cover failed', e);
       return null;
     }
   }
@@ -53,7 +55,15 @@ final androidWidgetProvider = Provider<void>((ref) {
         'playing': q.playing,
         'cover': await cover(c?.imageItemId),
       });
-    } catch (_) {}
+    } catch (e) {
+      Diag.changed(
+        'widget:update',
+        DiagLevel.warn,
+        'widget',
+        'update failed',
+        e,
+      );
+    }
   }
 
   ref.listen<QueueState>(

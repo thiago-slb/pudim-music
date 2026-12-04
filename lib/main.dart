@@ -1,5 +1,6 @@
 // The new API (nativeapi) of window_manager 0.7 is still recent; we use the legacy bridge.
 // ignore_for_file: deprecated_member_use
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' show PlatformDispatcher;
 
@@ -10,6 +11,7 @@ import 'package:just_audio_media_kit/just_audio_media_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:window_manager/legacy.dart';
 
+import 'audio/sound_engine.dart';
 import 'audio/windows_media_controls.dart';
 import 'router.dart';
 import 'l10n/l10n.dart';
@@ -33,12 +35,24 @@ import 'state/jam.dart';
 import 'audio/player.dart';
 import 'audio/carplay_bridge.dart';
 import 'audio/media_session.dart';
+import 'diag/diag.dart';
+import 'diag/error_hooks.dart';
+import 'version.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // First: errors during the rest of the start-up already go to the diagnostics log.
+  installErrorHooks();
+  final launch = Stopwatch()..start();
   // Before reading settings: an older Windows build may have kept them in another folder.
   await migrateLegacyData();
-  final prefs = await SharedPreferences.getInstance();
+  // Independent steps run together; each group waits only for what it needs.
+  final prefsReady = SharedPreferences.getInstance();
+  final supportReady = getApplicationSupportDirectory();
+  final windowReady = isDesktop ? _showWindow() : Future<void>.value();
+  final prefs = await prefsReady;
+  // Which audio effects this phone can create, before the player is built (sound_engine.dart).
+  if (Platform.isAndroid) await AndroidSoundEngine.ensureProbe(prefs);
   // Notification and Android Auto strings before the first screen.
   final saved = prefs.getString('locale');
   appL10n = lookupL10n(
@@ -46,15 +60,24 @@ Future<void> main() async {
         ? Locale(saved)
         : resolveAppLocale(PlatformDispatcher.instance.locales),
   );
+  // Notifications are not awaited: on first launch Android asks for permission and the answer
+  // must not hold the first screen (nothing is notified before init finishes).
+  unawaited(Notify.init());
   // On-device copies of screens and covers: the app opens and navigates without internet.
-  final support = (await getApplicationSupportDirectory()).path;
-  ResponseCache.instance = await ResponseCache.open(support);
-  await DiskImage.init(support);
-  await Notify.init();
+  final support = await supportReady;
+  await Future.wait([
+    Diag.attach(support),
+    ResponseCache.open(support.path).then((c) => ResponseCache.instance = c),
+    DiskImage.init(support.path),
+    if (Platform.isAndroid || Platform.isIOS)
+      // Notification, lock screen and Bluetooth headphones.
+      // This is also what shows up in Android Auto. Needs appL10n (set above).
+      MediaSession.init()
+    else
+      initWindowsMediaControls(),
+    windowReady,
+  ]);
   if (Platform.isAndroid || Platform.isIOS) {
-    // Notification, lock screen and Bluetooth headphones.
-    // This is also what shows up in Android Auto.
-    await MediaSession.init();
     // CarPlay (iOS): the car's lists request the folders through this channel.
     if (Platform.isIOS) CarPlayBridge.init();
     SystemChrome.setSystemUIOverlayStyle(
@@ -66,25 +89,21 @@ Future<void> main() async {
   } else {
     JustAudioMediaKit.prefetchPlaylist = true; // joins tracks without a gap
     JustAudioMediaKit.ensureInitialized();
-    await initWindowsMediaControls();
   }
-  if (isDesktop) {
-    await windowManager.ensureInitialized();
-    await windowManager.waitUntilReadyToShow(
-      WindowOptions(
-        title: 'Pudim',
-        size: Size(1400, 880),
-        minimumSize: Size(900, 600),
-        center: true,
-        backgroundColor: Pm.black,
-        titleBarStyle: TitleBarStyle.hidden,
-      ),
-      () async {
-        await windowManager.show();
-        await windowManager.focus();
-      },
-    );
-  }
+  // The log reaches the disk when the app leaves the screen (it may be killed there).
+  _lifecycle = AppLifecycleListener(
+    onStateChange: (s) {
+      if (s == AppLifecycleState.paused ||
+          s == AppLifecycleState.hidden ||
+          s == AppLifecycleState.detached) {
+        unawaited(Diag.flush());
+      }
+    },
+  );
+  Diag.i(
+    'app',
+    'build $appBuild on ${Platform.operatingSystem}, init ${launch.elapsedMilliseconds} ms',
+  );
   final container = ProviderContainer(
     overrides: [prefsProvider.overrideWithValue(prefs)],
   );
@@ -95,6 +114,27 @@ Future<void> main() async {
       container: container,
       child: const PudimMusicApp(),
     ),
+  );
+}
+
+// ignore: unused_element
+AppLifecycleListener? _lifecycle;
+
+Future<void> _showWindow() async {
+  await windowManager.ensureInitialized();
+  await windowManager.waitUntilReadyToShow(
+    WindowOptions(
+      title: 'Pudim',
+      size: Size(1400, 880),
+      minimumSize: Size(900, 600),
+      center: true,
+      backgroundColor: Pm.black,
+      titleBarStyle: TitleBarStyle.hidden,
+    ),
+    () async {
+      await windowManager.show();
+      await windowManager.focus();
+    },
   );
 }
 
@@ -146,8 +186,13 @@ class PudimMusicApp extends ConsumerWidget {
   }
 }
 
-/// Keeps the current language's strings at hand for code that has no [BuildContext].
+/// Keeps the current language's strings at hand for code that has no [BuildContext], and caps
+/// the system text size at 2x: layouts grow with text up to there (Android's largest setting);
+/// iOS's accessibility sizes beyond it would leave no room for the content.
 Widget _keepL10n(BuildContext context, Widget? child) {
   appL10n = L10n.of(context);
-  return child ?? const SizedBox.shrink();
+  return MediaQuery.withClampedTextScaling(
+    maxScaleFactor: 2,
+    child: child ?? const SizedBox.shrink(),
+  );
 }

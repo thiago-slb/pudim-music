@@ -3,6 +3,30 @@
 Build numbers are the `appBuild` in `lib/version.dart` (the Android `versionCode`). Builds are
 published to the extras server and installed by the in-app updater; see [docs/updates.md](docs/updates.md).
 
+## Build 39
+- Faster start: LAN and remote addresses are probed at the same time and the first one that answers is used; with no
+  network the app opens offline right away. Home and Your Library open from the device's copy and refresh in the
+  background; the page cache is capped at 50 MB.
+- Queue: drag to reorder (also between "Next in queue" and "Next from"), swipe to remove with Undo, Clear and
+  Clear queue with Undo, Save queue as playlist. No more 200-row limit; edits sync to your other devices.
+- Long lists (Liked Songs, big playlists, albums) build only the rows on screen; covers are decoded at their size.
+- Settings > Storage: space per downloaded album and playlist, remove with Undo, remove all, clear image and page
+  caches, free space. Download quality: original or AAC 320/256/192/128 kbps, with re-download in the new quality.
+- Settings > Sound: normalization Off/Track/Album/Auto with pre-amp and louder playback for quiet tracks; equalizer
+  with 18 presets, custom curves, saved profiles, pre-amp, bass boost and surround (Android), with a link to the
+  system's spatial audio settings on Android 13+. Equalizer and bass boost on Windows and Linux too. Fixed
+  normalization on Windows and Linux, which was three times too strong.
+- Lyrics on the visualizer screen take half of it and scroll; the effects follow the music (on-device analysis of
+  loudness, bass and beats; optional live mode on Android, which asks for the microphone permission and records
+  nothing).
+- Login: finds Jellyfin servers on your network, completes partial addresses, and says what went wrong (wrong
+  password, certificate, timeout, not a Jellyfin server, ...).
+- Diagnostics: errors are kept in a local log; Settings > About can share or copy it with addresses, names and
+  tokens removed.
+- Accessibility: TalkBack/VoiceOver labels, states and actions (tabs, toggles, seek bars, mini player, track rows,
+  queue move/remove), layouts that grow with large text, AA contrast in every theme, 48 dp tap targets, and the
+  Android widget translated into all 15 languages.
+
 ## Build 38
 - Android: fixed the release app closing right after opening (builds 36 and 37). R8 removed a constructor that
   WorkManager, used by background downloads, creates by reflection; the release build now keeps those classes.

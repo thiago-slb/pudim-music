@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Der aktuelle Titel mit Zurück, Wiedergabe und Weiter</string>
+    <string name="widget_tap_to_open">Zum Öffnen tippen</string>
+    <string name="widget_cover">Cover</string>
+    <string name="widget_previous">Zurück</string>
+    <string name="widget_play">Wiedergabe</string>
+    <string name="widget_pause">Pause</string>
+    <string name="widget_next">Weiter</string>
+</resources>

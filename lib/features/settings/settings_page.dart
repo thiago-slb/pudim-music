@@ -22,9 +22,11 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../api/catalog.dart';
 import '../../ui/widgets/actions.dart';
 import '../../version.dart';
+import '../../ui/widgets/a11y.dart';
 import '../../ui/widgets/page_header.dart';
 import '../../ui/widgets/theme_bits.dart';
 import '../../ui/widgets/themed.dart';
+import 'diagnostics_rows.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -108,7 +110,12 @@ class SettingsPage extends ConsumerWidget {
           ),
           _Section(context.l10n.settingsSectionPlayback),
           _AutoplayRow(initial: autoplay),
-          const _NormalizeRow(),
+          _Row(
+            title: context.l10n.soundTitle,
+            subtitle: context.l10n.soundSettingsSubtitle,
+            onTap: () => context.go('/settings/sound'),
+            trailing: Icon(Icons.chevron_right, color: Pm.subdued),
+          ),
           _QualityRow(
             prefKey: 'qWifi',
             title: context.l10n.settingsQualityWifi,
@@ -121,6 +128,12 @@ class SettingsPage extends ConsumerWidget {
               title: context.l10n.settingsQualityMobile,
               subtitle: context.l10n.settingsQualityMobileSubtitle,
             ),
+          _Row(
+            title: context.l10n.storageTitle,
+            subtitle: context.l10n.storageSettingsSubtitle,
+            onTap: () => context.go('/settings/storage'),
+            trailing: Icon(Icons.chevron_right, color: Pm.subdued),
+          ),
           if (extras.isNotEmpty) ...[
             const _Section('Last.fm'),
             const _LastfmRow(),
@@ -138,6 +151,7 @@ class SettingsPage extends ConsumerWidget {
           _Row(title: 'Pudim', subtitle: context.l10n.settingsBuild(appBuild)),
           if ((Platform.isAndroid || Platform.isWindows) && !playStoreBuild)
             const _UpdateRow(),
+          DiagnosticsRows(row: _Row.new),
         ],
       ),
     );
@@ -249,16 +263,23 @@ class _Row extends StatelessWidget {
   final VoidCallback? onTap;
   const _Row({required this.title, this.subtitle, this.trailing, this.onTap});
   @override
-  Widget build(BuildContext context) => onTap == null
-      ? _body()
-      : MouseRegion(
-          cursor: SystemMouseCursors.click,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onTap,
-            child: _body(),
-          ),
-        );
+  Widget build(BuildContext context) {
+    final row = onTap == null
+        ? _body()
+        : MouseRegion(
+            cursor: SystemMouseCursors.click,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: _body(),
+            ),
+          );
+    // A switch is read with its row ("Autoplay, …, switch, on"); other controls stay separate
+    // from the row's text.
+    return trailing is Switch
+        ? MergeSemantics(child: row)
+        : Semantics(container: true, button: onTap != null, child: row);
+  }
 
   Widget _body() => Container(
     padding: const EdgeInsets.symmetric(vertical: 8),
@@ -274,23 +295,16 @@ class _Row extends StatelessWidget {
       ),
       _ => null,
     },
-    child: Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: const TextStyle(fontSize: 14)),
-              if (subtitle != null)
-                Text(
-                  subtitle!,
-                  style: TextStyle(color: Pm.subdued, fontSize: 13),
-                ),
-            ],
-          ),
-        ),
-        ?trailing,
-      ],
+    child: TextAndControl(
+      text: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: const TextStyle(fontSize: 14)),
+          if (subtitle != null)
+            Text(subtitle!, style: TextStyle(color: Pm.subdued, fontSize: 13)),
+        ],
+      ),
+      control: trailing,
     ),
   );
 }
@@ -438,29 +452,6 @@ class _LastfmRowState extends ConsumerState<_LastfmRow> {
   }
 }
 
-class _NormalizeRow extends ConsumerStatefulWidget {
-  const _NormalizeRow();
-  @override
-  ConsumerState<_NormalizeRow> createState() => _NormalizeRowState();
-}
-
-class _NormalizeRowState extends ConsumerState<_NormalizeRow> {
-  late bool _v = ref.read(playerProvider.notifier).normalize;
-  @override
-  Widget build(BuildContext context) => _Row(
-    title: context.l10n.settingsNormalize,
-    subtitle: context.l10n.settingsNormalizeSubtitle,
-    trailing: Switch(
-      value: _v,
-      activeTrackColor: Pm.accent,
-      onChanged: (v) {
-        setState(() => _v = v);
-        ref.read(playerProvider.notifier).setNormalize(v);
-      },
-    ),
-  );
-}
-
 /// Downloads to the device only on Wi-Fi (Android, background downloader).
 class _WifiDownloadsRow extends ConsumerStatefulWidget {
   const _WifiDownloadsRow();
@@ -516,6 +507,7 @@ class _QualityRowState extends ConsumerState<_QualityRow> {
       title: widget.title,
       subtitle: widget.subtitle,
       trailing: DropdownButton<int>(
+        isExpanded: TextAndControl.stacks(context),
         value: options.containsKey(_v) ? _v : 0,
         dropdownColor: Pm.elevated,
         underline: const SizedBox.shrink(),
@@ -546,6 +538,7 @@ class _LanguageRow extends ConsumerWidget {
       title: context.l10n.languageTitle,
       subtitle: context.l10n.languageSubtitle,
       trailing: DropdownButton<String>(
+        isExpanded: TextAndControl.stacks(context),
         value: appLanguages.contains(current) ? current : '',
         dropdownColor: Pm.elevated,
         underline: const SizedBox.shrink(),
