@@ -1263,6 +1263,37 @@ class L10nEn extends L10n {
   String get settingsSectionAbout => 'About';
 
   @override
+  String get settingsDiagnosticsShare => 'Share diagnostics';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'App log for bug reports. Server addresses, names and tokens are removed. Nothing leaves the device unless you share it.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Copy diagnostics';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle =>
+      'Copies the same report to the clipboard';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Diagnostics copied';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Diagnostics saved';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Save diagnostics';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Couldn\'t create the diagnostics: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim diagnostics';
+
+  @override
   String settingsBuild(int build) {
     return 'Build $build';
   }

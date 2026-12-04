@@ -9,6 +9,7 @@ import '../api/response_cache.dart';
 import '../ui/widgets/disk_image.dart';
 import 'library.dart';
 import 'session.dart';
+import '../diag/diag.dart';
 
 /// With internet, stores in the background the pages of Your Library (playlists, albums and
 /// artists) and the covers, so everything opens without internet even what was never opened.
@@ -90,11 +91,15 @@ Future<void> _run(Ref ref, LibraryData d) async {
         await cover(it);
         done[it.id] = now;
         if (++n % 10 == 0) await stamps.writeAsString(jsonEncode(done));
-      } catch (_) {}
+      } catch (e) {
+        // One line per kind of failure (offline would fail every item the same way).
+        Diag.changed('prefetch', DiagLevel.warn, 'prefetch', 'item failed', e);
+      }
       await Future<void>.delayed(const Duration(milliseconds: 200));
     }
     await stamps.writeAsString(jsonEncode(done));
-  } catch (_) {
+  } catch (e) {
+    Diag.w('prefetch', 'stopped', e);
   } finally {
     _running = false;
   }

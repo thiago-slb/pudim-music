@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:smtc_windows/smtc_windows.dart' as smtc;
 
 import '../api/models.dart';
 import '../state/session.dart';
 import 'player.dart';
+import '../diag/diag.dart';
 
 /// Loads the native (Rust) part of SMTC. Windows only; a failure does not stop the app.
 Future<void> initWindowsMediaControls() async {
@@ -15,7 +15,7 @@ Future<void> initWindowsMediaControls() async {
   try {
     await smtc.SMTCWindows.initialize();
   } catch (e) {
-    debugPrint('SMTC unavailable: $e');
+    Diag.w('smtc', 'unavailable', e);
   }
 }
 
@@ -39,7 +39,7 @@ final windowsMediaControlsProvider = Provider<void>((ref) {
       ),
     );
   } catch (e) {
-    debugPrint('SMTC unavailable: $e');
+    Diag.w('smtc', 'unavailable', e);
     return;
   }
   final player = ref.read(playerProvider.notifier);

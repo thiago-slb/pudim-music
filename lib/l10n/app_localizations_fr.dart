@@ -1269,6 +1269,37 @@ class L10nFr extends L10n {
   String get settingsSectionAbout => 'À propos';
 
   @override
+  String get settingsDiagnosticsShare => 'Partager le diagnostic';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'Journal de l\'app pour signaler un problème. Les adresses du serveur, les noms et les jetons sont supprimés. Rien ne quitte l\'appareil sauf si vous le partagez.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Copier le diagnostic';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle =>
+      'Copie le même rapport dans le presse-papiers';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Diagnostic copié';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Diagnostic enregistré';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Enregistrer le diagnostic';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Impossible de créer le diagnostic : $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Diagnostic Pudim';
+
+  @override
   String settingsBuild(int build) {
     return 'Build $build';
   }

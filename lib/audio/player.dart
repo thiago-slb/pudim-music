@@ -5,7 +5,7 @@ import 'dart:math';
 
 import 'package:audio_service/audio_service.dart' show MediaItem;
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
@@ -20,6 +20,7 @@ import '../state/session.dart';
 import '../api/response_cache.dart';
 import 'media_session.dart';
 import '../l10n/l10n.dart';
+import '../diag/diag.dart';
 
 enum RepeatMode { off, all, one }
 
@@ -415,7 +416,7 @@ class PlayerController extends Notifier<QueueState> {
         ref.read(prefsProvider).setInt(_seenKey, up);
       }
     } catch (e) {
-      debugPrint('resume: send failed: $e');
+      Diag.w('resume', 'send failed', e);
     }
   }
 
@@ -463,11 +464,12 @@ class PlayerController extends Notifier<QueueState> {
       _preId = null;
       state = next;
       _save();
-      debugPrint(
-        'resume: took the queue from another device (${next.queue.length} tracks)',
+      Diag.i(
+        'resume',
+        'took the queue from another device (${next.queue.length} tracks)',
       );
     } catch (e) {
-      debugPrint('resume: read failed: $e');
+      Diag.w('resume', 'read failed', e);
     } finally {
       _pulling = false;
     }
@@ -501,7 +503,8 @@ class PlayerController extends Notifier<QueueState> {
         smart: j['sm'] == true,
         recommended: {for (final x in (j['rec'] as List? ?? const [])) '$x'},
       );
-    } catch (_) {
+    } catch (e) {
+      Diag.w('player', 'saved queue unreadable, starting empty', e);
       return const QueueState(); // old or corrupted format: starts empty
     }
   }
@@ -518,7 +521,8 @@ class PlayerController extends Notifier<QueueState> {
   Future<Jellyfin?> apiReady() async {
     try {
       return (await ref.read(sessionProvider.future))?.api;
-    } catch (_) {
+    } catch (e) {
+      Diag.w('player', 'session not available', e);
       return null;
     }
   }
@@ -670,7 +674,9 @@ class PlayerController extends Notifier<QueueState> {
             recs.add(t);
           }
         }
-      } catch (_) {}
+      } catch (e) {
+        Diag.w('player', 'smart shuffle mix failed', e);
+      }
     }
     if (!ref.mounted) return;
     if (!state.smart || recs.isEmpty) return; // turned off while fetching
@@ -829,7 +835,8 @@ class PlayerController extends Notifier<QueueState> {
           !c.contains(ConnectivityResult.wifi) &&
           !c.contains(ConnectivityResult.ethernet);
       return p.getInt(mobile ? 'qMobile' : 'qWifi') ?? 0;
-    } catch (_) {
+    } catch (e) {
+      Diag.w('player', 'connectivity check failed', e);
       return p.getInt('qWifi') ?? 0;
     }
   }
@@ -903,7 +910,9 @@ class PlayerController extends Notifier<QueueState> {
       if (nextItem != null) {
         try {
           nextSrc = await _sourceFor(nextItem);
-        } catch (_) {}
+        } catch (e) {
+          Diag.w('player', 'next track not prepared', e);
+        }
       }
       if (state.current?.id != cur.id) {
         return; // the track changed while preparing
@@ -920,7 +929,8 @@ class PlayerController extends Notifier<QueueState> {
       _started(cur, play: play, at: at ?? Duration.zero);
       if (play) unawaited(audio.play());
       _scheduleSync(); // the queue may have changed while loading
-    } catch (_) {
+    } catch (e, st) {
+      Diag.e('player', 'track failed to load, skipping', e, st);
       if (!ref.mounted) return;
       // Problematic file: skips to the next one.
       if (state.index + 1 < state.queue.length) {
@@ -1022,7 +1032,8 @@ class PlayerController extends Notifier<QueueState> {
       while ((audio.currentIndex ?? 0) > 0) {
         await audio.removeAudioSourceAt(0);
       }
-    } catch (_) {
+    } catch (e) {
+      Diag.w('player', 'could not drop played sources', e);
     } finally {
       _busy = false;
     }
@@ -1055,8 +1066,9 @@ class PlayerController extends Notifier<QueueState> {
           _preId = want.id;
         }
       }
-    } catch (_) {
+    } catch (e) {
       // no preloading: the next one loads when this one ends
+      Diag.w('player', 'preload failed', e);
     } finally {
       _busy = false;
     }
@@ -1252,7 +1264,8 @@ class PlayerController extends Notifier<QueueState> {
         contextName: appL10n.audioRadioContext(state.current!.name),
       );
       return true;
-    } catch (_) {
+    } catch (e) {
+      Diag.w('player', 'radio extension failed', e);
       return false;
     }
   }

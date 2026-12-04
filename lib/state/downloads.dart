@@ -8,6 +8,7 @@ import 'library.dart';
 import 'session.dart';
 import 'notify.dart';
 import '../l10n/l10n.dart';
+import '../diag/diag.dart';
 
 class DownloadsState {
   final List<DownloadJob> jobs;
@@ -45,7 +46,9 @@ class DownloadsNotifier extends Notifier<DownloadsState> {
     List<DownloadJob> jobs;
     try {
       jobs = await ref.read(catalogProvider).jobs();
-    } catch (_) {
+      Diag.recovered('jobs', 'library-dl', 'jobs poll');
+    } catch (e) {
+      Diag.changed('jobs', DiagLevel.warn, 'library-dl', 'jobs poll failed', e);
       _schedule(const Duration(seconds: 60));
       return;
     }
@@ -119,7 +122,15 @@ class DownloadsNotifier extends Notifier<DownloadsState> {
       // First time: just mark "now" (do not dump the history).
       final last = list.isEmpty ? serverNow : list.last.ts;
       await prefs.setDouble('noticeSince', since == null ? serverNow : last);
-    } catch (_) {}
+    } catch (e) {
+      Diag.changed(
+        'notices',
+        DiagLevel.warn,
+        'library-dl',
+        'notices poll failed',
+        e,
+      );
+    }
   }
 
   void markSeen() {

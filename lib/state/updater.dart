@@ -12,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 import '../config.dart';
 import '../version.dart';
 import 'session.dart';
+import '../diag/diag.dart';
 
 /// Update ready to install (null = nothing new or still downloading).
 class UpdateReady {
@@ -77,8 +78,11 @@ class Updater extends Notifier<UpdateReady?> {
     if (ref.mounted) ref.read(updateStatusProvider.notifier).set(st);
   }
 
-  // Shows up in logcat / the console in release builds too.
-  static void _log(String m) => debugPrint('updater: $m');
+  // Shows up in logcat / the console in release builds too, and in the diagnostics log.
+  static void _log(String m) {
+    Diag.add(DiagLevel.info, 'updater', m, print: false);
+    debugPrint('updater: $m');
+  }
 
   @override
   UpdateReady? build() {

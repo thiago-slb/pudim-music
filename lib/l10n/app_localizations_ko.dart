@@ -1246,6 +1246,36 @@ class L10nKo extends L10n {
   String get settingsSectionAbout => '정보';
 
   @override
+  String get settingsDiagnosticsShare => '진단 정보 공유';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      '버그 신고용 앱 로그입니다. 서버 주소, 이름, 토큰은 삭제됩니다. 공유하지 않는 한 기기 밖으로 나가지 않습니다.';
+
+  @override
+  String get settingsDiagnosticsCopy => '진단 정보 복사';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle => '같은 보고서를 클립보드에 복사합니다';
+
+  @override
+  String get settingsDiagnosticsCopied => '진단 정보를 복사했습니다';
+
+  @override
+  String get settingsDiagnosticsSaved => '진단 정보를 저장했습니다';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => '진단 정보 저장';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return '진단 정보를 만들 수 없습니다: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim 진단 정보';
+
+  @override
   String settingsBuild(int build) {
     return '빌드 $build';
   }

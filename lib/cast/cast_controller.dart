@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../api/models.dart';
 import '../audio/player.dart';
+import '../diag/diag.dart';
 
 /// Google Cast default receiver: plays an audio URL with cover art and title.
 const _defaultReceiver = 'CC1AD845';
@@ -113,12 +114,15 @@ class CastController extends Notifier<CastState> implements RemoteOutput {
       await disc.start();
       await Future<void>.delayed(timeout);
       await sub.cancel();
-    } catch (_) {
+    } catch (e) {
       // no local network permission or no Wi-Fi: the list stays empty
+      Diag.w('cast', 'device discovery failed', e);
     } finally {
       try {
         await d?.stop();
-      } catch (_) {}
+      } catch (e) {
+        Diag.w('cast', 'could not stop discovery', e);
+      }
       state = state.copyWith(
         searching: false,
         devices: found.isEmpty ? state.devices : found.values.toList(),
@@ -154,7 +158,8 @@ class CastController extends Notifier<CastState> implements RemoteOutput {
         _player.remotePosition(position);
       });
       await _player.setOutput(this, name: device.name);
-    } catch (_) {
+    } catch (e) {
+      Diag.w('cast', 'connect failed', e);
       _cleanup();
       state = state.copyWith(
         clearDevice: true,
@@ -174,11 +179,15 @@ class CastController extends Notifier<CastState> implements RemoteOutput {
       // After connecting, messages go to the receiver app: stop the music there.
       if (id != null) _send(_nsMedia, {'type': 'STOP', 'mediaSessionId': id});
       await s?.flush();
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('cast', 'stop on receiver failed', e);
+    }
     _cleanup(); // before closing: the connection's "closed" event is not a drop
     try {
       if (s != null) await CastSessionManager().endSession(s.sessionId);
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('cast', 'end session failed', e);
+    }
     state = state.copyWith(clearDevice: true, connecting: false);
     if (resumeHere) await _player.setOutput(null, at: pos);
   }

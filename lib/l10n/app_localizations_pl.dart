@@ -1282,6 +1282,37 @@ class L10nPl extends L10n {
   String get settingsSectionAbout => 'Informacje';
 
   @override
+  String get settingsDiagnosticsShare => 'Udostępnij diagnostykę';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'Dziennik aplikacji do zgłaszania błędów. Adresy serwera, nazwy i tokeny są usuwane. Nic nie opuszcza urządzenia, dopóki tego nie udostępnisz.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Kopiuj diagnostykę';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle =>
+      'Kopiuje ten sam raport do schowka';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Skopiowano diagnostykę';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Zapisano diagnostykę';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Zapisz diagnostykę';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Nie udało się utworzyć diagnostyki: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Diagnostyka Pudim';
+
+  @override
   String settingsBuild(int build) {
     return 'Kompilacja $build';
   }

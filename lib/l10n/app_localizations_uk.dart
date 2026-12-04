@@ -1279,6 +1279,37 @@ class L10nUk extends L10n {
   String get settingsSectionAbout => 'Про застосунок';
 
   @override
+  String get settingsDiagnosticsShare => 'Поділитися діагностикою';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      'Журнал застосунку для звітів про помилки. Адреси сервера, імена й токени вилучаються. Нічого не залишає пристрій, доки ви цим не поділитеся.';
+
+  @override
+  String get settingsDiagnosticsCopy => 'Копіювати діагностику';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle =>
+      'Копіює той самий звіт у буфер обміну';
+
+  @override
+  String get settingsDiagnosticsCopied => 'Діагностику скопійовано';
+
+  @override
+  String get settingsDiagnosticsSaved => 'Діагностику збережено';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => 'Зберегти діагностику';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return 'Не вдалося створити діагностику: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Діагностика Pudim';
+
+  @override
   String settingsBuild(int build) {
     return 'Збірка $build';
   }

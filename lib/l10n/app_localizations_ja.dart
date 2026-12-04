@@ -1245,6 +1245,36 @@ class L10nJa extends L10n {
   String get settingsSectionAbout => '情報';
 
   @override
+  String get settingsDiagnosticsShare => '診断情報を共有';
+
+  @override
+  String get settingsDiagnosticsShareSubtitle =>
+      '不具合報告用のアプリのログです。サーバーのアドレス、名前、トークンは削除されます。共有しない限り端末の外には送信されません。';
+
+  @override
+  String get settingsDiagnosticsCopy => '診断情報をコピー';
+
+  @override
+  String get settingsDiagnosticsCopySubtitle => '同じレポートをクリップボードにコピーします';
+
+  @override
+  String get settingsDiagnosticsCopied => '診断情報をコピーしました';
+
+  @override
+  String get settingsDiagnosticsSaved => '診断情報を保存しました';
+
+  @override
+  String get settingsDiagnosticsSaveDialog => '診断情報を保存';
+
+  @override
+  String settingsDiagnosticsFailed(String error) {
+    return '診断情報を作成できませんでした: $error';
+  }
+
+  @override
+  String get settingsDiagnosticsSubject => 'Pudim の診断情報';
+
+  @override
   String settingsBuild(int build) {
     return 'ビルド $build';
   }

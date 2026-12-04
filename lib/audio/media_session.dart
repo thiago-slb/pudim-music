@@ -10,6 +10,7 @@ import '../api/models.dart';
 import 'player.dart';
 import 'voice_search.dart';
 import '../l10n/l10n.dart';
+import '../diag/diag.dart';
 
 /// Phone media session: notification, lock screen, Bluetooth headphones, widget
 /// and Android Auto (browsing the library in the car).
@@ -114,8 +115,10 @@ class MediaSession extends BaseAudioHandler with SeekHandler {
     }
     try {
       mediaItem.add(c.mediaItemOf(t, duration: c.duration));
-    } catch (_) {
+      Diag.recovered('aa:item', 'auto', 'media item');
+    } catch (e) {
       // no session yet: the cover and the rest arrive on the next change
+      Diag.changed('aa:item', DiagLevel.warn, 'auto', 'media item failed', e);
     }
   }
 
@@ -135,8 +138,16 @@ class MediaSession extends BaseAudioHandler with SeekHandler {
           c.mediaItemOf(st.queue[i]).copyWith(id: 'q|$i|${st.queue[i].id}'),
       ]);
       queueTitle.add(st.contextName);
-    } catch (_) {
+      Diag.recovered('aa:queue', 'auto', 'queue');
+    } catch (e) {
       // no session yet: goes with the next change
+      Diag.changed(
+        'aa:queue',
+        DiagLevel.warn,
+        'auto',
+        'queue update failed',
+        e,
+      );
     }
   }
 
@@ -360,7 +371,8 @@ class MediaSession extends BaseAudioHandler with SeekHandler {
           .split(':')
           .first
           .trim();
-    } catch (_) {
+    } catch (e) {
+      Diag.changed('aa:appid', DiagLevel.warn, 'auto', 'app id unknown', e);
       return Uri.parse(url);
     }
     return carArtUri(url, base: _base, appId: _appId!);
@@ -391,7 +403,9 @@ class MediaSession extends BaseAudioHandler with SeekHandler {
     try {
       final p = await SharedPreferences.getInstance();
       await p.setString('carArtBase', api.baseUrl);
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('auto', 'could not allow car covers', e);
+    }
   }
 
   static const _group = 'android.media.browse.CONTENT_STYLE_GROUP_TITLE_HINT';
@@ -444,7 +458,8 @@ class MediaSession extends BaseAudioHandler with SeekHandler {
     await _allowCovers(api);
     try {
       return page(await _children(parentMediaId, api, c), options);
-    } catch (_) {
+    } catch (e) {
+      Diag.w('auto', 'browse $parentMediaId failed', e);
       _fail(appL10n.carServerDown);
       return const [];
     }
@@ -679,8 +694,10 @@ class MediaSession extends BaseAudioHandler with SeekHandler {
     try {
       await _timed(_playMediaId(c, mediaId));
     } on TimeoutException {
+      Diag.w('auto', 'play from car timed out');
       _fail(appL10n.carServerDown);
-    } catch (_) {
+    } catch (e) {
+      Diag.w('auto', 'play from car failed', e);
       _fail(appL10n.carServerDown);
     }
   }
@@ -758,7 +775,8 @@ class MediaSession extends BaseAudioHandler with SeekHandler {
         for (final p in r[2]) _grouped(_playlist(p, api), l.commonPlaylists),
         for (final t in r[3]) _grouped(_track(ctx, t, c), l.commonSongs),
       ];
-    } catch (_) {
+    } catch (e) {
+      Diag.w('auto', 'car search failed', e);
       _fail(l.carServerDown);
       return const [];
     }
@@ -787,8 +805,10 @@ class MediaSession extends BaseAudioHandler with SeekHandler {
       final ok = await _timed(_voice(api, c, query, extras));
       if (!ok) _fail(appL10n.carNotFound(query.trim()), code: 7);
     } on TimeoutException {
+      Diag.w('auto', 'voice request timed out');
       _fail(appL10n.carServerDown);
-    } catch (_) {
+    } catch (e) {
+      Diag.w('auto', 'voice request failed', e);
       _fail(appL10n.carServerDown);
     }
   }

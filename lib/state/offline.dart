@@ -14,6 +14,7 @@ import '../api/response_cache.dart';
 import 'session.dart';
 import 'notify.dart';
 import '../l10n/l10n.dart';
+import '../diag/diag.dart';
 
 /// Album, playlist or "Liked Songs" stored on the device (or the tracks downloaded one by one).
 class OfflineCollection {
@@ -136,7 +137,8 @@ class OfflineNotifier extends Notifier<OfflineState> {
   Future<Jellyfin?> _api() async {
     try {
       return (await ref.read(sessionProvider.future))?.api;
-    } catch (_) {
+    } catch (e) {
+      Diag.w('downloads', 'session not available', e);
       return null;
     }
   }
@@ -226,8 +228,9 @@ class OfflineNotifier extends Notifier<OfflineState> {
           _pump();
         }
       }
-    } catch (_) {
+    } catch (e) {
       // Corrupted index: start empty (the files stay and get overwritten).
+      Diag.w('downloads', 'index unreadable, starting empty', e);
     }
   }
 
@@ -332,7 +335,9 @@ class OfflineNotifier extends Notifier<OfflineState> {
       } else {
         try {
           await File(_audio(e.key)).delete();
-        } catch (_) {}
+        } catch (err) {
+          Diag.w('downloads', 'could not delete a removed track', err);
+        }
       }
     }
     _queue.removeWhere((t) => !used.contains(t.id));
@@ -403,7 +408,9 @@ class OfflineNotifier extends Notifier<OfflineState> {
         if (probe != null) {
           try {
             await probe();
-          } catch (_) {}
+          } catch (e) {
+            Diag.w('downloads', 'server probe failed', e);
+          }
         }
         _retryIn(Duration(seconds: r == DownloadResult.denied ? 120 : 30));
         return;
@@ -417,7 +424,8 @@ class OfflineNotifier extends Notifier<OfflineState> {
         );
       }
       _batchDone = 0;
-    } catch (_) {
+    } catch (e, st) {
+      Diag.e('downloads', 'download queue failed, retrying in 30 s', e, st);
       _retryIn(const Duration(seconds: 30));
     } finally {
       _working = false;
@@ -475,7 +483,9 @@ class OfflineNotifier extends Notifier<OfflineState> {
           'retry': l.dlRetry,
         },
       });
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('downloads', 'native downloader did not start', e);
+    }
     _watch();
   }
 
@@ -579,6 +589,7 @@ class OfflineNotifier extends Notifier<OfflineState> {
       await _fetchCover(api, t.imageItemId);
       return DownloadResult.ok;
     } catch (e) {
+      Diag.w('downloads', 'track download failed', e);
       try {
         await File(tmp).delete();
       } catch (_) {}
@@ -606,7 +617,9 @@ class OfflineNotifier extends Notifier<OfflineState> {
       await _folder();
       await _dio.download(url, _cover(imageId));
       state = state.copyWith(covers: {...state.covers, imageId});
-    } catch (_) {}
+    } catch (e) {
+      Diag.w('downloads', 'cover download failed', e);
+    }
   }
 
   /// Space used on the device, in bytes.
@@ -625,13 +638,17 @@ class OfflineNotifier extends Notifier<OfflineState> {
     if (_native) {
       try {
         await _ch.invokeMethod('cancel');
-      } catch (_) {}
+      } catch (e) {
+        Diag.w('downloads', 'native cancel failed', e);
+      }
     }
     final d = await _folder();
     await for (final f in d.list()) {
       try {
         await f.delete(recursive: true);
-      } catch (_) {}
+      } catch (e) {
+        Diag.w('downloads', 'could not delete a downloaded file', e);
+      }
     }
     state = const OfflineState();
     await _saveIndex();
