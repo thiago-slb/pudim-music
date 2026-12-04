@@ -17,7 +17,7 @@ The interface is available in **Portuguese (Brazil)**, **English**, **Spanish**,
 - Search across songs, albums, artists and playlists
 - Queue with drag to reorder (also between "Next in queue" and "Next from"), swipe to remove with undo, clear,
   save as playlist, shuffle, repeat, autoplay (Jellyfin instant mix) and "Smart Shuffle" recommendations
-- Artist radio and instant mixes
+- Artist radio and instant mixes; a radio opens as a page with its songs before you play it
 - Synced lyrics (from Jellyfin), full screen or in the side panel. The visualizer screen shows them on half of the
   screen, scrollable, while the effects follow the music: each track is analysed on the device (loudness, bass,
   beats), with an optional live mode on Android

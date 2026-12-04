@@ -21,6 +21,7 @@ import '../recap/recap_page.dart';
 import '../chat/chat_pages.dart';
 import '../podcasts/podcasts.dart';
 import '../../api/catalog.dart';
+import '../playlist/radio_page.dart';
 import '../playlist/playlist_edit.dart';
 import '../../audio/voice_search.dart' show likePrefix, radioPrefix, seedOf;
 
@@ -457,7 +458,8 @@ class _RadioCardState extends ConsumerState<_RadioCard> {
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
       child: GestureDetector(
-        onTap: _play,
+        // Opens the radio's page, like the other cards; the green button plays it right away.
+        onTap: () => context.push(radioRoute(widget.artist)),
         child: Container(
           width: compact ? 144 : 180,
           padding: EdgeInsets.all(compact ? 6 : 12),
@@ -540,7 +542,8 @@ class _RadioCardState extends ConsumerState<_RadioCard> {
       await ref.read(playerProvider.notifier).togglePlay();
       return;
     }
-    final mix = await ref.read(apiProvider).instantMix(widget.artist.id);
+    // Same list as the radio page, so opening the page after playing shows what plays.
+    final mix = await ref.read(radioTracksProvider(widget.artist.id).future);
     await ref.read(playerProvider.notifier).playList(mix, contextName: ctxName);
   }
 }
