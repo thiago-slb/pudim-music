@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Şimdi çalan şarkı; önceki, çal ve sonraki düğmeleriyle</string>
+    <string name="widget_tap_to_open">Açmak için dokunun</string>
+    <string name="widget_cover">Kapak</string>
+    <string name="widget_previous">Önceki</string>
+    <string name="widget_play">Çal</string>
+    <string name="widget_pause">Duraklat</string>
+    <string name="widget_next">Sonraki</string>
+</resources>

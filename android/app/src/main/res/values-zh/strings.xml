@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">正在播放的歌曲，带上一首、播放和下一首按钮</string>
+    <string name="widget_tap_to_open">点按即可打开</string>
+    <string name="widget_cover">封面</string>
+    <string name="widget_previous">上一首</string>
+    <string name="widget_play">播放</string>
+    <string name="widget_pause">暂停</string>
+    <string name="widget_next">下一首</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">La canción que suena ahora, con anterior, reproducir y siguiente</string>
+    <string name="widget_tap_to_open">Toca para abrir</string>
+    <string name="widget_cover">Portada</string>
+    <string name="widget_previous">Anterior</string>
+    <string name="widget_play">Reproducir</string>
+    <string name="widget_pause">Pausar</string>
+    <string name="widget_next">Siguiente</string>
+</resources>

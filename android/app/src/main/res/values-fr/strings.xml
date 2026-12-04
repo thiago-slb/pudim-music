@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Le titre en cours, avec précédent, lecture et suivant</string>
+    <string name="widget_tap_to_open">Touchez pour ouvrir</string>
+    <string name="widget_cover">Pochette</string>
+    <string name="widget_previous">Précédent</string>
+    <string name="widget_play">Lecture</string>
+    <string name="widget_pause">Pause</string>
+    <string name="widget_next">Suivant</string>
+</resources>

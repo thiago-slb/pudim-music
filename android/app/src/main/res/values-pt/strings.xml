@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Música tocando agora, com anterior, tocar e próxima</string>
+    <string name="widget_tap_to_open">Toque para abrir</string>
+    <string name="widget_cover">Capa</string>
+    <string name="widget_previous">Anterior</string>
+    <string name="widget_play">Tocar</string>
+    <string name="widget_pause">Pausar</string>
+    <string name="widget_next">Próxima</string>
+</resources>

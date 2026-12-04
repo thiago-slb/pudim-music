@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Låten som spelas nu, med föregående, spela och nästa</string>
+    <string name="widget_tap_to_open">Tryck för att öppna</string>
+    <string name="widget_cover">Omslag</string>
+    <string name="widget_previous">Föregående</string>
+    <string name="widget_play">Spela</string>
+    <string name="widget_pause">Pausa</string>
+    <string name="widget_next">Nästa</string>
+</resources>

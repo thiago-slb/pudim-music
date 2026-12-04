@@ -13,7 +13,7 @@
         android:id="@+id/widget_cover"
         android:layout_width="56dp"
         android:layout_height="56dp"
-        android:contentDescription="Capa"
+        android:contentDescription="@string/widget_cover"
         android:scaleType="centerCrop"
         android:src="@mipmap/ic_launcher" />
 
@@ -43,7 +43,7 @@
             android:layout_marginTop="2dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="Toque para abrir"
+            android:text="@string/widget_tap_to_open"
             android:textColor="#B3B3B3"
             android:textSize="13sp" />
     </LinearLayout>
@@ -53,7 +53,7 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:background="@android:color/transparent"
-        android:contentDescription="Anterior"
+        android:contentDescription="@string/widget_previous"
         android:src="@drawable/ic_w_prev" />
 
     <ImageButton
@@ -63,7 +63,7 @@
         android:layout_marginStart="2dp"
         android:layout_marginEnd="2dp"
         android:background="@drawable/widget_play_bg"
-        android:contentDescription="Tocar ou pausar"
+        android:contentDescription="@string/widget_play"
         android:src="@drawable/ic_w_play" />
 
     <ImageButton
@@ -71,6 +71,6 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:background="@android:color/transparent"
-        android:contentDescription="Próxima"
+        android:contentDescription="@string/widget_next"
         android:src="@drawable/ic_w_next" />
 </LinearLayout>

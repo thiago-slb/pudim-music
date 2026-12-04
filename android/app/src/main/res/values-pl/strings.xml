@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Odtwarzany utwór z przyciskami poprzedni, odtwarzaj i następny</string>
+    <string name="widget_tap_to_open">Dotknij, aby otworzyć</string>
+    <string name="widget_cover">Okładka</string>
+    <string name="widget_previous">Poprzedni</string>
+    <string name="widget_play">Odtwarzaj</string>
+    <string name="widget_pause">Wstrzymaj</string>
+    <string name="widget_next">Następny</string>
+</resources>

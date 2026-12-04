@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Текущий трек с кнопками «Назад», «Воспроизвести» и «Далее»</string>
+    <string name="widget_tap_to_open">Нажмите, чтобы открыть</string>
+    <string name="widget_cover">Обложка</string>
+    <string name="widget_previous">Предыдущий</string>
+    <string name="widget_play">Воспроизвести</string>
+    <string name="widget_pause">Пауза</string>
+    <string name="widget_next">Следующий</string>
+</resources>
