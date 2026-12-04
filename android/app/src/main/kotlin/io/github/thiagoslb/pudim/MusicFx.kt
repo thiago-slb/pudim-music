@@ -33,17 +33,17 @@ import kotlin.math.min
 /**
  * Music-reactive visual effects (lib/audio/fx).
  *
- * "pudim/audiofx":
+ * "pudim/musicfx":
  *  - decode {id, path | url, rate, maxSeconds}: the track as mono 16-bit PCM at `rate` Hz, decoded
  *    with MediaExtractor/MediaCodec on a background thread (Dart computes the beat envelope).
  *    Nothing is played or recorded; the bytes stay in memory and go only to Dart.
  *  - cancel {id}; powerSave; hasPermission; requestPermission ("granted" | "denied" | "blocked");
  *    openSettings.
- * "pudim/audiofx/live" (opt-in): band levels of what this app's own player is playing, from
+ * "pudim/musicfx/live" (opt-in): band levels of what this app's own player is playing, from
  *    android.media.audiofx.Visualizer on its audio session (needs RECORD_AUDIO, asked only when the
  *    user turns live effects on). Each event: FloatArray of 8 band magnitudes, ~20 per second.
  */
-class AudioFxPlugin :
+class MusicFxPlugin :
     FlutterPlugin,
     ActivityAware,
     MethodChannel.MethodCallHandler,
@@ -62,10 +62,10 @@ class AudioFxPlugin :
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         context = binding.applicationContext
-        channel = MethodChannel(binding.binaryMessenger, "pudim/audiofx").also {
+        channel = MethodChannel(binding.binaryMessenger, "pudim/musicfx").also {
             it.setMethodCallHandler(this)
         }
-        events = EventChannel(binding.binaryMessenger, "pudim/audiofx/live").also {
+        events = EventChannel(binding.binaryMessenger, "pudim/musicfx/live").also {
             it.setStreamHandler(this)
         }
     }

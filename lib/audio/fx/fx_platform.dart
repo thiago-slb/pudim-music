@@ -14,8 +14,8 @@ enum FxPermission { granted, denied, blocked, unsupported }
 /// Native side of the reactive effects: decoding a track to PCM for analysis and, on Android,
 /// the live Visualizer. Every call fails soft (null / false): the effects then fall back.
 class FxPlatform {
-  static const _ch = MethodChannel('pudim/audiofx');
-  static const _live = EventChannel('pudim/audiofx/live');
+  static const _ch = MethodChannel('pudim/musicfx');
+  static const _live = EventChannel('pudim/musicfx/live');
   static var _nextId = 1;
 
   /// Whether this platform can decode tracks for analysis.

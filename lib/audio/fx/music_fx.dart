@@ -23,7 +23,7 @@ import 'music_frame.dart';
 //    (envelope.dart), cached on disk, and read at the player's position on every frame. Downloaded
 //    tracks are decoded from the file (works offline); streamed ones from a light mono copy Jellyfin
 //    converts on the fly (~2 MB), the original stream if converting is not allowed. Android decodes
-//    with MediaExtractor/MediaCodec (AudioFx.kt), desktop with a silent second mpv (fx_platform.dart).
+//    with MediaExtractor/MediaCodec (MusicFx.kt), desktop with a silent second mpv (fx_platform.dart).
 //    Beat-accurate (look-ahead, not reaction) and works the same on every platform that can decode.
 // 2. Opt-in, Android: "live audio" reads the player's own output through android.media.audiofx.
 //    Visualizer (needs RECORD_AUDIO; asked only when turned on, and nothing is recorded). Reacts to
