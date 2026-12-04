@@ -2388,4 +2388,39 @@ class L10nPl extends L10n {
 
   @override
   String get carServerDown => 'Serwer muzyki nie odpowiada';
+
+  @override
+  String get dlErrorTitle => 'Pobieranie zatrzymane';
+
+  @override
+  String get dlSignIn =>
+      'Zaloguj się ponownie do Pudim, aby kontynuować pobieranie';
+
+  @override
+  String get dlLowStorage => 'Mało miejsca: zwolnij miejsce, aby kontynuować';
+
+  @override
+  String get dlWaitingWifi => 'Czekam na Wi-Fi';
+
+  @override
+  String get dlPaused => 'Wstrzymano';
+
+  @override
+  String get dlPause => 'Wstrzymaj';
+
+  @override
+  String get dlResume => 'Wznów';
+
+  @override
+  String get dlCancel => 'Anuluj';
+
+  @override
+  String get dlRetry => 'Ponów';
+
+  @override
+  String get settingsDownloadWifiOnly => 'Pobieraj tylko przez Wi-Fi';
+
+  @override
+  String get settingsDownloadWifiOnlySubtitle =>
+      'Pobieranie do słuchania offline czeka na sieć Wi-Fi';
 }

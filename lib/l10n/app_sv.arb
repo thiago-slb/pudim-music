@@ -626,5 +626,16 @@
   "carRadio": "Radio",
   "carSignIn": "Logga in i Pudim på telefonen för att lyssna i bilen",
   "carNotFound": "Hittade inget för ”{query}”",
-  "carServerDown": "Musikservern svarar inte"
+  "carServerDown": "Musikservern svarar inte",
+  "dlErrorTitle": "Nedladdningarna stoppades",
+  "dlSignIn": "Logga in i Pudim igen för att fortsätta ladda ner",
+  "dlLowStorage": "Lite lagring: frigör utrymme för att fortsätta",
+  "dlWaitingWifi": "Väntar på wifi för nedladdning",
+  "dlPaused": "Pausad",
+  "dlPause": "Pausa",
+  "dlResume": "Fortsätt",
+  "dlCancel": "Avbryt",
+  "dlRetry": "Försök igen",
+  "settingsDownloadWifiOnly": "Ladda bara ner via wifi",
+  "settingsDownloadWifiOnlySubtitle": "Nedladdningar för offlinelyssning väntar på wifi"
 }

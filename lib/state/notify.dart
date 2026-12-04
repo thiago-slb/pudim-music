@@ -52,6 +52,19 @@ class Notify {
     }
   }
 
+  /// Android 13+: asks for notifications again right when they matter (starting a download), in
+  /// case the question at launch was dismissed. Android itself stops asking once it was denied.
+  static Future<void> askPermission() async {
+    if (!Platform.isAndroid) return;
+    try {
+      await _p
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.requestNotificationsPermission();
+    } catch (_) {}
+  }
+
   /// Pinned notification with a bar (Android only; on Windows only the end notice).
   static Future<void> progress(
     int id,

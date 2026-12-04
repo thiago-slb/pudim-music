@@ -2351,4 +2351,38 @@ class L10nEn extends L10n {
 
   @override
   String get carServerDown => 'The music server didn\'t answer';
+
+  @override
+  String get dlErrorTitle => 'Downloads stopped';
+
+  @override
+  String get dlSignIn => 'Sign in to Pudim again to keep downloading';
+
+  @override
+  String get dlLowStorage => 'Low storage: free up space to keep downloading';
+
+  @override
+  String get dlWaitingWifi => 'Waiting for Wi-Fi to download';
+
+  @override
+  String get dlPaused => 'Paused';
+
+  @override
+  String get dlPause => 'Pause';
+
+  @override
+  String get dlResume => 'Resume';
+
+  @override
+  String get dlCancel => 'Cancel';
+
+  @override
+  String get dlRetry => 'Retry';
+
+  @override
+  String get settingsDownloadWifiOnly => 'Download on Wi-Fi only';
+
+  @override
+  String get settingsDownloadWifiOnlySubtitle =>
+      'Downloads for offline listening wait for a Wi-Fi network';
 }

@@ -2319,4 +2319,37 @@ class L10nKo extends L10n {
 
   @override
   String get carServerDown => '음악 서버가 응답하지 않습니다';
+
+  @override
+  String get dlErrorTitle => '다운로드가 중지됨';
+
+  @override
+  String get dlSignIn => '다운로드를 계속하려면 Pudim에 다시 로그인하세요';
+
+  @override
+  String get dlLowStorage => '저장 공간 부족: 공간을 확보하세요';
+
+  @override
+  String get dlWaitingWifi => 'Wi-Fi 연결을 기다리는 중';
+
+  @override
+  String get dlPaused => '일시정지됨';
+
+  @override
+  String get dlPause => '일시정지';
+
+  @override
+  String get dlResume => '재개';
+
+  @override
+  String get dlCancel => '취소';
+
+  @override
+  String get dlRetry => '다시 시도';
+
+  @override
+  String get settingsDownloadWifiOnly => 'Wi-Fi에서만 다운로드';
+
+  @override
+  String get settingsDownloadWifiOnlySubtitle => '오프라인 재생용 다운로드는 Wi-Fi를 기다립니다';
 }

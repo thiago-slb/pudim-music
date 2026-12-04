@@ -110,4 +110,6 @@ dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     // Push for chat and Jam invites (native: the Flutter plugin would add Firebase's C++ SDK to the Windows build).
     implementation("com.google.firebase:firebase-messaging:24.1.2")
+    // Background downloads that survive closing the app, Doze and reboots (Downloads.kt).
+    implementation("androidx.work:work-runtime-ktx:2.10.1")
 }

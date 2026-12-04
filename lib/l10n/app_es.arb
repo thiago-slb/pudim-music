@@ -626,5 +626,16 @@
   "carRadio": "Radio",
   "carSignIn": "Inicia sesión en Pudim en tu teléfono para escuchar en el coche",
   "carNotFound": "No se encontró \"{query}\"",
-  "carServerDown": "El servidor de música no respondió"
+  "carServerDown": "El servidor de música no respondió",
+  "dlErrorTitle": "Las descargas se detuvieron",
+  "dlSignIn": "Vuelve a iniciar sesión en Pudim para seguir descargando",
+  "dlLowStorage": "Poco espacio: libera espacio para seguir descargando",
+  "dlWaitingWifi": "Esperando Wi-Fi para descargar",
+  "dlPaused": "En pausa",
+  "dlPause": "Pausar",
+  "dlResume": "Reanudar",
+  "dlCancel": "Cancelar",
+  "dlRetry": "Reintentar",
+  "settingsDownloadWifiOnly": "Descargar solo con Wi-Fi",
+  "settingsDownloadWifiOnlySubtitle": "Las descargas para escuchar sin conexión esperan una red Wi-Fi"
 }

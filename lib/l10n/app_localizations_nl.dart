@@ -2363,4 +2363,39 @@ class L10nNl extends L10n {
 
   @override
   String get carServerDown => 'De muziekserver reageert niet';
+
+  @override
+  String get dlErrorTitle => 'Downloads gestopt';
+
+  @override
+  String get dlSignIn => 'Log opnieuw in bij Pudim om verder te downloaden';
+
+  @override
+  String get dlLowStorage =>
+      'Weinig opslag: maak ruimte vrij om verder te downloaden';
+
+  @override
+  String get dlWaitingWifi => 'Wachten op wifi om te downloaden';
+
+  @override
+  String get dlPaused => 'Gepauzeerd';
+
+  @override
+  String get dlPause => 'Pauzeren';
+
+  @override
+  String get dlResume => 'Hervatten';
+
+  @override
+  String get dlCancel => 'Annuleren';
+
+  @override
+  String get dlRetry => 'Opnieuw';
+
+  @override
+  String get settingsDownloadWifiOnly => 'Alleen via wifi downloaden';
+
+  @override
+  String get settingsDownloadWifiOnlySubtitle =>
+      'Downloads voor offline luisteren wachten op wifi';
 }

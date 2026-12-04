@@ -2292,4 +2292,37 @@ class L10nZh extends L10n {
 
   @override
   String get carServerDown => '音乐服务器没有响应';
+
+  @override
+  String get dlErrorTitle => '下载已停止';
+
+  @override
+  String get dlSignIn => '请重新登录 Pudim 以继续下载';
+
+  @override
+  String get dlLowStorage => '存储空间不足：请释放空间后继续';
+
+  @override
+  String get dlWaitingWifi => '正在等待 Wi-Fi 下载';
+
+  @override
+  String get dlPaused => '已暂停';
+
+  @override
+  String get dlPause => '暂停';
+
+  @override
+  String get dlResume => '继续';
+
+  @override
+  String get dlCancel => '取消';
+
+  @override
+  String get dlRetry => '重试';
+
+  @override
+  String get settingsDownloadWifiOnly => '仅在 Wi-Fi 下下载';
+
+  @override
+  String get settingsDownloadWifiOnlySubtitle => '离线收听的下载会等待 Wi-Fi 网络';
 }

@@ -3884,6 +3884,72 @@ abstract class L10n {
   /// In pt, this message translates to:
   /// **'O servidor de música não respondeu'**
   String get carServerDown;
+
+  /// No description provided for @dlErrorTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os downloads pararam'**
+  String get dlErrorTitle;
+
+  /// No description provided for @dlSignIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre no Pudim de novo para continuar baixando'**
+  String get dlSignIn;
+
+  /// No description provided for @dlLowStorage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pouco espaço livre: libere espaço para continuar baixando'**
+  String get dlLowStorage;
+
+  /// No description provided for @dlWaitingWifi.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esperando Wi-Fi para baixar'**
+  String get dlWaitingWifi;
+
+  /// No description provided for @dlPaused.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausado'**
+  String get dlPaused;
+
+  /// No description provided for @dlPause.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausar'**
+  String get dlPause;
+
+  /// No description provided for @dlResume.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get dlResume;
+
+  /// No description provided for @dlCancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get dlCancel;
+
+  /// No description provided for @dlRetry.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar de novo'**
+  String get dlRetry;
+
+  /// No description provided for @settingsDownloadWifiOnly.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixar só no Wi-Fi'**
+  String get settingsDownloadWifiOnly;
+
+  /// No description provided for @settingsDownloadWifiOnlySubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Downloads para ouvir sem internet esperam uma rede Wi-Fi'**
+  String get settingsDownloadWifiOnlySubtitle;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

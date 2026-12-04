@@ -626,5 +626,16 @@
   "carRadio": "Radio",
   "carSignIn": "Log op je telefoon in bij Pudim om in de auto te luisteren",
   "carNotFound": "Niets gevonden voor \"{query}\"",
-  "carServerDown": "De muziekserver reageert niet"
+  "carServerDown": "De muziekserver reageert niet",
+  "dlErrorTitle": "Downloads gestopt",
+  "dlSignIn": "Log opnieuw in bij Pudim om verder te downloaden",
+  "dlLowStorage": "Weinig opslag: maak ruimte vrij om verder te downloaden",
+  "dlWaitingWifi": "Wachten op wifi om te downloaden",
+  "dlPaused": "Gepauzeerd",
+  "dlPause": "Pauzeren",
+  "dlResume": "Hervatten",
+  "dlCancel": "Annuleren",
+  "dlRetry": "Opnieuw",
+  "settingsDownloadWifiOnly": "Alleen via wifi downloaden",
+  "settingsDownloadWifiOnlySubtitle": "Downloads voor offline luisteren wachten op wifi"
 }
