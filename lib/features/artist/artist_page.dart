@@ -17,6 +17,7 @@ import '../../ui/widgets/page_header.dart';
 import '../../ui/widgets/track_table.dart';
 import '../../ui/widgets/disk_image.dart';
 import '../../state/quality.dart';
+import '../../state/similar.dart';
 
 class _ArtistData {
   final Item artist;
@@ -399,11 +400,25 @@ class _ArtistPageState extends ConsumerState<ArtistPage> {
                         ].join(' • '),
                       ),
                     ],
-                    if (d.similar.isNotEmpty)
-                      Shelf(
-                        title: context.l10n.artistFansAlsoLike,
-                        items: d.similar,
-                      ),
+                    ...() {
+                      final sim = ref
+                          .watch(similarArtistsProvider((a.id, a.name)))
+                          .value;
+                      final mine = sim?.library ?? d.similar;
+                      return [
+                        if (mine.isNotEmpty)
+                          Shelf(
+                            title: context.l10n.artistFansAlsoLike,
+                            items: mine,
+                          ),
+                        if (sim != null && sim.discover.isNotEmpty)
+                          Shelf(
+                            title: context.l10n.artistDiscoverSimilar,
+                            items: sim.discover,
+                            subtitleOf: (_) => context.l10n.similarNotInLibrary,
+                          ),
+                      ];
+                    }(),
                     if (d.appearsOn.isNotEmpty)
                       Shelf(
                         title: context.l10n.artistAppearsOn,

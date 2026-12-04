@@ -22,10 +22,14 @@ import '../chat/chat_pages.dart';
 import '../podcasts/podcasts.dart';
 import '../../api/catalog.dart';
 import '../playlist/playlist_edit.dart';
+import '../../audio/voice_search.dart' show likePrefix, radioPrefix, seedOf;
 
 class HomeData {
   final List<Item> quick;
   final List<Item> madeForYou;
+
+  /// "Se você gosta de X" and "Rádio de X" (the panel's similar-artist playlists), paired by artist.
+  final List<Item> because;
   final List<Item> recentAlbums;
   final List<Item> spotify;
   final List<Item> saved;
@@ -35,6 +39,7 @@ class HomeData {
   HomeData({
     required this.quick,
     required this.madeForYou,
+    this.because = const [],
     required this.recentAlbums,
     required this.spotify,
     required this.saved,
@@ -43,6 +48,35 @@ class HomeData {
     required this.topAlbums,
   });
 }
+
+/// The similar-artist playlists, each artist's "Se você gosta de" next to its "Rádio de".
+List<Item> becausePlaylists(List<Item> playlists) {
+  final likes = playlists.where((p) => p.name.startsWith(likePrefix)).toList();
+  final radios = playlists
+      .where((p) => p.name.startsWith(radioPrefix))
+      .toList();
+  final out = <Item>[];
+  for (final l in likes) {
+    out.add(l);
+    final r = radios.where((x) => seedOf(x.name) == seedOf(l.name));
+    if (r.isNotEmpty) out.add(r.first);
+  }
+  out.addAll(radios.where((r) => !out.contains(r)));
+  return out;
+}
+
+/// The panel's daily seeds with their similar artists (empty without the extras server).
+final becauseProvider = FutureProvider.autoDispose<List<BecauseSlot>>((
+  ref,
+) async {
+  final cat = ref.watch(catalogProvider);
+  if (!cat.enabled) return const [];
+  try {
+    return await cat.because();
+  } catch (_) {
+    return const [];
+  }
+});
 
 /// "Fake" album built from a track (to avoid fetching each album).
 Item albumOf(Item t) => Item(
@@ -120,6 +154,7 @@ final homeProvider = FutureProvider.autoDispose<HomeData>((ref) async {
       ...blends,
       ...auto,
     ],
+    because: becausePlaylists(pls),
     recentAlbums: _distinctAlbums(recent, 12),
     spotify: pls.where((p) => p.name.startsWith('Spotify · ')).toList(),
     saved: pls.where((p) => !isGeneratedPlaylist(p.name)).toList(),
@@ -295,9 +330,17 @@ class _HomeMusic extends ConsumerWidget {
               ? context.l10n.homeMixBlend
               : context.l10n.homeMixAuto,
         ),
+        Shelf(
+          title: context.l10n.homeBecauseTitle,
+          items: d.because,
+          subtitleOf: (p) => p.name.startsWith(radioPrefix)
+              ? context.l10n.homeMixRadio
+              : context.l10n.homeMixLike(seedOf(p.name) ?? ''),
+        ),
         const RecapBanner(),
         MixInvites(playlistNames: [for (final p in d.madeForYou) p.name]),
         Shelf(title: context.l10n.commonRecentlyPlayed, items: d.recentAlbums),
+        const _BecauseShelves(),
         _RadioShelf(artists: d.topArtists),
         Shelf(
           title: context.l10n.homeSpotifyPlaylists,
@@ -311,6 +354,36 @@ class _HomeMusic extends ConsumerWidget {
         Shelf(title: context.l10n.homeTopArtists, items: d.topArtists),
         Shelf(title: context.l10n.homeRecentlyAdded, items: d.latest),
         PodcastShelf(title: context.l10n.homeYourPodcasts, shows: subs),
+      ],
+    );
+  }
+}
+
+/// "Porque você ouve X": the similar artists of the panel's first two seeds of the day, the ones
+/// in the library first, then a few to discover (they open the catalog page).
+class _BecauseShelves extends ConsumerWidget {
+  const _BecauseShelves();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final slots = ref.watch(becauseProvider).value ?? const <BecauseSlot>[];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final s in slots.take(2))
+          if (s.similar.library.length + s.similar.discover.length >= 4)
+            Shelf(
+              overline: context.l10n.homeBecauseOverline,
+              title: s.seed.name,
+              items: [
+                ...s.similar.library.take(10),
+                ...s.similar.discover.take(4),
+              ],
+              subtitleOf: (a) => a.isCatalog
+                  ? context.l10n.similarNotInLibrary
+                  : context.l10n.commonArtist,
+              onShowAll: () => context.go('/artist/${s.seed.id}'),
+            ),
       ],
     );
   }

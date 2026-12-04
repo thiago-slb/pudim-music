@@ -637,5 +637,11 @@
   "dlCancel": "キャンセル",
   "dlRetry": "再試行",
   "settingsDownloadWifiOnly": "Wi-Fi接続時のみダウンロード",
-  "settingsDownloadWifiOnlySubtitle": "オフライン再生用のダウンロードはWi-Fiを待ちます"
+  "settingsDownloadWifiOnlySubtitle": "オフライン再生用のダウンロードはWi-Fiを待ちます",
+  "homeBecauseTitle": "こんなアーティストが好きなら…",
+  "homeBecauseOverline": "よく聴いているアーティスト",
+  "homeMixLike": "{name}と似ているアーティスト",
+  "homeMixRadio": "似ているアーティストをノンストップで",
+  "artistDiscoverSimilar": "似ているアーティストを見つける",
+  "similarNotInLibrary": "ライブラリにありません"
 }

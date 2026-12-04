@@ -2417,4 +2417,24 @@ class L10nUk extends L10n {
   @override
   String get settingsDownloadWifiOnlySubtitle =>
       'Завантаження для офлайн-прослуховування чекають на Wi-Fi';
+
+  @override
+  String get homeBecauseTitle => 'Якщо вам подобається…';
+
+  @override
+  String get homeBecauseOverline => 'Бо ви слухаєте';
+
+  @override
+  String homeMixLike(String name) {
+    return '$name і схожі виконавці';
+  }
+
+  @override
+  String get homeMixRadio => 'Схожі виконавці без зупинки';
+
+  @override
+  String get artistDiscoverSimilar => 'Відкрийте схожих виконавців';
+
+  @override
+  String get similarNotInLibrary => 'Немає у вашій медіатеці';
 }

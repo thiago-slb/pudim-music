@@ -467,7 +467,18 @@ VoiceIntent parseIntent(String spoken) {
       RegExp(
         r'^(?:algo|musicas?|coisas?)\s+(?:parecid[ao]s?|similar(?:es)?|como)\s+(?:com |a |ao |de )?(.+)$',
       ).firstMatch(folded) ??
-      RegExp(r'^parecid[ao]s?\s+com\s+(.+)$').firstMatch(folded);
+      RegExp(r'^parecid[ao]s?\s+com\s+(.+)$').firstMatch(folded) ??
+      // Artists like X / artistas parecidos com X / if you like X / se você gosta de X / fãs de X.
+      RegExp(r'^(?:artists?|bands?)\s+(?:like|similar to)\s+(.+)$')
+          .firstMatch(folded) ??
+      RegExp(
+        r'^(?:artistas?|bandas?)\s+(?:parecid[ao]s?|similar(?:es)?|como)\s+(?:com |a |ao )?(.+)$',
+      ).firstMatch(folded) ??
+      RegExp(r'^(?:if you like|if i like|for fans of|fans of)\s+(.+)$')
+          .firstMatch(folded) ??
+      RegExp(
+        r'^(?:se (?:voce|eu) gost[ao] de|pra quem gosta de|para quem gosta de|fas de)\s+(.+)$',
+      ).firstMatch(folded);
   m ??= RegExp(r'^(.+?)\s+(?:radio|mix|station)$').firstMatch(folded);
   if (m != null) return VoiceIntent(VoiceIntentKind.radio, term: m.group(1)!);
 
@@ -519,6 +530,35 @@ VoiceIntent parseIntent(String spoken) {
   );
 }
 
+/// Names of the panel's similar-artist playlists ("Se você gosta de X", "Rádio de X").
+const likePrefix = 'Se você gosta de ';
+const radioPrefix = 'Rádio de ';
+
+/// The seed artist of a similar-artist playlist, or null for any other playlist.
+String? seedOf(String playlistName) {
+  for (final p in const [likePrefix, radioPrefix]) {
+    if (playlistName.startsWith(p) && playlistName.length > p.length) {
+      return playlistName.substring(p.length);
+    }
+  }
+  return null;
+}
+
+/// The panel's "Rádio de X" (or else "Se você gosta de X") for the artist [spoken], if there is one.
+Item? similarMixFor(List<Item> playlists, String spoken) {
+  for (final p in const [radioPrefix, likePrefix]) {
+    final hit = bestOf([
+      for (final pl in playlists)
+        if (pl.name.startsWith(p))
+          Item(id: pl.id, name: pl.name.substring(p.length), kind: pl.kind),
+    ], spoken);
+    if (hit != null && nameScore(hit.name, spoken) >= nearExact) {
+      return playlists.firstWhere((x) => x.id == hit.id);
+    }
+  }
+  return null;
+}
+
 /// The generated playlists that count as "made for you", in the Home order.
 List<Item> madeForYouOf(List<Item> playlists) => [
   for (final test in <bool Function(String)>[
@@ -527,6 +567,8 @@ List<Item> madeForYouOf(List<Item> playlists) => [
     (n) => n == 'Radar de Novidades',
     (n) => n == 'Mistura da semana',
     (n) => n.startsWith('Blend · '),
+    (n) => n.startsWith(likePrefix),
+    (n) => n.startsWith(radioPrefix),
     (n) => n.endsWith('_automatic'),
   ])
     ...playlists.where((p) => test(p.name)),

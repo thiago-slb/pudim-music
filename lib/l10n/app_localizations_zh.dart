@@ -2325,4 +2325,24 @@ class L10nZh extends L10n {
 
   @override
   String get settingsDownloadWifiOnlySubtitle => '离线收听的下载会等待 Wi-Fi 网络';
+
+  @override
+  String get homeBecauseTitle => '如果你喜欢…';
+
+  @override
+  String get homeBecauseOverline => '因为你常听';
+
+  @override
+  String homeMixLike(String name) {
+    return '$name和相似艺人';
+  }
+
+  @override
+  String get homeMixRadio => '相似艺人，不间断';
+
+  @override
+  String get artistDiscoverSimilar => '发现相似艺人';
+
+  @override
+  String get similarNotInLibrary => '不在你的资料库中';
 }

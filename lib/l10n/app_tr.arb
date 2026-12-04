@@ -637,5 +637,11 @@
   "dlCancel": "İptal",
   "dlRetry": "Tekrar dene",
   "settingsDownloadWifiOnly": "Yalnızca Wi-Fi'de indir",
-  "settingsDownloadWifiOnlySubtitle": "Çevrimdışı dinleme indirmeleri Wi-Fi bekler"
+  "settingsDownloadWifiOnlySubtitle": "Çevrimdışı dinleme indirmeleri Wi-Fi bekler",
+  "homeBecauseTitle": "Şunu seviyorsan…",
+  "homeBecauseOverline": "Dinlediğin için",
+  "homeMixLike": "{name} ve benzer sanatçılar",
+  "homeMixRadio": "Benzer sanatçılar, durmadan",
+  "artistDiscoverSimilar": "Benzer sanatçıları keşfet",
+  "similarNotInLibrary": "Kitaplığında yok"
 }

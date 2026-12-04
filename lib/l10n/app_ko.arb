@@ -637,5 +637,11 @@
   "dlCancel": "취소",
   "dlRetry": "다시 시도",
   "settingsDownloadWifiOnly": "Wi-Fi에서만 다운로드",
-  "settingsDownloadWifiOnlySubtitle": "오프라인 재생용 다운로드는 Wi-Fi를 기다립니다"
+  "settingsDownloadWifiOnlySubtitle": "오프라인 재생용 다운로드는 Wi-Fi를 기다립니다",
+  "homeBecauseTitle": "이런 아티스트를 좋아한다면…",
+  "homeBecauseOverline": "자주 듣는 아티스트",
+  "homeMixLike": "{name} 및 비슷한 아티스트",
+  "homeMixRadio": "비슷한 아티스트를 논스톱으로",
+  "artistDiscoverSimilar": "비슷한 아티스트 발견하기",
+  "similarNotInLibrary": "보관함에 없음"
 }

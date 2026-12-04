@@ -637,5 +637,11 @@
   "dlCancel": "Avbryt",
   "dlRetry": "Försök igen",
   "settingsDownloadWifiOnly": "Ladda bara ner via wifi",
-  "settingsDownloadWifiOnlySubtitle": "Nedladdningar för offlinelyssning väntar på wifi"
+  "settingsDownloadWifiOnlySubtitle": "Nedladdningar för offlinelyssning väntar på wifi",
+  "homeBecauseTitle": "Om du gillar…",
+  "homeBecauseOverline": "Eftersom du lyssnar på",
+  "homeMixLike": "{name} och liknande artister",
+  "homeMixRadio": "Liknande artister, nonstop",
+  "artistDiscoverSimilar": "Upptäck liknande artister",
+  "similarNotInLibrary": "Inte i ditt bibliotek"
 }

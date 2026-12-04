@@ -3,6 +3,18 @@
 Build numbers are the `appBuild` in `lib/version.dart` (the Android `versionCode`). Builds are
 published to the extras server and installed by the in-app updater; see [docs/updates.md](docs/updates.md).
 
+## Build 37
+- "If you like X" and "X radio": every day the extras server picks three artists you play a lot and builds two
+  playlists for each from similar artists in your library (Deezer's related artists, their related artists and
+  AudioMuse's sound-alike artists, combined). They get their own covers, show up on Home ("If you like…"), in
+  Made for you, in the car, and keep your edits while the artist stays the same.
+- Home: "Because you listen to X" rows with similar artists, the ones in your library first, then a few to discover
+  (they open the catalog page, where you can ask for a download; nothing downloads on its own).
+- Artist page: "Fans also like" uses the same similar artists (library first) and adds "Discover similar artists".
+  Album page: "Fans also like" for the album's artist.
+- Voice: "artists like X", "if you like X", "artistas parecidos com X", "se você gosta de X" and "something like X"
+  play X's radio from the extras server when there is one.
+
 ## Build 36
 - Downloads to the device no longer get stuck: they had no timeouts (a stalled connection held
   the queue forever), and downloads left from last time did not resume when the app opened.

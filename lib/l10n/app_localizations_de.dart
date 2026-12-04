@@ -2402,4 +2402,24 @@ class L10nDe extends L10n {
   @override
   String get settingsDownloadWifiOnlySubtitle =>
       'Downloads zum Offline-Hören warten auf ein WLAN';
+
+  @override
+  String get homeBecauseTitle => 'Wenn du … magst';
+
+  @override
+  String get homeBecauseOverline => 'Weil du hörst';
+
+  @override
+  String homeMixLike(String name) {
+    return '$name und ähnliche Künstler';
+  }
+
+  @override
+  String get homeMixRadio => 'Ähnliche Künstler, nonstop';
+
+  @override
+  String get artistDiscoverSimilar => 'Ähnliche Künstler entdecken';
+
+  @override
+  String get similarNotInLibrary => 'Nicht in deiner Bibliothek';
 }

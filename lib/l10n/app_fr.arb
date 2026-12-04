@@ -637,5 +637,11 @@
   "dlCancel": "Annuler",
   "dlRetry": "Réessayer",
   "settingsDownloadWifiOnly": "Télécharger uniquement en Wi-Fi",
-  "settingsDownloadWifiOnlySubtitle": "Les téléchargements hors ligne attendent un réseau Wi-Fi"
+  "settingsDownloadWifiOnlySubtitle": "Les téléchargements hors ligne attendent un réseau Wi-Fi",
+  "homeBecauseTitle": "Si vous aimez…",
+  "homeBecauseOverline": "Parce que vous écoutez",
+  "homeMixLike": "{name} et artistes similaires",
+  "homeMixRadio": "Artistes similaires, sans arrêt",
+  "artistDiscoverSimilar": "Découvrir des artistes similaires",
+  "similarNotInLibrary": "Absent de votre bibliothèque"
 }

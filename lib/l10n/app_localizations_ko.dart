@@ -2352,4 +2352,24 @@ class L10nKo extends L10n {
 
   @override
   String get settingsDownloadWifiOnlySubtitle => '오프라인 재생용 다운로드는 Wi-Fi를 기다립니다';
+
+  @override
+  String get homeBecauseTitle => '이런 아티스트를 좋아한다면…';
+
+  @override
+  String get homeBecauseOverline => '자주 듣는 아티스트';
+
+  @override
+  String homeMixLike(String name) {
+    return '$name 및 비슷한 아티스트';
+  }
+
+  @override
+  String get homeMixRadio => '비슷한 아티스트를 논스톱으로';
+
+  @override
+  String get artistDiscoverSimilar => '비슷한 아티스트 발견하기';
+
+  @override
+  String get similarNotInLibrary => '보관함에 없음';
 }

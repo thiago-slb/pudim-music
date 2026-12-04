@@ -2382,4 +2382,24 @@ class L10nTr extends L10n {
   @override
   String get settingsDownloadWifiOnlySubtitle =>
       'Çevrimdışı dinleme indirmeleri Wi-Fi bekler';
+
+  @override
+  String get homeBecauseTitle => 'Şunu seviyorsan…';
+
+  @override
+  String get homeBecauseOverline => 'Dinlediğin için';
+
+  @override
+  String homeMixLike(String name) {
+    return '$name ve benzer sanatçılar';
+  }
+
+  @override
+  String get homeMixRadio => 'Benzer sanatçılar, durmadan';
+
+  @override
+  String get artistDiscoverSimilar => 'Benzer sanatçıları keşfet';
+
+  @override
+  String get similarNotInLibrary => 'Kitaplığında yok';
 }
