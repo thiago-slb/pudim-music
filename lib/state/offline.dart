@@ -3,10 +3,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../api/jellyfin.dart';
 import '../api/models.dart';
+import '../api/response_cache.dart';
 import 'session.dart';
 import 'notify.dart';
 import '../l10n/l10n.dart';
@@ -88,12 +91,52 @@ class OfflineNotifier extends Notifier<OfflineState> {
   bool _working = false;
   int _batchDone =
       0; // downloaded in this batch (for the "3 of 20" notification)
-  final _dio = Dio();
+  /// Without timeouts a connection that stalls (network change, Doze, the LAN address while on
+  /// mobile data) waited forever and held the whole queue.
+  final _dio = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 15),
+      receiveTimeout: const Duration(seconds: 60),
+    ),
+  );
+
+  /// Next try after a failure (only one at a time).
+  Timer? _retry;
+
+  /// Failures per track: one that keeps failing on the server goes to the end of the line and,
+  /// after [_maxTries], is skipped so it does not hold the others.
+  final _tries = <String, int>{};
+  static const _maxTries = 5;
 
   @override
   OfflineState build() {
+    // Back to the app: resume right away instead of waiting for the next try.
+    final life = AppLifecycleListener(
+      onResume: () {
+        if (_queue.isNotEmpty) _pump();
+      },
+    );
+    ref.onDispose(() {
+      life.dispose();
+      _retry?.cancel();
+    });
     _init();
     return const OfflineState();
+  }
+
+  /// Jellyfin client, waiting for the session when the app is still starting (downloads left from
+  /// last time resume at launch, before the sign-in loads). Null = signed out.
+  Future<Jellyfin?> _api() async {
+    try {
+      return (await ref.read(sessionProvider.future))?.api;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  void _retryIn(Duration d) {
+    _retry?.cancel();
+    _retry = Timer(d, _pump);
   }
 
   Future<Directory> _folder() async {
@@ -194,7 +237,9 @@ class OfflineNotifier extends Notifier<OfflineState> {
         id: OfflineCollection(id, name, head, [for (final t in ok) t.id]),
       },
     );
-    if (head != null) unawaited(_fetchCover(head.imageItemId));
+    if (head != null) {
+      unawaited(_fetchCover(ref.read(apiProvider), head.imageItemId));
+    }
     _enqueue(ok);
     await _saveIndex();
   }
@@ -275,28 +320,53 @@ class OfflineNotifier extends Notifier<OfflineState> {
   Future<void> _pump() async {
     if (_working) return;
     _working = true;
+    _retry?.cancel();
     try {
       await _folder();
+      final api = await _api();
+      if (api == null) {
+        // Signed out or the session did not load: try again later, keeping the queue.
+        _retryIn(const Duration(minutes: 1));
+        return;
+      }
       while (_queue.isNotEmpty) {
         final t = _queue.first;
         _notifyProgress();
-        final ok = await _download(t);
+        final r = await _download(api, t);
         _queue.remove(t);
-        if (ok) _batchDone++;
-        final pending = {...state.pending}..remove(t.id);
-        state = state.copyWith(
-          pending: pending,
-          tracks: ok ? {...state.tracks, t.id: t} : state.tracks,
-        );
-        if (!ok) {
-          // No network: stop and retry shortly, without losing the queue.
-          _queue.add(t);
-          state = state.copyWith(pending: {...state.pending, t.id: 0});
+        if (r == DownloadResult.ok) {
+          _batchDone++;
+          _tries.remove(t.id);
+          state = state.copyWith(
+            pending: {...state.pending}..remove(t.id),
+            tracks: {...state.tracks, t.id: t},
+          );
           await _saveIndex();
-          Timer(const Duration(seconds: 30), _pump);
-          return;
+          continue;
         }
+        final n = (_tries[t.id] ?? 0) + 1;
+        _tries[t.id] = n;
+        if (r == DownloadResult.gone || n >= _maxTries) {
+          // Not on the server any more, or keeps failing: skip it so the rest goes on.
+          _tries.remove(t.id);
+          state = state.copyWith(pending: {...state.pending}..remove(t.id));
+          await _saveIndex();
+          continue;
+        }
+        // Back of the line (keeps its place in the index), then decide whether to wait.
+        _queue.add(t);
+        state = state.copyWith(pending: {...state.pending, t.id: 0});
         await _saveIndex();
+        if (r == DownloadResult.serverError && _queue.length > 1) continue;
+        // No network or no access: look for the other address (home Wi-Fi vs. outside) and wait.
+        final probe = ResponseCache.instance?.probe;
+        if (probe != null) {
+          try {
+            await probe();
+          } catch (_) {}
+        }
+        _retryIn(Duration(seconds: r == DownloadResult.denied ? 120 : 30));
+        return;
       }
       if (_batchDone > 0) {
         await Notify.cancel(Notify.offlineId);
@@ -307,6 +377,8 @@ class OfflineNotifier extends Notifier<OfflineState> {
         );
       }
       _batchDone = 0;
+    } catch (_) {
+      _retryIn(const Duration(seconds: 30));
     } finally {
       _working = false;
     }
@@ -324,8 +396,7 @@ class OfflineNotifier extends Notifier<OfflineState> {
     );
   }
 
-  Future<bool> _download(Item t) async {
-    final api = ref.read(apiProvider);
+  Future<DownloadResult> _download(Jellyfin api, Item t) async {
     final tmp = '${_audio(t.id)}.part';
     try {
       await _dio.download(
@@ -340,19 +411,31 @@ class OfflineNotifier extends Notifier<OfflineState> {
         },
       );
       await File(tmp).rename(_audio(t.id));
-      await _fetchCover(t.imageItemId);
-      return true;
-    } catch (_) {
+      await _fetchCover(api, t.imageItemId);
+      return DownloadResult.ok;
+    } catch (e) {
       try {
         await File(tmp).delete();
       } catch (_) {}
-      return false;
+      return resultOf(e);
     }
   }
 
-  Future<void> _fetchCover(String? imageId) async {
+  /// What a failed download means for the queue.
+  static DownloadResult resultOf(Object e) {
+    if (e is DioException) {
+      final code = e.response?.statusCode;
+      if (code == 404 || code == 400 || code == 410) return DownloadResult.gone;
+      if (code == 401 || code == 403) return DownloadResult.denied;
+      if (code != null && code >= 500) return DownloadResult.serverError;
+    }
+    if (e is FileSystemException) return DownloadResult.serverError;
+    return DownloadResult.network;
+  }
+
+  Future<void> _fetchCover(Jellyfin api, String? imageId) async {
     if (imageId == null || state.covers.contains(imageId)) return;
-    final url = ref.read(apiProvider).imageUrl(imageId, size: 600);
+    final url = api.imageUrl(imageId, size: 600);
     if (url == null) return;
     try {
       await _folder();
@@ -388,3 +471,6 @@ class OfflineNotifier extends Notifier<OfflineState> {
 final offlineProvider = NotifierProvider<OfflineNotifier, OfflineState>(
   OfflineNotifier.new,
 );
+
+/// Outcome of one download: what the queue does next.
+enum DownloadResult { ok, network, denied, serverError, gone }
