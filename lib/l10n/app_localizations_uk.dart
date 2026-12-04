@@ -2419,6 +2419,138 @@ class L10nUk extends L10n {
       'Завантаження для офлайн-прослуховування чекають на Wi-Fi';
 
   @override
+  String get storageTitle => 'Сховище';
+
+  @override
+  String get storageSettingsSubtitle =>
+      'Місце для завантажень, якість завантаження і кеш';
+
+  @override
+  String get storageDownloadsTitle => 'Завантажена музика';
+
+  @override
+  String get storageFree => 'Вільно на пристрої';
+
+  @override
+  String get storageLowSpace =>
+      'Мало місця: завантаження зупиняються, коли вільно менше 300 МБ';
+
+  @override
+  String get storageImageCache => 'Кеш зображень';
+
+  @override
+  String get storageImageCacheSubtitle =>
+      'Збережені обкладинки, щоб сторінки відкривалися швидше';
+
+  @override
+  String get storagePageCache => 'Кеш сторінок';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      'Дані, щоб відкривати застосунок без інтернету; ваші завантаження не зачіпаються';
+
+  @override
+  String get storageClear => 'Очистити';
+
+  @override
+  String get storageCleared => 'Кеш очищено';
+
+  @override
+  String get storageQuality => 'Якість завантаження';
+
+  @override
+  String get storageQualityOriginalHint =>
+      'Оригінальний файл із сервера: найбільший (FLAC займає 300–600 МБ на годину)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'З перетворенням в AAC: приблизно $size на годину музики';
+  }
+
+  @override
+  String get storageQualityChanged => 'Діє для нових завантажень';
+
+  @override
+  String get storageRedownloadTitle => 'Завантажити знову в новій якості';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count треку завантажено в іншій якості',
+      many: '$count треків завантажено в іншій якості',
+      few: '$count треки завантажено в іншій якості',
+      one: '$count трек завантажено в іншій якості',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => 'Завантажити знову';
+
+  @override
+  String get storageRedownloadStarted =>
+      'Завантажуємо знову; тим часом треки й далі грають офлайн';
+
+  @override
+  String get storageNoDownloads =>
+      'Ще нічого не завантажено. Торкніться стрілки біля альбому чи плейлиста, щоб слухати офлайн.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return 'Видалити «$name» з пристрою?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return 'Звільнить $size. Треки, що є також в іншому завантаженні, залишаться на пристрої.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '«$name» видалено з пристрою';
+  }
+
+  @override
+  String get storageUndo => 'Скасувати';
+
+  @override
+  String get storageRemoveAll => 'Видалити всі завантаження';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Видалить $count треку ($size) з цього пристрою. Це не можна скасувати: щоб знову слухати офлайн, їх доведеться завантажити ще раз.',
+      many:
+          'Видалить $count треків ($size) з цього пристрою. Це не можна скасувати: щоб знову слухати офлайн, їх доведеться завантажити ще раз.',
+      few:
+          'Видалить $count треки ($size) з цього пристрою. Це не можна скасувати: щоб знову слухати офлайн, їх доведеться завантажити ще раз.',
+      one:
+          'Видалить $count трек ($size) з цього пристрою. Це не можна скасувати: щоб знову слухати офлайн, його доведеться завантажити ще раз.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => 'Видалити все';
+
+  @override
+  String get storageRemovedAll => 'Усі завантаження видалено';
+
+  @override
+  String get storageSizeUnits => 'Б,КБ,МБ,ГБ,ТБ';
+
+  @override
+  String get storageCalculating => 'Підрахунок…';
+
+  @override
+  String get storageCacheTitle => 'Кеш';
+
+  @override
   String get homeBecauseTitle => 'Якщо вам подобається…';
 
   @override

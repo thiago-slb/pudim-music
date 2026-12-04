@@ -2327,6 +2327,124 @@ class L10nZh extends L10n {
   String get settingsDownloadWifiOnlySubtitle => '离线收听的下载会等待 Wi-Fi 网络';
 
   @override
+  String get storageTitle => '存储空间';
+
+  @override
+  String get storageSettingsSubtitle => '下载占用、下载音质和缓存';
+
+  @override
+  String get storageDownloadsTitle => '已下载的音乐';
+
+  @override
+  String get storageFree => '设备可用空间';
+
+  @override
+  String get storageLowSpace => '存储空间不足：可用空间低于 300 MB 时下载会暂停';
+
+  @override
+  String get storageImageCache => '图片缓存';
+
+  @override
+  String get storageImageCacheSubtitle => '保存的封面，让页面打开更快';
+
+  @override
+  String get storagePageCache => '页面缓存';
+
+  @override
+  String get storagePageCacheSubtitle => '用于在没有网络时打开应用的数据；不会影响你的下载';
+
+  @override
+  String get storageClear => '清除';
+
+  @override
+  String get storageCleared => '缓存已清除';
+
+  @override
+  String get storageQuality => '下载音质';
+
+  @override
+  String get storageQualityOriginalHint =>
+      '服务器上的原始文件：体积最大（FLAC 每小时约 300–600 MB）';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return '转换为 AAC：每小时音乐约 $size';
+  }
+
+  @override
+  String get storageQualityChanged => '仅对之后的下载生效';
+
+  @override
+  String get storageRedownloadTitle => '以新音质重新下载';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 首歌曲以其他音质下载',
+      one: '有 1 首歌曲以其他音质下载',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => '重新下载';
+
+  @override
+  String get storageRedownloadStarted => '正在重新下载；在此期间歌曲仍可离线播放';
+
+  @override
+  String get storageNoDownloads => '还没有下载任何内容。点按专辑或歌单上的箭头即可离线收听。';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return '要从设备中移除“$name”吗？';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return '将释放 $size。同时属于其他下载的歌曲会保留在设备上。';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '已从设备中移除“$name”';
+  }
+
+  @override
+  String get storageUndo => '撤销';
+
+  @override
+  String get storageRemoveAll => '移除所有下载';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '将从此设备删除 $count 首歌曲（$size）。此操作无法撤销：如需再次离线收听，需要重新下载。',
+      one: '将从此设备删除 1 首歌曲（$size）。此操作无法撤销：如需再次离线收听，需要重新下载。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => '全部移除';
+
+  @override
+  String get storageRemovedAll => '已移除所有下载';
+
+  @override
+  String get storageSizeUnits => 'B,KB,MB,GB,TB';
+
+  @override
+  String get storageCalculating => '正在计算…';
+
+  @override
+  String get storageCacheTitle => '缓存';
+
+  @override
   String get homeBecauseTitle => '如果你喜欢…';
 
   @override

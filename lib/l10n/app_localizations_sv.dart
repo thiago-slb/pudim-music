@@ -2392,6 +2392,132 @@ class L10nSv extends L10n {
       'Nedladdningar för offlinelyssning väntar på wifi';
 
   @override
+  String get storageTitle => 'Lagring';
+
+  @override
+  String get storageSettingsSubtitle =>
+      'Utrymme för nedladdningar, nedladdningskvalitet och cache';
+
+  @override
+  String get storageDownloadsTitle => 'Nedladdad musik';
+
+  @override
+  String get storageFree => 'Ledigt på enheten';
+
+  @override
+  String get storageLowSpace =>
+      'Lite lagring kvar: nedladdningar pausas under 300 MB ledigt';
+
+  @override
+  String get storageImageCache => 'Bildcache';
+
+  @override
+  String get storageImageCacheSubtitle =>
+      'Sparade omslag så att sidor öppnas snabbare';
+
+  @override
+  String get storagePageCache => 'Sidcache';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      'Data för att öppna appen utan internet; dina nedladdningar påverkas inte';
+
+  @override
+  String get storageClear => 'Rensa';
+
+  @override
+  String get storageCleared => 'Cachen rensad';
+
+  @override
+  String get storageQuality => 'Nedladdningskvalitet';
+
+  @override
+  String get storageQualityOriginalHint =>
+      'Serverns originalfil: den största (FLAC tar 300–600 MB per timme)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'Konverteras till AAC: ungefär $size per timme musik';
+  }
+
+  @override
+  String get storageQualityChanged => 'Gäller nya nedladdningar';
+
+  @override
+  String get storageRedownloadTitle => 'Ladda ner igen i den nya kvaliteten';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count låtar laddades ner i en annan kvalitet',
+      one: '1 låt laddades ner i en annan kvalitet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => 'Ladda ner igen';
+
+  @override
+  String get storageRedownloadStarted =>
+      'Laddar ner igen; under tiden spelas låtarna fortfarande offline';
+
+  @override
+  String get storageNoDownloads =>
+      'Inget nedladdat än. Tryck på pilen vid ett album eller en spellista för att lyssna offline.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return 'Ta bort ”$name” från enheten?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return 'Frigör $size. Låtar som också finns i en annan nedladdning blir kvar på enheten.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '”$name” borttagen från enheten';
+  }
+
+  @override
+  String get storageUndo => 'Ångra';
+
+  @override
+  String get storageRemoveAll => 'Ta bort alla nedladdningar';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Raderar $count låtar ($size) från den här enheten. Det går inte att ångra: för att lyssna offline igen måste du ladda ner dem på nytt.',
+      one:
+          'Raderar 1 låt ($size) från den här enheten. Det går inte att ångra: för att lyssna offline igen måste du ladda ner den på nytt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => 'Ta bort allt';
+
+  @override
+  String get storageRemovedAll => 'Alla nedladdningar har tagits bort';
+
+  @override
+  String get storageSizeUnits => 'B,kB,MB,GB,TB';
+
+  @override
+  String get storageCalculating => 'Beräknar…';
+
+  @override
+  String get storageCacheTitle => 'Cache';
+
+  @override
   String get homeBecauseTitle => 'Om du gillar…';
 
   @override

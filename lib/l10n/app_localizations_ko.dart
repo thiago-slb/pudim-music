@@ -2354,6 +2354,127 @@ class L10nKo extends L10n {
   String get settingsDownloadWifiOnlySubtitle => '오프라인 재생용 다운로드는 Wi-Fi를 기다립니다';
 
   @override
+  String get storageTitle => '저장공간';
+
+  @override
+  String get storageSettingsSubtitle => '다운로드 용량, 다운로드 음질, 캐시';
+
+  @override
+  String get storageDownloadsTitle => '다운로드한 음악';
+
+  @override
+  String get storageFree => '기기의 남은 공간';
+
+  @override
+  String get storageLowSpace => '저장공간 부족: 남은 공간이 300MB 미만이면 다운로드가 일시 중지됩니다';
+
+  @override
+  String get storageImageCache => '이미지 캐시';
+
+  @override
+  String get storageImageCacheSubtitle => '페이지를 더 빨리 열기 위해 저장한 커버';
+
+  @override
+  String get storagePageCache => '페이지 캐시';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      '인터넷 없이 앱을 열기 위한 데이터이며, 다운로드에는 영향이 없습니다';
+
+  @override
+  String get storageClear => '지우기';
+
+  @override
+  String get storageCleared => '캐시를 지웠습니다';
+
+  @override
+  String get storageQuality => '다운로드 음질';
+
+  @override
+  String get storageQualityOriginalHint =>
+      '서버의 원본 파일: 가장 큽니다(FLAC은 시간당 300~600MB)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'AAC로 변환: 음악 1시간에 약 $size';
+  }
+
+  @override
+  String get storageQualityChanged => '새 다운로드부터 적용됩니다';
+
+  @override
+  String get storageRedownloadTitle => '새 음질로 다시 다운로드';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count곡이 다른 음질로 다운로드되어 있습니다',
+      one: '1곡이 다른 음질로 다운로드되어 있습니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => '다시 다운로드';
+
+  @override
+  String get storageRedownloadStarted => '다시 다운로드하는 중입니다. 그동안에도 오프라인으로 재생됩니다';
+
+  @override
+  String get storageNoDownloads =>
+      '아직 다운로드한 항목이 없습니다. 앨범이나 플레이리스트의 화살표를 누르면 오프라인으로 들을 수 있어요.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return '\'$name\'을(를) 기기에서 삭제할까요?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return '$size가 확보됩니다. 다른 다운로드에도 있는 곡은 기기에 남습니다.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '\'$name\'을(를) 기기에서 삭제했습니다';
+  }
+
+  @override
+  String get storageUndo => '실행 취소';
+
+  @override
+  String get storageRemoveAll => '모든 다운로드 삭제';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '이 기기에서 $count곡($size)을 삭제합니다. 되돌릴 수 없으며, 다시 오프라인으로 들으려면 새로 다운로드해야 합니다.',
+      one: '이 기기에서 1곡($size)을 삭제합니다. 되돌릴 수 없으며, 다시 오프라인으로 들으려면 새로 다운로드해야 합니다.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => '모두 삭제';
+
+  @override
+  String get storageRemovedAll => '모든 다운로드를 삭제했습니다';
+
+  @override
+  String get storageSizeUnits => 'B,KB,MB,GB,TB';
+
+  @override
+  String get storageCalculating => '계산 중…';
+
+  @override
+  String get storageCacheTitle => '캐시';
+
+  @override
   String get homeBecauseTitle => '이런 아티스트를 좋아한다면…';
 
   @override

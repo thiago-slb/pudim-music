@@ -2425,6 +2425,138 @@ class L10nPl extends L10n {
       'Pobieranie do słuchania offline czeka na sieć Wi-Fi';
 
   @override
+  String get storageTitle => 'Pamięć';
+
+  @override
+  String get storageSettingsSubtitle =>
+      'Miejsce na pobrane, jakość pobierania i pamięć podręczna';
+
+  @override
+  String get storageDownloadsTitle => 'Pobrana muzyka';
+
+  @override
+  String get storageFree => 'Wolne na urządzeniu';
+
+  @override
+  String get storageLowSpace =>
+      'Mało miejsca: pobieranie wstrzymuje się poniżej 300 MB wolnego miejsca';
+
+  @override
+  String get storageImageCache => 'Pamięć podręczna obrazów';
+
+  @override
+  String get storageImageCacheSubtitle =>
+      'Zapisane okładki, żeby strony otwierały się szybciej';
+
+  @override
+  String get storagePageCache => 'Pamięć podręczna stron';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      'Dane do otwierania aplikacji bez internetu; pobrane utwory zostają';
+
+  @override
+  String get storageClear => 'Wyczyść';
+
+  @override
+  String get storageCleared => 'Wyczyszczono pamięć podręczną';
+
+  @override
+  String get storageQuality => 'Jakość pobierania';
+
+  @override
+  String get storageQualityOriginalHint =>
+      'Oryginalny plik z serwera: największy (FLAC zajmuje 300–600 MB na godzinę)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'Konwersja do AAC: około $size na godzinę muzyki';
+  }
+
+  @override
+  String get storageQualityChanged => 'Dotyczy nowych pobrań';
+
+  @override
+  String get storageRedownloadTitle => 'Pobierz ponownie w nowej jakości';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count utworu pobrano w innej jakości',
+      many: '$count utworów pobrano w innej jakości',
+      few: '$count utwory pobrano w innej jakości',
+      one: '1 utwór pobrano w innej jakości',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => 'Pobierz ponownie';
+
+  @override
+  String get storageRedownloadStarted =>
+      'Pobieranie ponowne; w tym czasie utwory nadal grają offline';
+
+  @override
+  String get storageNoDownloads =>
+      'Nic jeszcze nie pobrano. Stuknij strzałkę przy albumie lub playliście, żeby słuchać offline.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return 'Usunąć „$name” z urządzenia?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return 'Zwalnia $size. Utwory, które są też w innym pobraniu, zostają na urządzeniu.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return 'Usunięto „$name” z urządzenia';
+  }
+
+  @override
+  String get storageUndo => 'Cofnij';
+
+  @override
+  String get storageRemoveAll => 'Usuń wszystkie pobrane';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Usuwa $count utworu ($size) z tego urządzenia. Tego nie da się cofnąć: aby znów słuchać offline, trzeba będzie pobrać je ponownie.',
+      many:
+          'Usuwa $count utworów ($size) z tego urządzenia. Tego nie da się cofnąć: aby znów słuchać offline, trzeba będzie pobrać je ponownie.',
+      few:
+          'Usuwa $count utwory ($size) z tego urządzenia. Tego nie da się cofnąć: aby znów słuchać offline, trzeba będzie pobrać je ponownie.',
+      one:
+          'Usuwa 1 utwór ($size) z tego urządzenia. Tego nie da się cofnąć: aby znów słuchać offline, trzeba będzie pobrać go ponownie.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => 'Usuń wszystko';
+
+  @override
+  String get storageRemovedAll => 'Usunięto wszystkie pobrane';
+
+  @override
+  String get storageSizeUnits => 'B,KB,MB,GB,TB';
+
+  @override
+  String get storageCalculating => 'Obliczanie…';
+
+  @override
+  String get storageCacheTitle => 'Pamięć podręczna';
+
+  @override
   String get homeBecauseTitle => 'Jeśli lubisz…';
 
   @override

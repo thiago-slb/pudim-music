@@ -2403,6 +2403,133 @@ class L10nFr extends L10n {
       'Les téléchargements hors ligne attendent un réseau Wi-Fi';
 
   @override
+  String get storageTitle => 'Stockage';
+
+  @override
+  String get storageSettingsSubtitle =>
+      'Espace des téléchargements, qualité de téléchargement et cache';
+
+  @override
+  String get storageDownloadsTitle => 'Musique téléchargée';
+
+  @override
+  String get storageFree => 'Libre sur l’appareil';
+
+  @override
+  String get storageLowSpace =>
+      'Espace faible : les téléchargements s’arrêtent sous 300 Mo libres';
+
+  @override
+  String get storageImageCache => 'Cache des images';
+
+  @override
+  String get storageImageCacheSubtitle =>
+      'Pochettes gardées pour ouvrir les pages plus vite';
+
+  @override
+  String get storagePageCache => 'Cache des pages';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      'Données pour ouvrir l’app sans internet ; vos téléchargements ne sont pas touchés';
+
+  @override
+  String get storageClear => 'Vider';
+
+  @override
+  String get storageCleared => 'Cache vidé';
+
+  @override
+  String get storageQuality => 'Qualité de téléchargement';
+
+  @override
+  String get storageQualityOriginalHint =>
+      'Le fichier original du serveur : le plus lourd (le FLAC peut atteindre 300–600 Mo par heure)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'Converti en AAC : environ $size par heure de musique';
+  }
+
+  @override
+  String get storageQualityChanged =>
+      'S’applique aux prochains téléchargements';
+
+  @override
+  String get storageRedownloadTitle => 'Retélécharger dans la nouvelle qualité';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres ont été téléchargés dans une autre qualité',
+      one: '1 titre a été téléchargé dans une autre qualité',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => 'Retélécharger';
+
+  @override
+  String get storageRedownloadStarted =>
+      'Nouveau téléchargement en cours ; en attendant, les titres restent écoutables hors ligne';
+
+  @override
+  String get storageNoDownloads =>
+      'Rien de téléchargé pour l’instant. Touchez la flèche d’un album ou d’une playlist pour écouter hors ligne.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return 'Retirer « $name » de l’appareil ?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return 'Libère $size. Les titres présents dans un autre téléchargement restent sur l’appareil.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '« $name » retiré de l’appareil';
+  }
+
+  @override
+  String get storageUndo => 'Annuler';
+
+  @override
+  String get storageRemoveAll => 'Retirer tous les téléchargements';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Supprime $count titres ($size) de cet appareil. Impossible d’annuler : pour réécouter hors ligne, il faudra les retélécharger.',
+      one:
+          'Supprime 1 titre ($size) de cet appareil. Impossible d’annuler : pour réécouter hors ligne, il faudra le retélécharger.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => 'Tout retirer';
+
+  @override
+  String get storageRemovedAll => 'Tous les téléchargements ont été retirés';
+
+  @override
+  String get storageSizeUnits => 'o,Ko,Mo,Go,To';
+
+  @override
+  String get storageCalculating => 'Calcul…';
+
+  @override
+  String get storageCacheTitle => 'Cache';
+
+  @override
   String get homeBecauseTitle => 'Si vous aimez…';
 
   @override

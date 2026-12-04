@@ -37,8 +37,12 @@ import java.util.concurrent.TimeUnit
  * dataSync foreground service with a progress notification.
  *
  * Dart (lib/state/offline.dart) owns the library index. It writes the queue to
- * `<dir>/queue.json` and calls [start]; the worker downloads `<id>.audio` and `<cover>.jpg` into
+ * `<dir>/queue.json` and calls [start]; the worker downloads each track and `<cover>.jpg` into
  * the same folder, writes `dl_progress.json` and `dl_skipped.json`, and Dart picks the files up.
+ *
+ * Track files are named like lib/state/download_quality.dart: `<id>.<ext>` for the original,
+ * `<id>.q<kbps>.<ext>` for a converted quality, the extension taken from the Content-Type
+ * (older downloads are `<id>.audio`). Each queue entry carries the server path to fetch (`p`).
  */
 object Downloads {
     const val WORK = "pudim-downloads"
@@ -120,6 +124,42 @@ object Downloads {
         NotificationManagerCompat.from(c).apply {
             cancel(ID_PROGRESS); cancel(ID_WAITING); cancel(ID_ERROR)
         }
+    }
+
+    private val AUDIO_EXTS = setOf("audio", "mp3", "aac", "m4a", "flac", "ogg", "opus", "webm", "wav")
+    private val QUALITY_TAG = Regex("^(.+)\\.q(\\d+)$")
+
+    /** Track id and quality of a finished track file; null for covers, `.part`, the index… */
+    fun parseAudio(name: String): Pair<String, Int>? {
+        val dot = name.lastIndexOf('.')
+        if (dot <= 0 || name.substring(dot + 1).lowercase() !in AUDIO_EXTS) return null
+        val base = name.substring(0, dot)
+        QUALITY_TAG.matchEntire(base)?.let { return it.groupValues[1] to it.groupValues[2].toInt() }
+        if (base.contains('.')) return null
+        return base to 0
+    }
+
+    /** Same table as extForMime in download_quality.dart. */
+    fun extForMime(contentType: String?): String =
+        when ((contentType ?: "").substringBefore(';').trim().lowercase()) {
+            "audio/mpeg", "audio/mp3", "audio/mpeg3" -> "mp3"
+            "audio/aac", "audio/aacp", "audio/x-aac" -> "aac"
+            "audio/mp4", "audio/x-m4a", "audio/m4a", "audio/m4b" -> "m4a"
+            "audio/flac", "audio/x-flac" -> "flac"
+            "audio/ogg", "application/ogg", "audio/vorbis" -> "ogg"
+            "audio/opus" -> "opus"
+            "audio/webm" -> "webm"
+            "audio/wav", "audio/x-wav", "audio/wave", "audio/vnd.wave" -> "wav"
+            else -> "audio"
+        }
+
+    /** Finished track files in the folder: id -> (quality, file name). */
+    fun audioFiles(dir: File): Map<String, List<Pair<Int, String>>> {
+        val out = HashMap<String, MutableList<Pair<Int, String>>>()
+        dir.list()?.forEach { n ->
+            parseAudio(n)?.let { (id, q) -> out.getOrPut(id) { mutableListOf() }.add(q to n) }
+        }
+        return out
     }
 
     fun dir(c: Context): File? =
@@ -273,9 +313,41 @@ class DownloadActionReceiver : BroadcastReceiver() {
 }
 
 class DownloadWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
-    private enum class R { OK, NETWORK, DENIED, SERVER, GONE, STOPPED }
+    private enum class R { OK, NETWORK, DENIED, SERVER, GONE, STOPPED, REMOVED }
 
-    private data class Track(val id: String, val name: String, val img: String?)
+    /**
+     * [q] quality (0 = original), [path] server path to fetch, [secs] duration (estimates the
+     * progress of converted files, sent without a length), [redo] replaces a copy on the device.
+     */
+    private data class Track(
+        val id: String,
+        val name: String,
+        val img: String?,
+        val q: Int = 0,
+        val path: String = "",
+        val secs: Long = 0,
+        val redo: Boolean = false,
+    )
+
+    /** Done when a copy is on the device (for a re-download: one in the requested quality). */
+    private fun isDone(t: Track, files: List<Pair<Int, String>>?): Boolean {
+        if (files.isNullOrEmpty()) return false
+        return if (t.redo) files.any { it.first == t.q } else true
+    }
+
+    private var queueStamp = -1L
+    private var queueIds: Set<String> = emptySet()
+
+    /** Whether [id] is still in queue.json (the user may remove it while it downloads). */
+    private fun stillQueued(dir: File, id: String): Boolean {
+        val f = File(dir, "queue.json")
+        val stamp = if (f.exists()) f.lastModified() else 0L
+        if (stamp != queueStamp) {
+            queueStamp = stamp
+            queueIds = readQueue(dir).map { it.id }.toSet()
+        }
+        return id in queueIds
+    }
 
     private val c get() = applicationContext
 
@@ -298,8 +370,9 @@ class DownloadWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
         var base: String? = null
         var done = 0
         while (!isStopped) {
+            val disk = Downloads.audioFiles(dir)
             val todo = readQueue(dir).filter {
-                it.id !in skipped && !File(dir, "${it.id}.audio").exists()
+                it.id !in skipped && !isDone(it, disk[it.id])
             }.sortedBy { tries[it.id] ?: 0 }
             if (todo.isEmpty()) break
             if (dir.usableSpace < Downloads.MIN_FREE) {
@@ -355,6 +428,8 @@ class DownloadWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
                     return@withContext Result.retry()
                 }
                 R.STOPPED -> break
+                // Taken off the device while downloading: nothing is kept, on to the next.
+                R.REMOVED -> {}
             }
             saveTries(dir, tries)
             saveSkipped(dir, skipped)
@@ -369,7 +444,15 @@ class DownloadWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
         val a = JSONArray(File(dir, "queue.json").readText())
         (0 until a.length()).map {
             val o = a.getJSONObject(it)
-            Track(o.getString("id"), o.optString("n", ""), o.optString("img", "").ifEmpty { null })
+            Track(
+                o.getString("id"),
+                o.optString("n", ""),
+                o.optString("img", "").ifEmpty { null },
+                o.optInt("q", 0),
+                o.optString("p", ""),
+                o.optLong("d", 0),
+                o.optBoolean("re", false),
+            )
         }
     } catch (_: Exception) {
         emptyList()
@@ -413,11 +496,13 @@ class DownloadWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
     }
 
     private fun download(base: String, token: String, t: Track, dir: File, progress: (Double) -> Unit): R {
-        val tmp = File(dir, "${t.id}.audio.part")
+        val tmp = File(dir, "${t.id}.part")
         var conn: HttpURLConnection? = null
         try {
             val dev = Downloads.prefs(c).getString("deviceId", "") ?: ""
-            conn = URL("$base/Audio/${t.id}/stream?static=true&deviceId=$dev").openConnection() as HttpURLConnection
+            val url = if (t.path.startsWith("/")) "$base${t.path}"
+            else "$base/Audio/${t.id}/stream?static=true&deviceId=$dev"
+            conn = URL(url).openConnection() as HttpURLConnection
             conn.setRequestProperty("Authorization", "MediaBrowser Token=\"$token\"")
             conn.connectTimeout = 15000
             conn.readTimeout = 60000
@@ -429,7 +514,10 @@ class DownloadWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
                 code !in 200..299 -> return R.SERVER
             }
             val total = conn.contentLengthLong
+            // Converted files come without a length: estimate it from the duration and bitrate.
+            val expected = if (total > 0) total else if (t.q > 0 && t.secs > 0) t.secs * t.q * 125 else -1L
             var got = 0L
+            var checked = System.currentTimeMillis()
             conn.inputStream.use { input ->
                 tmp.outputStream().use { out ->
                     val buf = ByteArray(64 * 1024)
@@ -439,12 +527,25 @@ class DownloadWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
                         if (n < 0) break
                         out.write(buf, 0, n)
                         got += n
-                        if (total > 0) progress(got.toDouble() / total)
+                        if (expected > 0) progress((got.toDouble() / expected).coerceAtMost(0.99))
+                        val now = System.currentTimeMillis()
+                        if (now - checked > 2000) {
+                            checked = now
+                            if (!stillQueued(dir, t.id)) return R.REMOVED
+                        }
                     }
                 }
             }
             if (total > 0 && got != total) return R.NETWORK
-            if (!tmp.renameTo(File(dir, "${t.id}.audio"))) return R.SERVER
+            // A conversion that ended early without an error: far shorter than the duration says.
+            if (total <= 0 && expected > 0 && got < expected / 3) return R.SERVER
+            if (!stillQueued(dir, t.id)) return R.REMOVED
+            val ext = Downloads.extForMime(conn.contentType)
+            val name = if (t.q > 0) "${t.id}.q${t.q}.$ext" else "${t.id}.$ext"
+            if (!tmp.renameTo(File(dir, name))) return R.SERVER
+            // Other copies of the track (old quality or format) give way to the new one, after it
+            // is in place so the track never goes missing for the player.
+            Downloads.audioFiles(dir)[t.id]?.forEach { (_, n) -> if (n != name) File(dir, n).delete() }
             return R.OK
         } catch (_: IOException) {
             return if (isStopped) R.STOPPED else R.NETWORK

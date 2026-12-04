@@ -2388,6 +2388,132 @@ class L10nPt extends L10n {
       'Downloads para ouvir sem internet esperam uma rede Wi-Fi';
 
   @override
+  String get storageTitle => 'Armazenamento';
+
+  @override
+  String get storageSettingsSubtitle =>
+      'Espaço dos downloads, qualidade do download e cache';
+
+  @override
+  String get storageDownloadsTitle => 'Músicas baixadas';
+
+  @override
+  String get storageFree => 'Livre no aparelho';
+
+  @override
+  String get storageLowSpace =>
+      'Pouco espaço livre: os downloads param com menos de 300 MB livres';
+
+  @override
+  String get storageImageCache => 'Cache de imagens';
+
+  @override
+  String get storageImageCacheSubtitle =>
+      'Capas guardadas para as páginas abrirem mais rápido';
+
+  @override
+  String get storagePageCache => 'Cache de páginas';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      'Dados para abrir o app sem internet; seus downloads não são afetados';
+
+  @override
+  String get storageClear => 'Limpar';
+
+  @override
+  String get storageCleared => 'Cache limpo';
+
+  @override
+  String get storageQuality => 'Qualidade do download';
+
+  @override
+  String get storageQualityOriginalHint =>
+      'Arquivo original do servidor: o maior (FLAC chega a 300–600 MB por hora)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'Convertido para AAC: cerca de $size por hora de música';
+  }
+
+  @override
+  String get storageQualityChanged => 'Vale para os próximos downloads';
+
+  @override
+  String get storageRedownloadTitle => 'Baixar de novo na nova qualidade';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count músicas foram baixadas em outra qualidade',
+      one: '1 música foi baixada em outra qualidade',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => 'Baixar de novo';
+
+  @override
+  String get storageRedownloadStarted =>
+      'Baixando de novo; enquanto isso as músicas continuam tocando sem internet';
+
+  @override
+  String get storageNoDownloads =>
+      'Nada baixado ainda. Toque na seta de um álbum ou playlist para ouvir sem internet.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return 'Remover “$name” do aparelho?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return 'Libera $size. Músicas que também estão em outro download continuam no aparelho.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '“$name” removido do aparelho';
+  }
+
+  @override
+  String get storageUndo => 'Desfazer';
+
+  @override
+  String get storageRemoveAll => 'Remover todos os downloads';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Apaga $count músicas ($size) deste aparelho. Isso não pode ser desfeito: para ouvir sem internet de novo, será preciso baixar outra vez.',
+      one:
+          'Apaga 1 música ($size) deste aparelho. Isso não pode ser desfeito: para ouvir sem internet de novo, será preciso baixar outra vez.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => 'Remover tudo';
+
+  @override
+  String get storageRemovedAll => 'Todos os downloads foram removidos';
+
+  @override
+  String get storageSizeUnits => 'B,KB,MB,GB,TB';
+
+  @override
+  String get storageCalculating => 'Calculando…';
+
+  @override
+  String get storageCacheTitle => 'Cache';
+
+  @override
   String get homeBecauseTitle => 'Se você gosta de…';
 
   @override

@@ -2425,6 +2425,138 @@ class L10nRu extends L10n {
       'Загрузки для офлайн-прослушивания ждут сеть Wi-Fi';
 
   @override
+  String get storageTitle => 'Хранилище';
+
+  @override
+  String get storageSettingsSubtitle =>
+      'Место под загрузки, качество загрузки и кеш';
+
+  @override
+  String get storageDownloadsTitle => 'Загруженная музыка';
+
+  @override
+  String get storageFree => 'Свободно на устройстве';
+
+  @override
+  String get storageLowSpace =>
+      'Мало места: загрузки останавливаются, когда свободно меньше 300 МБ';
+
+  @override
+  String get storageImageCache => 'Кеш изображений';
+
+  @override
+  String get storageImageCacheSubtitle =>
+      'Сохранённые обложки, чтобы страницы открывались быстрее';
+
+  @override
+  String get storagePageCache => 'Кеш страниц';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      'Данные, чтобы открывать приложение без интернета; ваши загрузки не затрагиваются';
+
+  @override
+  String get storageClear => 'Очистить';
+
+  @override
+  String get storageCleared => 'Кеш очищен';
+
+  @override
+  String get storageQuality => 'Качество загрузки';
+
+  @override
+  String get storageQualityOriginalHint =>
+      'Исходный файл с сервера: самый большой (FLAC занимает 300–600 МБ в час)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'С преобразованием в AAC: около $size на час музыки';
+  }
+
+  @override
+  String get storageQualityChanged => 'Применяется к новым загрузкам';
+
+  @override
+  String get storageRedownloadTitle => 'Загрузить заново в новом качестве';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count трека загружено в другом качестве',
+      many: '$count треков загружено в другом качестве',
+      few: '$count трека загружены в другом качестве',
+      one: '$count трек загружен в другом качестве',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => 'Загрузить заново';
+
+  @override
+  String get storageRedownloadStarted =>
+      'Загружаем заново; пока что треки по-прежнему играют офлайн';
+
+  @override
+  String get storageNoDownloads =>
+      'Пока ничего не загружено. Нажмите стрелку у альбома или плейлиста, чтобы слушать офлайн.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return 'Удалить «$name» с устройства?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return 'Освободит $size. Треки, которые есть и в другой загрузке, останутся на устройстве.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '«$name» удалено с устройства';
+  }
+
+  @override
+  String get storageUndo => 'Отменить';
+
+  @override
+  String get storageRemoveAll => 'Удалить все загрузки';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Удалит $count трека ($size) с этого устройства. Это нельзя отменить: чтобы снова слушать офлайн, их придётся загрузить заново.',
+      many:
+          'Удалит $count треков ($size) с этого устройства. Это нельзя отменить: чтобы снова слушать офлайн, их придётся загрузить заново.',
+      few:
+          'Удалит $count трека ($size) с этого устройства. Это нельзя отменить: чтобы снова слушать офлайн, их придётся загрузить заново.',
+      one:
+          'Удалит $count трек ($size) с этого устройства. Это нельзя отменить: чтобы снова слушать офлайн, его придётся загрузить заново.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => 'Удалить всё';
+
+  @override
+  String get storageRemovedAll => 'Все загрузки удалены';
+
+  @override
+  String get storageSizeUnits => 'Б,КБ,МБ,ГБ,ТБ';
+
+  @override
+  String get storageCalculating => 'Подсчёт…';
+
+  @override
+  String get storageCacheTitle => 'Кеш';
+
+  @override
   String get homeBecauseTitle => 'Если вам нравится…';
 
   @override

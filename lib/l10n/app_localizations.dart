@@ -3951,6 +3951,192 @@ abstract class L10n {
   /// **'Downloads para ouvir sem internet esperam uma rede Wi-Fi'**
   String get settingsDownloadWifiOnlySubtitle;
 
+  /// No description provided for @storageTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Armazenamento'**
+  String get storageTitle;
+
+  /// No description provided for @storageSettingsSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaço dos downloads, qualidade do download e cache'**
+  String get storageSettingsSubtitle;
+
+  /// No description provided for @storageDownloadsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Músicas baixadas'**
+  String get storageDownloadsTitle;
+
+  /// No description provided for @storageFree.
+  ///
+  /// In pt, this message translates to:
+  /// **'Livre no aparelho'**
+  String get storageFree;
+
+  /// No description provided for @storageLowSpace.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pouco espaço livre: os downloads param com menos de 300 MB livres'**
+  String get storageLowSpace;
+
+  /// No description provided for @storageImageCache.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cache de imagens'**
+  String get storageImageCache;
+
+  /// No description provided for @storageImageCacheSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Capas guardadas para as páginas abrirem mais rápido'**
+  String get storageImageCacheSubtitle;
+
+  /// No description provided for @storagePageCache.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cache de páginas'**
+  String get storagePageCache;
+
+  /// No description provided for @storagePageCacheSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados para abrir o app sem internet; seus downloads não são afetados'**
+  String get storagePageCacheSubtitle;
+
+  /// No description provided for @storageClear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar'**
+  String get storageClear;
+
+  /// No description provided for @storageCleared.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cache limpo'**
+  String get storageCleared;
+
+  /// No description provided for @storageQuality.
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualidade do download'**
+  String get storageQuality;
+
+  /// No description provided for @storageQualityOriginalHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arquivo original do servidor: o maior (FLAC chega a 300–600 MB por hora)'**
+  String get storageQualityOriginalHint;
+
+  /// No description provided for @storageQualityPerHour.
+  ///
+  /// In pt, this message translates to:
+  /// **'Convertido para AAC: cerca de {size} por hora de música'**
+  String storageQualityPerHour(String size);
+
+  /// No description provided for @storageQualityChanged.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vale para os próximos downloads'**
+  String get storageQualityChanged;
+
+  /// No description provided for @storageRedownloadTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixar de novo na nova qualidade'**
+  String get storageRedownloadTitle;
+
+  /// No description provided for @storageRedownloadSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 música foi baixada em outra qualidade} other{{count} músicas foram baixadas em outra qualidade}}'**
+  String storageRedownloadSubtitle(int count);
+
+  /// No description provided for @storageRedownload.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixar de novo'**
+  String get storageRedownload;
+
+  /// No description provided for @storageRedownloadStarted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Baixando de novo; enquanto isso as músicas continuam tocando sem internet'**
+  String get storageRedownloadStarted;
+
+  /// No description provided for @storageNoDownloads.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada baixado ainda. Toque na seta de um álbum ou playlist para ouvir sem internet.'**
+  String get storageNoDownloads;
+
+  /// No description provided for @storageRemoveTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover “{name}” do aparelho?'**
+  String storageRemoveTitle(String name);
+
+  /// No description provided for @storageRemoveBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Libera {size}. Músicas que também estão em outro download continuam no aparelho.'**
+  String storageRemoveBody(String size);
+
+  /// No description provided for @storageRemoved.
+  ///
+  /// In pt, this message translates to:
+  /// **'“{name}” removido do aparelho'**
+  String storageRemoved(String name);
+
+  /// No description provided for @storageUndo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer'**
+  String get storageUndo;
+
+  /// No description provided for @storageRemoveAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover todos os downloads'**
+  String get storageRemoveAll;
+
+  /// No description provided for @storageRemoveAllBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Apaga 1 música ({size}) deste aparelho. Isso não pode ser desfeito: para ouvir sem internet de novo, será preciso baixar outra vez.} other{Apaga {count} músicas ({size}) deste aparelho. Isso não pode ser desfeito: para ouvir sem internet de novo, será preciso baixar outra vez.}}'**
+  String storageRemoveAllBody(int count, String size);
+
+  /// No description provided for @storageRemoveAllConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover tudo'**
+  String get storageRemoveAllConfirm;
+
+  /// No description provided for @storageRemovedAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos os downloads foram removidos'**
+  String get storageRemovedAll;
+
+  /// No description provided for @storageSizeUnits.
+  ///
+  /// In pt, this message translates to:
+  /// **'B,KB,MB,GB,TB'**
+  String get storageSizeUnits;
+
+  /// No description provided for @storageCalculating.
+  ///
+  /// In pt, this message translates to:
+  /// **'Calculando…'**
+  String get storageCalculating;
+
+  /// No description provided for @storageCacheTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cache'**
+  String get storageCacheTitle;
+
   /// No description provided for @homeBecauseTitle.
   ///
   /// In pt, this message translates to:

@@ -23,6 +23,9 @@ class DiskImage extends ImageProvider<DiskImage> {
   );
   static final _inFlight = <String, Future<Uint8List>>{};
 
+  /// Folder of the cover cache (Settings > Storage measures and clears it).
+  static Directory? get directory => _dir;
+
   /// Lets tests serve the covers.
   @visibleForTesting
   static set adapter(HttpClientAdapter a) => _dio.httpClientAdapter = a;

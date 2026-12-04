@@ -1613,6 +1613,82 @@
   "dlRetry": "Tentar de novo",
   "settingsDownloadWifiOnly": "Baixar só no Wi-Fi",
   "settingsDownloadWifiOnlySubtitle": "Downloads para ouvir sem internet esperam uma rede Wi-Fi",
+  "storageTitle": "Armazenamento",
+  "storageSettingsSubtitle": "Espaço dos downloads, qualidade do download e cache",
+  "storageDownloadsTitle": "Músicas baixadas",
+  "storageFree": "Livre no aparelho",
+  "storageLowSpace": "Pouco espaço livre: os downloads param com menos de 300 MB livres",
+  "storageImageCache": "Cache de imagens",
+  "storageImageCacheSubtitle": "Capas guardadas para as páginas abrirem mais rápido",
+  "storagePageCache": "Cache de páginas",
+  "storagePageCacheSubtitle": "Dados para abrir o app sem internet; seus downloads não são afetados",
+  "storageClear": "Limpar",
+  "storageCleared": "Cache limpo",
+  "storageQuality": "Qualidade do download",
+  "storageQualityOriginalHint": "Arquivo original do servidor: o maior (FLAC chega a 300–600 MB por hora)",
+  "storageQualityPerHour": "Convertido para AAC: cerca de {size} por hora de música",
+  "@storageQualityPerHour": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageQualityChanged": "Vale para os próximos downloads",
+  "storageRedownloadTitle": "Baixar de novo na nova qualidade",
+  "storageRedownloadSubtitle": "{count, plural, =1{1 música foi baixada em outra qualidade} other{{count} músicas foram baixadas em outra qualidade}}",
+  "@storageRedownloadSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "storageRedownload": "Baixar de novo",
+  "storageRedownloadStarted": "Baixando de novo; enquanto isso as músicas continuam tocando sem internet",
+  "storageNoDownloads": "Nada baixado ainda. Toque na seta de um álbum ou playlist para ouvir sem internet.",
+  "storageRemoveTitle": "Remover “{name}” do aparelho?",
+  "@storageRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storageRemoveBody": "Libera {size}. Músicas que também estão em outro download continuam no aparelho.",
+  "@storageRemoveBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageRemoved": "“{name}” removido do aparelho",
+  "@storageRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "storageUndo": "Desfazer",
+  "storageRemoveAll": "Remover todos os downloads",
+  "storageRemoveAllBody": "{count, plural, =1{Apaga 1 música ({size}) deste aparelho. Isso não pode ser desfeito: para ouvir sem internet de novo, será preciso baixar outra vez.} other{Apaga {count} músicas ({size}) deste aparelho. Isso não pode ser desfeito: para ouvir sem internet de novo, será preciso baixar outra vez.}}",
+  "@storageRemoveAllBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "storageRemoveAllConfirm": "Remover tudo",
+  "storageRemovedAll": "Todos os downloads foram removidos",
+  "storageSizeUnits": "B,KB,MB,GB,TB",
+  "storageCalculating": "Calculando…",
+  "storageCacheTitle": "Cache",
   "homeBecauseTitle": "Se você gosta de…",
   "homeBecauseOverline": "Porque você ouve",
   "homeMixLike": "{name} e artistas parecidos",

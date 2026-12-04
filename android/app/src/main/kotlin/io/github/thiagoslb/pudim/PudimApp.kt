@@ -49,6 +49,11 @@ class PudimApp : Application() {
                     }
                     "pause" -> { Downloads.pause(context); result.success(null) }
                     "cancel" -> { Downloads.cancel(context); result.success(null) }
+                    // Free space for the Storage screen (and the same check the worker makes).
+                    "freeBytes" -> {
+                        val dir = call.argument<String>("dir")
+                        result.success(if (dir.isNullOrEmpty()) null else java.io.File(dir).usableSpace)
+                    }
                     else -> result.notImplemented()
                 }
             } catch (e: Exception) {

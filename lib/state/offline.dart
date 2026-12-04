@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +13,8 @@ import 'package:path_provider/path_provider.dart';
 import '../api/jellyfin.dart';
 import '../api/models.dart';
 import '../api/response_cache.dart';
+import 'disk_space.dart';
+import 'download_quality.dart';
 import 'session.dart';
 import 'notify.dart';
 import '../l10n/l10n.dart';
@@ -52,11 +56,16 @@ class OfflineState {
   /// Tracks in the download queue -> progress 0..1.
   final Map<String, double> pending;
 
+  /// File name of each track on the device (its extension is the real format; missing = the old
+  /// `<id>.audio`).
+  final Map<String, String> files;
+
   const OfflineState({
     this.tracks = const {},
     this.collections = const {},
     this.covers = const {},
     this.pending = const {},
+    this.files = const {},
   });
 
   bool has(String id) => tracks.containsKey(id);
@@ -68,16 +77,24 @@ class OfflineState {
       ?tracks[id],
   ];
 
+  /// File name of a downloaded track.
+  String fileOf(String id) => files[id] ?? '$id.audio';
+
+  /// Quality a downloaded track was saved with (0 = original).
+  int qualityOf(String id) => DiskAudio.parse(fileOf(id))?.kbps ?? 0;
+
   OfflineState copyWith({
     Map<String, Item>? tracks,
     Map<String, OfflineCollection>? collections,
     Set<String>? covers,
     Map<String, double>? pending,
+    Map<String, String>? files,
   }) => OfflineState(
     tracks: tracks ?? this.tracks,
     collections: collections ?? this.collections,
     covers: covers ?? this.covers,
     pending: pending ?? this.pending,
+    files: files ?? this.files,
   );
 }
 
@@ -87,8 +104,23 @@ class OfflineNotifier extends Notifier<OfflineState> {
   /// Collection of the tracks downloaded one by one through the menu.
   static const loose = '_avulsas';
 
+  /// Tests point the folder somewhere temporary.
+  @visibleForTesting
+  static Directory? testDir;
+
   Directory? _dir;
   final _queue = <Item>[];
+
+  /// Quality each queued track is downloaded with, and the ones that replace a copy already on
+  /// the device ("Re-download in the new quality": the old file plays until the new one is in).
+  final _queueQ = <String, int>{};
+  final _redo = <String>{};
+
+  /// Collections removed a moment ago whose files wait a few seconds for Undo.
+  final _held = <String, OfflineCollection>{};
+  final _heldQueue = <String, List<Item>>{};
+  final _heldTimers = <String, Timer>{};
+
   bool _working = false;
   int _batchDone =
       0; // downloaded in this batch (for the "3 of 20" notification)
@@ -101,6 +133,10 @@ class OfflineNotifier extends Notifier<OfflineState> {
     ),
   );
 
+  /// Dart downloader (desktop/iOS): the track being downloaded, to stop it when it is removed.
+  String? _currentId;
+  CancelToken? _currentCancel;
+
   /// Next try after a failure (only one at a time).
   Timer? _retry;
 
@@ -108,6 +144,11 @@ class OfflineNotifier extends Notifier<OfflineState> {
   /// after [_maxTries], is skipped so it does not hold the others.
   final _tries = <String, int>{};
   static const _maxTries = 5;
+
+  late Future<void> _ready;
+
+  /// Completes when the index was read at launch.
+  Future<void> get ready => _ready;
 
   @override
   OfflineState build() {
@@ -126,8 +167,11 @@ class OfflineNotifier extends Notifier<OfflineState> {
       life.dispose();
       _retry?.cancel();
       _poll?.cancel();
+      for (final t in _heldTimers.values) {
+        t.cancel();
+      }
     });
-    _init();
+    _ready = _init();
     return const OfflineState();
   }
 
@@ -148,19 +192,22 @@ class OfflineNotifier extends Notifier<OfflineState> {
 
   Future<Directory> _folder() async {
     if (_dir != null) return _dir!;
-    final base = await getApplicationSupportDirectory();
-    _dir = Directory('${base.path}${Platform.pathSeparator}offline');
+    final base = testDir?.path ?? (await getApplicationSupportDirectory()).path;
+    _dir = Directory('$base${Platform.pathSeparator}offline');
     await _dir!.create(recursive: true);
     return _dir!;
   }
 
-  String _audio(String id) => '${_dir!.path}${Platform.pathSeparator}$id.audio';
-  String _cover(String id) => '${_dir!.path}${Platform.pathSeparator}$id.jpg';
-  File get _index => File('${_dir!.path}${Platform.pathSeparator}index.json');
+  /// The offline folder (null until it is opened at launch).
+  Directory? get folder => _dir;
+
+  String _path(String name) => '${_dir!.path}${Platform.pathSeparator}$name';
+  String _cover(String id) => _path('$id.jpg');
+  File get _index => File(_path('index.json'));
 
   /// Path of the track local file, if it is already on the device.
   String? audioPath(String id) =>
-      _dir != null && state.has(id) ? _audio(id) : null;
+      _dir != null && state.has(id) ? _path(state.fileOf(id)) : null;
 
   /// Stored cover (to open without internet).
   File? coverFile(String? imageId) =>
@@ -168,55 +215,96 @@ class OfflineNotifier extends Notifier<OfflineState> {
       ? File(_cover(imageId))
       : null;
 
+  /// Names of the files in the folder (one listing instead of a check per track).
+  Future<List<String>> _names() async {
+    final out = <String>[];
+    try {
+      await for (final f in _dir!.list()) {
+        if (f is File) out.add(f.uri.pathSegments.last);
+      }
+    } catch (_) {}
+    return out;
+  }
+
   Future<void> _init() async {
     try {
       await _folder();
       if (!await _index.exists()) return;
       final j = jsonDecode(await _index.readAsString()) as Map<String, dynamic>;
+      final names = await _names();
+      final disk = groupAudio(names);
+      final known = {
+        for (final e in (j['files'] as Map? ?? const {}).entries)
+          '${e.key}': '${e.value}',
+      };
       final tracks = <String, Item>{};
+      final files = <String, String>{};
       (j['tracks'] as Map? ?? const {}).forEach((k, v) {
-        if (File(_audio('$k')).existsSync()) {
-          tracks['$k'] = Item.fromStore(v as Map<String, dynamic>);
+        final id = '$k';
+        final f = _pickFile(disk[id], known[id]);
+        if (f != null) {
+          tracks[id] = Item.fromStore(v as Map<String, dynamic>);
+          files[id] = f.name;
         }
       });
       final cols = <String, OfflineCollection>{};
       (j['collections'] as Map? ?? const {}).forEach((k, v) {
         cols['$k'] = OfflineCollection.fromJson(v as Map<String, dynamic>);
       });
+      final nameSet = names.toSet();
       final covers = {
         for (final c in (j['covers'] as List? ?? const []))
-          if (File(_cover('$c')).existsSync()) '$c',
+          if (nameSet.contains('$c.jpg')) '$c',
       };
-      state = OfflineState(tracks: tracks, collections: cols, covers: covers);
+      state = OfflineState(
+        tracks: tracks,
+        collections: cols,
+        covers: covers,
+        files: files,
+      );
+      final pq = j['pq'] as Map? ?? const {};
+      final redo = {for (final x in (j['redo'] as List? ?? const [])) '$x'};
       // Some download was left unfinished last time: resume.
+      final wanted = usedTracks(cols.values);
       final missing = <String>{
-        for (final c in cols.values)
-          for (final id in c.trackIds)
-            if (!tracks.containsKey(id)) id,
+        for (final id in wanted)
+          if (!tracks.containsKey(id) || redo.contains(id)) id,
       };
+      final pending = <String, double>{};
+      final finished = <String, Item>{};
+      final finishedFiles = <String, String>{};
       if (missing.isNotEmpty) {
         // Pending ones are kept in the index with the track data.
         final pend = (j['pending'] as Map? ?? const {});
-        final pending = <String, double>{};
-        final finished = <String, Item>{};
         for (final id in missing) {
           final raw = pend[id];
-          if (raw is Map<String, dynamic>) {
-            final t = Item.fromStore(raw);
-            // Downloaded in the background while the app was closed.
-            if (File(_audio(id)).existsSync()) {
-              finished[id] = t;
-            } else {
-              _queue.add(t);
-              pending[id] = 0;
-            }
+          if (raw is! Map<String, dynamic>) continue;
+          final t = Item.fromStore(raw);
+          final q = (pq[id] as num?)?.toInt() ?? downloadQuality;
+          final isRedo = redo.contains(id) && tracks.containsKey(id);
+          // Downloaded in the background while the app was closed.
+          final f = satisfying(disk[id], q, redo: isRedo);
+          if (f != null && (!isRedo || f.name != files[id])) {
+            finished[id] = t;
+            finishedFiles[id] = f.name;
+          } else {
+            _queue.add(t);
+            _queueQ[id] = q;
+            if (isRedo) _redo.add(id);
+            pending[id] = 0;
           }
         }
-        state = state.copyWith(
-          pending: pending,
-          tracks: {...state.tracks, ...finished},
-        );
-        if (finished.isNotEmpty) await _saveIndex();
+      }
+      state = state.copyWith(
+        pending: pending,
+        tracks: {...state.tracks, ...finished},
+        files: {...state.files, ...finishedFiles},
+      );
+      // Files nothing points to any more (removed while a download was finishing, a crash
+      // between two writes, half-downloaded `.part` files).
+      await _deleteOrphans(names, disk, wanted, pending.keys.toSet());
+      if (finished.isNotEmpty) await _saveIndex();
+      if (_queue.isNotEmpty) {
         if (_native) {
           await _sync();
           // The downloader keeps its own schedule (WorkManager); this only makes sure it exists,
@@ -231,13 +319,58 @@ class OfflineNotifier extends Notifier<OfflineState> {
     }
   }
 
+  /// The copy to use when a track has more than one file (the one the index names, else any).
+  static DiskAudio? _pickFile(List<DiskAudio>? files, String? known) {
+    if (files == null || files.isEmpty) return null;
+    for (final f in files) {
+      if (f.name == known) return f;
+    }
+    return files.first;
+  }
+
+  Future<void> _deleteOrphans(
+    List<String> names,
+    Map<String, List<DiskAudio>> disk,
+    Set<String> wanted,
+    Set<String> pending,
+  ) async {
+    final inUse = state.files.values.toSet();
+    final doomed = <String>[
+      for (final e in disk.entries)
+        for (final f in e.value)
+          // Not in any collection, or a leftover second copy of a track that is not mid-download.
+          if (!wanted.contains(e.key) ||
+              (state.files.containsKey(e.key) &&
+                  !inUse.contains(f.name) &&
+                  !pending.contains(e.key)))
+            f.name,
+      // Half-downloaded files: the Android downloader may still be writing a pending one.
+      for (final n in names)
+        if (n.endsWith('.part') &&
+            !(_native && pending.contains(n.split('.').first)))
+          n,
+    ];
+    for (final n in doomed) {
+      try {
+        await File(_path(n)).delete();
+      } catch (_) {}
+    }
+  }
+
   Future<void> _saveIndex() async {
     await _folder();
     final pend = {for (final t in _queue) t.id: t.toStore()};
     if (_native) {
       await _atomicWrite(
-        File('${_dir!.path}${Platform.pathSeparator}queue.json'),
-        jsonEncode(nativeQueue(_queue)),
+        File(_path('queue.json')),
+        jsonEncode(
+          nativeQueue(
+            _queue,
+            quality: _queueQ,
+            redo: _redo,
+            deviceId: ref.read(prefsProvider).getString('deviceId') ?? '',
+          ),
+        ),
       );
     }
     await _atomicWrite(
@@ -250,7 +383,13 @@ class OfflineNotifier extends Notifier<OfflineState> {
           for (final e in state.collections.entries) e.key: e.value.toJson(),
         },
         'covers': state.covers.toList(),
+        'files': state.files,
         'pending': pend,
+        'pq': {for (final t in _queue) t.id: _queueQ[t.id] ?? 0},
+        'redo': [
+          for (final t in _queue)
+            if (_redo.contains(t.id)) t.id,
+        ],
       }),
     );
   }
@@ -262,6 +401,49 @@ class OfflineNotifier extends Notifier<OfflineState> {
     await tmp.rename(f.path);
   }
 
+  // ---------- download quality ----------
+
+  /// Quality of new downloads (0 = original file).
+  int get downloadQuality {
+    final v = ref.read(prefsProvider).getInt(dlQualityPref) ?? 0;
+    return downloadQualities.contains(v) ? v : 0;
+  }
+
+  /// Changes the quality of new downloads; tracks still waiting in the queue follow it too
+  /// (what is already on the device stays as it is).
+  Future<void> setDownloadQuality(int kbps) async {
+    await ref.read(prefsProvider).setInt(dlQualityPref, kbps);
+    var changed = false;
+    for (final t in _queue) {
+      if (_redo.contains(t.id) || _queueQ[t.id] == kbps) continue;
+      _queueQ[t.id] = kbps;
+      changed = true;
+    }
+    if (changed) await _saveIndex();
+  }
+
+  /// Downloaded tracks saved with a different quality than the current one.
+  List<Item> otherQuality() {
+    final q = downloadQuality;
+    return [
+      for (final e in state.tracks.entries)
+        if (state.qualityOf(e.key) != q && !state.pending.containsKey(e.key))
+          e.value,
+    ];
+  }
+
+  /// Downloads those tracks again in the current quality; each old file keeps playing until its
+  /// replacement is complete. Returns how many were queued.
+  Future<int> redownloadOtherQuality() async {
+    final list = otherQuality();
+    if (list.isEmpty) return 0;
+    _enqueue(list, redo: true);
+    await _saveIndex();
+    return list.length;
+  }
+
+  // ---------- collections ----------
+
   /// Stores an album/playlist/liked songs on the device (and downloads what is missing).
   Future<void> saveCollection(
     String id,
@@ -270,6 +452,8 @@ class OfflineNotifier extends Notifier<OfflineState> {
     List<Item> tracks,
   ) async {
     final ok = tracks.where((t) => !t.isCatalog).toList();
+    final before = state.collections[id]?.trackIds ?? const <String>[];
+    _forgetHeld(id);
     state = state.copyWith(
       collections: {
         ...state.collections,
@@ -277,15 +461,26 @@ class OfflineNotifier extends Notifier<OfflineState> {
       },
     );
     if (head != null) {
-      unawaited(_fetchCover(ref.read(apiProvider), head.imageItemId));
+      unawaited(
+        _api().then((api) {
+          if (api != null) _fetchCover(api, head.imageItemId);
+        }),
+      );
     }
     _enqueue(ok);
-    await _saveIndex();
+    // Tracks taken out of the playlist since the last save go away (unless another needs them).
+    final now = {for (final t in ok) t.id};
+    if (before.any((x) => !now.contains(x))) {
+      await _prune();
+    } else {
+      await _saveIndex();
+    }
   }
 
   /// Downloads individual tracks (menu ⋯ "Download to device").
   Future<void> saveTracks(List<Item> tracks) async {
     final ok = tracks.where((t) => !t.isCatalog).toList();
+    _forgetHeld(loose);
     final cur = state.collections[loose];
     final ids = [...?cur?.trackIds];
     for (final t in ok) {
@@ -301,10 +496,45 @@ class OfflineNotifier extends Notifier<OfflineState> {
     await _saveIndex();
   }
 
-  Future<void> removeCollection(String id) async {
+  /// Takes a collection off the device. Its tracks stay while another downloaded collection has
+  /// them. With [undoFor] the files wait that long so [undoRemove] can bring it back at once.
+  Future<void> removeCollection(String id, {Duration? undoFor}) async {
+    final c = state.collections[id];
+    if (c == null) return;
+    if (undoFor != null) {
+      final ids = c.trackIds.toSet();
+      _held[id] = c;
+      _heldQueue[id] = [
+        for (final t in _queue)
+          if (ids.contains(t.id)) t,
+      ];
+      _heldTimers.remove(id)?.cancel();
+      _heldTimers[id] = Timer(undoFor, () {
+        _forgetHeld(id);
+        unawaited(_prune());
+      });
+    }
     final cols = {...state.collections}..remove(id);
     state = state.copyWith(collections: cols);
     await _prune();
+  }
+
+  /// Brings back a collection removed with `undoFor` (its files were kept) and resumes what was
+  /// still downloading.
+  Future<void> undoRemove(String id) async {
+    final c = _held[id];
+    if (c == null) return;
+    final queued = _heldQueue[id] ?? const <Item>[];
+    _forgetHeld(id);
+    state = state.copyWith(collections: {...state.collections, id: c});
+    _enqueue(queued);
+    await _saveIndex();
+  }
+
+  void _forgetHeld(String id) {
+    _held.remove(id);
+    _heldQueue.remove(id);
+    _heldTimers.remove(id)?.cancel();
   }
 
   /// Removes a track from the device (from all collections).
@@ -322,35 +552,51 @@ class OfflineNotifier extends Notifier<OfflineState> {
     await _prune();
   }
 
-  /// Deletes the files no collection uses anymore.
+  /// Deletes the files no collection uses anymore and stops their downloads.
   Future<void> _prune() async {
-    final used = {for (final c in state.collections.values) ...c.trackIds};
-    final keep = <String, Item>{};
+    await _folder();
+    final used = usedTracks(state.collections.values);
+    // Files of a collection waiting for Undo stay; its downloads stop all the same.
+    final keep = {...used, ...usedTracks(_held.values)};
+    for (final n in filesToDelete(await _names(), keep)) {
+      try {
+        await File(_path(n)).delete();
+      } catch (_) {}
+    }
+    final tracks = <String, Item>{};
+    final files = <String, String>{};
     for (final e in state.tracks.entries) {
-      if (used.contains(e.key)) {
-        keep[e.key] = e.value;
-      } else {
-        try {
-          await File(_audio(e.key)).delete();
-        } catch (_) {}
-      }
+      if (!keep.contains(e.key)) continue;
+      tracks[e.key] = e.value;
+      final f = state.files[e.key];
+      if (f != null) files[e.key] = f;
     }
     _queue.removeWhere((t) => !used.contains(t.id));
+    _queueQ.removeWhere((id, _) => !used.contains(id));
+    _redo.removeWhere((id) => !used.contains(id));
+    if (_currentId != null && !used.contains(_currentId)) {
+      _currentCancel?.cancel();
+    }
     if (_queue.isEmpty) Notify.cancel(Notify.offlineId);
     final pending = {
       for (final e in state.pending.entries)
         if (used.contains(e.key)) e.key: e.value,
     };
-    state = state.copyWith(tracks: keep, pending: pending);
+    state = state.copyWith(tracks: tracks, files: files, pending: pending);
+    // queue.json drops the removed tracks: the Android downloader stops the one in progress.
     await _saveIndex();
   }
 
-  void _enqueue(List<Item> tracks) {
+  void _enqueue(List<Item> tracks, {bool redo = false}) {
     final pending = {...state.pending};
+    final q = downloadQuality;
     for (final t in tracks) {
-      if (state.has(t.id) || pending.containsKey(t.id)) continue;
+      if (pending.containsKey(t.id)) continue;
+      if (state.has(t.id) && !redo) continue;
       pending[t.id] = 0;
       _queue.add(t);
+      _queueQ[t.id] = q;
+      if (redo && state.has(t.id)) _redo.add(t.id);
     }
     state = state.copyWith(pending: pending);
     _pump();
@@ -358,7 +604,7 @@ class OfflineNotifier extends Notifier<OfflineState> {
 
   Future<void> _pump() async {
     if (_native) return _startNative();
-    if (_working) return;
+    if (_working || _queue.isEmpty) return;
     _working = true;
     _retry?.cancel();
     try {
@@ -370,16 +616,39 @@ class OfflineNotifier extends Notifier<OfflineState> {
         return;
       }
       while (_queue.isNotEmpty) {
+        final free = await freeBytes(_dir!.path);
+        if (free != null && free < minFreeBytes) {
+          await Notify.cancel(Notify.offlineId);
+          await Notify.show(
+            Notify.offlineId + 100,
+            appL10n.dlErrorTitle,
+            appL10n.dlLowStorage,
+          );
+          _retryIn(const Duration(minutes: 5));
+          return;
+        }
         final t = _queue.first;
         _notifyProgress();
-        final r = await _download(api, t);
+        final (r, name) = await _download(api, t);
+        if (!_queue.contains(t)) {
+          // Removed while it was downloading: no orphan file is left behind.
+          if (name != null && !state.has(t.id)) {
+            try {
+              await File(_path(name)).delete();
+            } catch (_) {}
+          }
+          continue;
+        }
         _queue.remove(t);
-        if (r == DownloadResult.ok) {
+        if (r == DownloadResult.ok && name != null) {
           _batchDone++;
           _tries.remove(t.id);
+          _queueQ.remove(t.id);
+          _redo.remove(t.id);
           state = state.copyWith(
             pending: {...state.pending}..remove(t.id),
             tracks: {...state.tracks, t.id: t},
+            files: {...state.files, t.id: name},
           );
           await _saveIndex();
           continue;
@@ -389,6 +658,8 @@ class OfflineNotifier extends Notifier<OfflineState> {
         if (r == DownloadResult.gone || n >= _maxTries) {
           // Not on the server any more, or keeps failing: skip it so the rest goes on.
           _tries.remove(t.id);
+          _queueQ.remove(t.id);
+          _redo.remove(t.id);
           state = state.copyWith(pending: {...state.pending}..remove(t.id));
           await _saveIndex();
           continue;
@@ -491,11 +762,10 @@ class OfflineNotifier extends Notifier<OfflineState> {
   /// Picks up what the downloader finished, skipped or was told to cancel.
   Future<void> _sync() async {
     if (_dir == null) return;
-    final sep = Platform.pathSeparator;
     Set<String> skipped = const {};
     Map<String, dynamic>? progress;
     try {
-      final f = File('${_dir!.path}${sep}dl_skipped.json');
+      final f = File(_path('dl_skipped.json'));
       if (f.existsSync()) {
         skipped = {
           for (final x in jsonDecode(f.readAsStringSync()) as List) '$x',
@@ -503,16 +773,28 @@ class OfflineNotifier extends Notifier<OfflineState> {
       }
     } catch (_) {}
     try {
-      final f = File('${_dir!.path}${sep}dl_progress.json');
+      final f = File(_path('dl_progress.json'));
       if (f.existsSync()) {
         progress = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
       }
     } catch (_) {}
-    final cancelFile = File('${_dir!.path}${sep}dl_cancelled');
+    final cancelFile = File(_path('dl_cancelled'));
     final cancelled = cancelFile.existsSync();
+    final disk = groupAudio(await _names());
+    final found = <String, String>{};
     final r = reconcile(
       queue: _queue,
-      exists: (id) => File(_audio(id)).existsSync(),
+      exists: (id) {
+        final f = doneFile(
+          disk[id],
+          _queueQ[id] ?? 0,
+          redo: _redo.contains(id),
+          current: state.files[id],
+        );
+        if (f == null) return false;
+        found[id] = f.name;
+        return true;
+      },
       skipped: skipped,
       cancelled: cancelled,
     );
@@ -534,6 +816,8 @@ class OfflineNotifier extends Notifier<OfflineState> {
         for (final t in [...r.done, ...r.dropped]) t.id,
       };
       _queue.removeWhere((t) => gone.contains(t.id));
+      _queueQ.removeWhere((id, _) => gone.contains(id));
+      _redo.removeWhere(gone.contains);
     }
     final pending = {for (final t in _queue) t.id: state.pending[t.id] ?? 0.0};
     final cur = progress?['current'];
@@ -544,6 +828,10 @@ class OfflineNotifier extends Notifier<OfflineState> {
     state = state.copyWith(
       pending: pending,
       tracks: {...state.tracks, for (final t in r.done) t.id: t},
+      files: {
+        ...state.files,
+        for (final t in r.done) t.id: found[t.id] ?? state.fileOf(t.id),
+      },
       covers: {...state.covers, ...covers},
     );
     if (changed) await _saveIndex();
@@ -561,28 +849,68 @@ class OfflineNotifier extends Notifier<OfflineState> {
     );
   }
 
-  Future<DownloadResult> _download(Jellyfin api, Item t) async {
-    final tmp = '${_audio(t.id)}.part';
+  /// Downloads one track (Dart downloader); on success returns the file name it got.
+  Future<(DownloadResult, String?)> _download(Jellyfin api, Item t) async {
+    final tmp = _path('${t.id}.part');
+    final q = _queueQ[t.id] ?? 0;
+    final cancel = CancelToken();
+    _currentId = t.id;
+    _currentCancel = cancel;
     try {
-      await _dio.download(
-        api.streamUrl(t.id),
+      final path = downloadPath(
+        t.id,
+        q,
+        deviceId: api.deviceId,
+        userId: api.userId,
+      );
+      final r = await _dio.download(
+        '${api.baseUrl}$path&api_key=${api.token}',
         tmp,
+        cancelToken: cancel,
         onReceiveProgress: (got, total) {
-          if (total > 0 && state.pending.containsKey(t.id)) {
+          final size = expectedBytes(total, q, t.duration);
+          if (size > 0 && state.pending.containsKey(t.id)) {
             state = state.copyWith(
-              pending: {...state.pending, t.id: got / total},
+              pending: {
+                ...state.pending,
+                t.id: (got / size).clamp(0.0, 0.99).toDouble(),
+              },
             );
           }
         },
       );
-      await File(tmp).rename(_audio(t.id));
+      final got = await File(tmp).length();
+      if (looksTruncated(
+        got,
+        r.headers.value(Headers.contentLengthHeader),
+        q,
+        t.duration,
+      )) {
+        throw const FileSystemException('incomplete download');
+      }
+      final ext = extForMime(r.headers.value(Headers.contentTypeHeader));
+      final name = audioFileName(t.id, q, ext);
+      await File(tmp).rename(_path(name));
+      // Old copies of the track (another quality or format) give way to the new one, once it is
+      // in place (the player never finds the track missing).
+      for (final n in await _names()) {
+        final a = DiskAudio.parse(n);
+        if (a != null && a.id == t.id && n != name) {
+          try {
+            await File(_path(n)).delete();
+          } catch (_) {}
+        }
+      }
       await _fetchCover(api, t.imageItemId);
-      return DownloadResult.ok;
+      return (DownloadResult.ok, name);
     } catch (e) {
       try {
         await File(tmp).delete();
       } catch (_) {}
-      return resultOf(e);
+      return (resultOf(e), null);
+    } finally {
+      _currentId = null;
+      _currentCancel = null;
     }
   }
 
@@ -609,24 +937,39 @@ class OfflineNotifier extends Notifier<OfflineState> {
     } catch (_) {}
   }
 
+  // ---------- storage ----------
+
   /// Space used on the device, in bytes.
   Future<int> usedBytes() async {
-    final d = await _folder();
-    var total = 0;
-    await for (final f in d.list()) {
-      if (f is File) total += await f.length();
-    }
-    return total;
+    final sizes = await fileSizes();
+    return sizes.values.fold<int>(0, (a, b) => a + b);
   }
 
-  /// Deletes everything that was downloaded.
+  /// Size of every file in the folder, read on another isolate (thousands of stats would make
+  /// the screen stutter).
+  Future<Map<String, int>> fileSizes() async {
+    final d = await _folder();
+    final path = d.path;
+    return Isolate.run(() => dirSizes(path));
+  }
+
+  /// Deletes everything that was downloaded (and stops what is downloading).
   Future<void> clearAll() async {
     _queue.clear();
+    _queueQ.clear();
+    _redo.clear();
+    for (final id in [..._held.keys]) {
+      _forgetHeld(id);
+    }
+    _currentCancel?.cancel();
+    _retry?.cancel();
+    _poll?.cancel();
     if (_native) {
       try {
         await _ch.invokeMethod('cancel');
       } catch (_) {}
     }
+    await Notify.cancel(Notify.offlineId);
     final d = await _folder();
     await for (final f in d.list()) {
       try {
@@ -645,10 +988,27 @@ final offlineProvider = NotifierProvider<OfflineNotifier, OfflineState>(
 /// Outcome of one download: what the queue does next.
 enum DownloadResult { ok, network, denied, serverError, gone }
 
-/// What the background downloader needs per track (queue.json).
-List<Map<String, Object?>> nativeQueue(List<Item> queue) => [
+/// What the background downloader needs per track (queue.json): what to show in the notification
+/// (`n`, `ar`), the cover (`img`), the quality (`q`, 0 = original), the server path to fetch
+/// (`p`), the duration in seconds (`d`, to estimate progress of converted files, which have no
+/// length) and `re` when it replaces a copy that is already on the device.
+List<Map<String, Object?>> nativeQueue(
+  List<Item> queue, {
+  Map<String, int> quality = const {},
+  Set<String> redo = const {},
+  String deviceId = '',
+}) => [
   for (final t in queue)
-    {'id': t.id, 'n': t.name, 'ar': t.artistLine, 'img': t.imageItemId},
+    {
+      'id': t.id,
+      'n': t.name,
+      'ar': t.artistLine,
+      'img': t.imageItemId,
+      'q': quality[t.id] ?? 0,
+      'p': downloadPath(t.id, quality[t.id] ?? 0, deviceId: deviceId),
+      'd': t.duration.inSeconds,
+      if (redo.contains(t.id)) 're': true,
+    },
 ];
 
 /// Splits the queue into tracks the downloader finished (the file is there) and tracks to drop
@@ -668,4 +1028,72 @@ List<Map<String, Object?>> nativeQueue(List<Item> queue) => [
     }
   }
   return (done: done, dropped: dropped);
+}
+
+/// The finished file of a queued track: for a re-download, a new file in the requested quality
+/// (not the copy it replaces, [current]); otherwise any copy of it.
+DiskAudio? doneFile(
+  List<DiskAudio>? files,
+  int kbps, {
+  bool redo = false,
+  String? current,
+}) {
+  final f = satisfying(files, kbps, redo: redo);
+  if (f == null || (redo && f.name == current)) return null;
+  return f;
+}
+
+/// Tracks some collection still needs (a track in an album and in Liked Songs counts once and
+/// stays until neither has it).
+Set<String> usedTracks(Iterable<OfflineCollection> cols) => {
+  for (final c in cols) ...c.trackIds,
+};
+
+/// Track files in [names] that no collection in [keep] needs, plus their half-downloaded
+/// `.part` files. Covers, the index and the downloader's files are never touched.
+List<String> filesToDelete(Iterable<String> names, Set<String> keep) => [
+  for (final n in names)
+    if (DiskAudio.parse(n) case final a? when !keep.contains(a.id))
+      n
+    else if (n.endsWith('.part') && !keep.contains(n.split('.').first))
+      n,
+];
+
+/// Size to measure progress against: the server's length, or for converted files (sent without
+/// one) the duration at the requested bitrate. 0 = unknown.
+int expectedBytes(int contentLength, int kbps, Duration duration) {
+  if (contentLength > 0) return contentLength;
+  if (kbps > 0 && duration > Duration.zero) {
+    return duration.inSeconds * kbps * 125;
+  }
+  return 0;
+}
+
+/// A download that ended early without an error: shorter than the length the server announced,
+/// or (converted files have none) under a third of what the duration and bitrate predict.
+bool looksTruncated(
+  int got,
+  String? contentLength,
+  int kbps,
+  Duration duration,
+) {
+  final len = int.tryParse(contentLength ?? '') ?? -1;
+  if (len > 0) return got < len;
+  final est = expectedBytes(0, kbps, duration);
+  return est > 0 && got < est ~/ 3;
+}
+
+/// Sizes of the files in [path] (runs on a background isolate).
+Map<String, int> dirSizes(String path) {
+  final out = <String, int>{};
+  try {
+    for (final f in Directory(path).listSync(followLinks: false)) {
+      if (f is File) {
+        try {
+          out[f.uri.pathSegments.last] = f.lengthSync();
+        } catch (_) {}
+      }
+    }
+  } catch (_) {}
+  return out;
 }

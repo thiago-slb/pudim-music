@@ -2400,6 +2400,133 @@ class L10nNl extends L10n {
       'Downloads voor offline luisteren wachten op wifi';
 
   @override
+  String get storageTitle => 'Opslag';
+
+  @override
+  String get storageSettingsSubtitle =>
+      'Ruimte voor downloads, downloadkwaliteit en cache';
+
+  @override
+  String get storageDownloadsTitle => 'Gedownloade muziek';
+
+  @override
+  String get storageFree => 'Vrij op dit apparaat';
+
+  @override
+  String get storageLowSpace =>
+      'Weinig opslag: downloads pauzeren onder 300 MB vrij';
+
+  @override
+  String get storageImageCache => 'Afbeeldingscache';
+
+  @override
+  String get storageImageCacheSubtitle =>
+      'Opgeslagen hoezen zodat pagina\'s sneller openen';
+
+  @override
+  String get storagePageCache => 'Paginacache';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      'Gegevens om de app zonder internet te openen; je downloads blijven staan';
+
+  @override
+  String get storageClear => 'Wissen';
+
+  @override
+  String get storageCleared => 'Cache gewist';
+
+  @override
+  String get storageQuality => 'Downloadkwaliteit';
+
+  @override
+  String get storageQualityOriginalHint =>
+      'Het originele bestand van de server: het grootst (FLAC neemt 300–600 MB per uur in)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'Omgezet naar AAC: ongeveer $size per uur muziek';
+  }
+
+  @override
+  String get storageQualityChanged => 'Geldt voor nieuwe downloads';
+
+  @override
+  String get storageRedownloadTitle =>
+      'Opnieuw downloaden in de nieuwe kwaliteit';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nummers zijn in een andere kwaliteit gedownload',
+      one: '1 nummer is in een andere kwaliteit gedownload',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => 'Opnieuw downloaden';
+
+  @override
+  String get storageRedownloadStarted =>
+      'Wordt opnieuw gedownload; de nummers blijven intussen offline spelen';
+
+  @override
+  String get storageNoDownloads =>
+      'Nog niets gedownload. Tik op de pijl bij een album of playlist om offline te luisteren.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return '‘$name’ van dit apparaat verwijderen?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return 'Maakt $size vrij. Nummers die ook in een andere download staan, blijven op het apparaat.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '‘$name’ van apparaat verwijderd';
+  }
+
+  @override
+  String get storageUndo => 'Ongedaan maken';
+
+  @override
+  String get storageRemoveAll => 'Alle downloads verwijderen';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Verwijdert $count nummers ($size) van dit apparaat. Dit kan niet ongedaan worden gemaakt: om weer offline te luisteren moet je ze opnieuw downloaden.',
+      one:
+          'Verwijdert 1 nummer ($size) van dit apparaat. Dit kan niet ongedaan worden gemaakt: om weer offline te luisteren moet je het opnieuw downloaden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => 'Alles verwijderen';
+
+  @override
+  String get storageRemovedAll => 'Alle downloads zijn verwijderd';
+
+  @override
+  String get storageSizeUnits => 'B,KB,MB,GB,TB';
+
+  @override
+  String get storageCalculating => 'Berekenen…';
+
+  @override
+  String get storageCacheTitle => 'Cache';
+
+  @override
   String get homeBecauseTitle => 'Als je houdt van…';
 
   @override

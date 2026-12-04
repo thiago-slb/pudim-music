@@ -121,6 +121,12 @@ class SettingsPage extends ConsumerWidget {
               title: context.l10n.settingsQualityMobile,
               subtitle: context.l10n.settingsQualityMobileSubtitle,
             ),
+          _Row(
+            title: context.l10n.storageTitle,
+            subtitle: context.l10n.storageSettingsSubtitle,
+            onTap: () => context.go('/settings/storage'),
+            trailing: Icon(Icons.chevron_right, color: Pm.subdued),
+          ),
           if (extras.isNotEmpty) ...[
             const _Section('Last.fm'),
             const _LastfmRow(),

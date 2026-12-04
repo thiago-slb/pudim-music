@@ -2384,6 +2384,132 @@ class L10nTr extends L10n {
       'Çevrimdışı dinleme indirmeleri Wi-Fi bekler';
 
   @override
+  String get storageTitle => 'Depolama';
+
+  @override
+  String get storageSettingsSubtitle =>
+      'İndirme alanı, indirme kalitesi ve önbellek';
+
+  @override
+  String get storageDownloadsTitle => 'İndirilen müzik';
+
+  @override
+  String get storageFree => 'Cihazda boş';
+
+  @override
+  String get storageLowSpace =>
+      'Depolama az: 300 MB\'ın altında boş alan kalınca indirmeler durur';
+
+  @override
+  String get storageImageCache => 'Görsel önbelleği';
+
+  @override
+  String get storageImageCacheSubtitle =>
+      'Sayfaların daha hızlı açılması için saklanan kapaklar';
+
+  @override
+  String get storagePageCache => 'Sayfa önbelleği';
+
+  @override
+  String get storagePageCacheSubtitle =>
+      'Uygulamayı internetsiz açmak için veriler; indirmelerinize dokunulmaz';
+
+  @override
+  String get storageClear => 'Temizle';
+
+  @override
+  String get storageCleared => 'Önbellek temizlendi';
+
+  @override
+  String get storageQuality => 'İndirme kalitesi';
+
+  @override
+  String get storageQualityOriginalHint =>
+      'Sunucudaki orijinal dosya: en büyüğü (FLAC saatte 300–600 MB tutar)';
+
+  @override
+  String storageQualityPerHour(String size) {
+    return 'AAC\'ye dönüştürülür: müziğin saati başına yaklaşık $size';
+  }
+
+  @override
+  String get storageQualityChanged => 'Yeni indirmeler için geçerli';
+
+  @override
+  String get storageRedownloadTitle => 'Yeni kalitede yeniden indir';
+
+  @override
+  String storageRedownloadSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count şarkı başka bir kalitede indirildi',
+      one: '1 şarkı başka bir kalitede indirildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRedownload => 'Yeniden indir';
+
+  @override
+  String get storageRedownloadStarted =>
+      'Yeniden indiriliyor; bu sırada şarkılar çevrimdışı çalmaya devam eder';
+
+  @override
+  String get storageNoDownloads =>
+      'Henüz hiçbir şey indirilmedi. Çevrimdışı dinlemek için bir albüm ya da çalma listesindeki oka dokunun.';
+
+  @override
+  String storageRemoveTitle(String name) {
+    return '“$name” cihazdan kaldırılsın mı?';
+  }
+
+  @override
+  String storageRemoveBody(String size) {
+    return '$size yer açar. Başka bir indirmede de bulunan şarkılar cihazda kalır.';
+  }
+
+  @override
+  String storageRemoved(String name) {
+    return '“$name” cihazdan kaldırıldı';
+  }
+
+  @override
+  String get storageUndo => 'Geri al';
+
+  @override
+  String get storageRemoveAll => 'Tüm indirmeleri kaldır';
+
+  @override
+  String storageRemoveAllBody(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Bu cihazdan $count şarkıyı ($size) siler. Bu işlem geri alınamaz: tekrar çevrimdışı dinlemek için yeniden indirmeniz gerekir.',
+      one:
+          'Bu cihazdan 1 şarkıyı ($size) siler. Bu işlem geri alınamaz: tekrar çevrimdışı dinlemek için yeniden indirmeniz gerekir.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageRemoveAllConfirm => 'Tümünü kaldır';
+
+  @override
+  String get storageRemovedAll => 'Tüm indirmeler kaldırıldı';
+
+  @override
+  String get storageSizeUnits => 'B,KB,MB,GB,TB';
+
+  @override
+  String get storageCalculating => 'Hesaplanıyor…';
+
+  @override
+  String get storageCacheTitle => 'Önbellek';
+
+  @override
   String get homeBecauseTitle => 'Şunu seviyorsan…';
 
   @override
