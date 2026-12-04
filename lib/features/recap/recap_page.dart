@@ -846,7 +846,7 @@ class _Months extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       recapMonth(context, '${m['month']}', short: true),
-                      style: TextStyle(color: Pm.subdued, fontSize: 11),
+                      style: TextStyle(color: Pm.subdued, fontSize: 12),
                     ),
                   ],
                 ),

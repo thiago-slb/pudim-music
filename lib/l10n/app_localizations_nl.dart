@@ -2957,4 +2957,87 @@ class L10nNl extends L10n {
 
   @override
   String get lyricsBackToCurrent => 'Terug naar huidige regel';
+
+  @override
+  String get a11yTrackPosition => 'Positie in nummer';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$position van $duration';
+  }
+
+  @override
+  String get a11yShuffle => 'Shuffle';
+
+  @override
+  String get a11ySmartShuffle => 'Slimme shuffle';
+
+  @override
+  String get a11yRepeatOff => 'Herhalen: uit';
+
+  @override
+  String get a11yRepeatAll => 'Herhalen: alles';
+
+  @override
+  String get a11yRepeatOne => 'Herhalen: één';
+
+  @override
+  String get a11yLike => 'Leuk';
+
+  @override
+  String get a11yPrevious => 'Vorige';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return 'Nu aan het spelen: $title, $artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => 'Nu aan het spelen openen';
+
+  @override
+  String get a11yVolume => 'Volume';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => 'speelt nu';
+
+  @override
+  String get a11yLiked => 'leuk gevonden';
+
+  @override
+  String get a11yDownloaded => 'gedownload';
+
+  @override
+  String get a11yFromCatalog => 'uit de catalogus';
+
+  @override
+  String get a11yRecommended => 'aanbevolen';
+
+  @override
+  String get a11yMoveUp => 'Omhoog';
+
+  @override
+  String get a11yMoveDown => 'Omlaag';
+
+  @override
+  String get a11yShowControls => 'Bediening tonen';
+
+  @override
+  String get a11yJumpToLine => 'naar deze regel springen';
+
+  @override
+  String get a11yStop => 'Stoppen';
+
+  @override
+  String get a11ySend => 'Versturen';
 }

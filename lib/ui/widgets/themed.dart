@@ -177,7 +177,7 @@ class TypeLabel extends StatelessWidget {
             text.toUpperCase(),
             style: TextStyle(
               color: t.onAccent,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w900,
               letterSpacing: 1.2,
             ),

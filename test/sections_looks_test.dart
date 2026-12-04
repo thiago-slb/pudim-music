@@ -1,14 +1,11 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:dio/dio.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:pudim_music/api/jellyfin.dart';
 import 'package:pudim_music/l10n/delegates.dart';
 import 'package:pudim_music/l10n/l10n.dart';
 import 'package:pudim_music/router.dart';
@@ -17,109 +14,11 @@ import 'package:pudim_music/ui/theme.dart';
 import 'package:pudim_music/ui/widgets/disk_image.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'support/fake_app.dart';
+
 /// Opens every section of the app on a phone, in every theme, with a fake server, and checks
 /// that nothing throws. With PUDIM_SHOTS=folder it saves a PNG per section and theme, to look
 /// for parts that do not follow the theme.
-
-Map<String, dynamic> _item(String id, String type, String name) => {
-  'Id': id,
-  'Name': name,
-  'Type': type,
-  'AlbumId': 'al1',
-  'Album': 'Album Name',
-  'ArtistItems': [
-    {'Id': 'ar1', 'Name': 'Artist Name'},
-  ],
-  'AlbumArtists': [
-    {'Id': 'ar1', 'Name': 'Artist Name'},
-  ],
-  'RunTimeTicks': 2000000000,
-  'ProductionYear': 2024,
-  'IndexNumber': 1,
-  'ChildCount': 10,
-  'UserData': {'IsFavorite': true, 'PlayCount': 3},
-  'Overview': 'Short text about it.',
-  'DateCreated': '2026-01-01T00:00:00Z',
-};
-
-final _items = [
-  for (var i = 0; i < 6; i++) _item('t$i', 'Audio', 'Song $i'),
-  _item('al1', 'MusicAlbum', 'Album Name'),
-  _item('ar1', 'MusicArtist', 'Artist Name'),
-  _item('pl1', 'Playlist', 'Playlist Name'),
-];
-
-/// A 1x1 colored pixel for every cover.
-const _png =
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
-
-/// Answers the Jellyfin calls with the items above; the extras server is left out.
-class _FakeServer implements HttpClientAdapter {
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions o,
-    Stream<Uint8List>? requestStream,
-    Future<void>? cancelFuture,
-  ) async {
-    final p = o.uri.path;
-    if (p.contains('/Images/')) {
-      return ResponseBody.fromBytes(base64Decode(_png), 200);
-    }
-    Object? body;
-    final single = RegExp(r'/Items/(\w+)$').firstMatch(p);
-    if (single != null) {
-      body = _items.firstWhere(
-        (i) => i['Id'] == single.group(1),
-        orElse: () => _items.first,
-      );
-    } else if (p.contains('Lyrics')) {
-      body = {
-        'Lyrics': [
-          {'Text': 'First line', 'Start': 0},
-          {'Text': 'Second line', 'Start': 20000000},
-        ],
-      };
-    } else if (p.endsWith('/Views')) {
-      body = {
-        'Items': [
-          {'Id': 'v1', 'Name': 'Music', 'CollectionType': 'music'},
-        ],
-      };
-    } else if (p.startsWith('/Users/u') && !p.contains('Items')) {
-      body = {'Id': 'u', 'Name': 'Tester'};
-    } else {
-      body = {'Items': _items, 'TotalRecordCount': _items.length};
-    }
-    if (o.uri.host != 'jf') {
-      return ResponseBody.fromString('{}', 404);
-    }
-    return ResponseBody.fromString(
-      jsonEncode(body),
-      200,
-      headers: {
-        Headers.contentTypeHeader: ['application/json'],
-      },
-    );
-  }
-
-  @override
-  void close({bool force = false}) {}
-}
-
-class _FakeSession extends SessionNotifier {
-  @override
-  Future<Session?> build() async => Session(
-    Jellyfin(
-      baseUrl: 'http://jf',
-      deviceId: 'd',
-      deviceName: 'test',
-      token: 't',
-      userId: 'u',
-      adapter: _FakeServer(),
-    ),
-    'Tester',
-  );
-}
 
 const _sections = [
   '/',
@@ -175,11 +74,11 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       Pm.current = t;
       const k = Key('shot');
-      DiskImage.adapter = _FakeServer();
+      DiskImage.adapter = FakeServer();
       final container = ProviderContainer(
         overrides: [
           prefsProvider.overrideWithValue(prefs),
-          sessionProvider.overrideWith(_FakeSession.new),
+          sessionProvider.overrideWith(FakeSession.new),
         ],
       );
       addTearDown(container.dispose);

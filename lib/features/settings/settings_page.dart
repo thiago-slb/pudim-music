@@ -22,6 +22,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../api/catalog.dart';
 import '../../ui/widgets/actions.dart';
 import '../../version.dart';
+import '../../ui/widgets/a11y.dart';
 import '../../ui/widgets/page_header.dart';
 import '../../ui/widgets/theme_bits.dart';
 import '../../ui/widgets/themed.dart';
@@ -262,16 +263,23 @@ class _Row extends StatelessWidget {
   final VoidCallback? onTap;
   const _Row({required this.title, this.subtitle, this.trailing, this.onTap});
   @override
-  Widget build(BuildContext context) => onTap == null
-      ? _body()
-      : MouseRegion(
-          cursor: SystemMouseCursors.click,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onTap,
-            child: _body(),
-          ),
-        );
+  Widget build(BuildContext context) {
+    final row = onTap == null
+        ? _body()
+        : MouseRegion(
+            cursor: SystemMouseCursors.click,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: _body(),
+            ),
+          );
+    // A switch is read with its row ("Autoplay, …, switch, on"); other controls stay separate
+    // from the row's text.
+    return trailing is Switch
+        ? MergeSemantics(child: row)
+        : Semantics(container: true, button: onTap != null, child: row);
+  }
 
   Widget _body() => Container(
     padding: const EdgeInsets.symmetric(vertical: 8),
@@ -287,23 +295,16 @@ class _Row extends StatelessWidget {
       ),
       _ => null,
     },
-    child: Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: const TextStyle(fontSize: 14)),
-              if (subtitle != null)
-                Text(
-                  subtitle!,
-                  style: TextStyle(color: Pm.subdued, fontSize: 13),
-                ),
-            ],
-          ),
-        ),
-        ?trailing,
-      ],
+    child: TextAndControl(
+      text: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: const TextStyle(fontSize: 14)),
+          if (subtitle != null)
+            Text(subtitle!, style: TextStyle(color: Pm.subdued, fontSize: 13)),
+        ],
+      ),
+      control: trailing,
     ),
   );
 }
@@ -506,6 +507,7 @@ class _QualityRowState extends ConsumerState<_QualityRow> {
       title: widget.title,
       subtitle: widget.subtitle,
       trailing: DropdownButton<int>(
+        isExpanded: TextAndControl.stacks(context),
         value: options.containsKey(_v) ? _v : 0,
         dropdownColor: Pm.elevated,
         underline: const SizedBox.shrink(),
@@ -536,6 +538,7 @@ class _LanguageRow extends ConsumerWidget {
       title: context.l10n.languageTitle,
       subtitle: context.l10n.languageSubtitle,
       trailing: DropdownButton<String>(
+        isExpanded: TextAndControl.stacks(context),
         value: appLanguages.contains(current) ? current : '',
         dropdownColor: Pm.elevated,
         underline: const SizedBox.shrink(),

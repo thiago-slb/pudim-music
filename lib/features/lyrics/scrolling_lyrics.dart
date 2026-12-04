@@ -190,19 +190,25 @@ class _ScrollingLyricsState extends ConsumerState<ScrollingLyrics> {
                 right: 0,
                 bottom: 12,
                 child: Center(
-                  child: IgnorePointer(
-                    ignoring: !paused,
-                    child: AnimatedOpacity(
-                      opacity: paused ? 1 : 0,
-                      duration: dur,
-                      child: FilledButton.tonalIcon(
-                        onPressed: _backToCurrent,
-                        icon: const Icon(Icons.my_location, size: 18),
-                        label: Text(context.l10n.lyricsBackToCurrent),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: Colors.black.withValues(alpha: 0.6),
-                          foregroundColor: Colors.white,
-                          visualDensity: VisualDensity.compact,
+                  // Hidden: not read either (it only shows while following is paused).
+                  child: ExcludeSemantics(
+                    excluding: !paused,
+                    child: IgnorePointer(
+                      ignoring: !paused,
+                      child: AnimatedOpacity(
+                        opacity: paused ? 1 : 0,
+                        duration: dur,
+                        child: FilledButton.tonalIcon(
+                          onPressed: _backToCurrent,
+                          icon: const Icon(Icons.my_location, size: 18),
+                          label: Text(context.l10n.lyricsBackToCurrent),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: Colors.black.withValues(
+                              alpha: 0.6,
+                            ),
+                            foregroundColor: Colors.white,
+                            visualDensity: VisualDensity.compact,
+                          ),
                         ),
                       ),
                     ),
@@ -248,9 +254,14 @@ class _ScrollingLyricsState extends ConsumerState<ScrollingLyrics> {
     );
     final start = line.start;
     if (!synced || start == null) return body;
+    // Each line its own node ("…, selected" on the one being sung); a double tap jumps there. The
+    // current line is not a live region: it changes every few seconds and would talk over
+    // everything else.
     return Semantics(
+      container: true,
       button: true,
       selected: current,
+      onTapHint: context.l10n.a11yJumpToLine,
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         child: GestureDetector(

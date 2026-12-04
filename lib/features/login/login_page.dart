@@ -262,10 +262,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
             ],
           ),
+          // Announced when it changes ("Looking…", "None found").
           if (_found.isEmpty)
-            Text(
-              _discovering ? l.loginDiscovering : l.loginDiscoverNone,
-              style: TextStyle(color: Pm.muted, fontSize: 12),
+            Semantics(
+              liveRegion: true,
+              container: true,
+              child: Text(
+                _discovering ? l.loginDiscovering : l.loginDiscoverNone,
+                style: TextStyle(color: Pm.muted, fontSize: 12),
+              ),
             ),
           for (final s in _found)
             Material(
@@ -276,7 +281,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(6),
                 ),
-                leading: Icon(Icons.dns_outlined, color: Pm.accent),
+                leading: ExcludeSemantics(
+                  child: Icon(Icons.dns_outlined, color: Pm.accent),
+                ),
                 title: Text(
                   s.name,
                   maxLines: 1,
@@ -286,7 +293,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   s.hostLabel,
                   style: TextStyle(color: Pm.subdued, fontSize: 12),
                 ),
-                trailing: Icon(Icons.north_west, color: Pm.subdued, size: 18),
+                trailing: ExcludeSemantics(
+                  child: Icon(Icons.north_west, color: Pm.subdued, size: 18),
+                ),
                 onTap: _busy ? null : () => _useFound(s),
               ),
             ),
@@ -308,8 +317,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 height: 40,
                 child: Row(
                   children: [
-                    const Expanded(
-                      child: DragToMoveArea(child: SizedBox.expand()),
+                    // Not const: the test compiler rejects DragToMoveArea in a const
+                    // expression ("A const constructor can't have a body") once it rebuilds.
+                    // ignore: prefer_const_constructors
+                    // Mouse only: screen readers move the window with the system's own controls.
+                    Expanded(
+                      child: ExcludeSemantics(
+                        child: DragToMoveArea(child: const SizedBox.expand()),
+                      ),
                     ),
                     IconButton(
                       icon: Icon(Icons.close, size: 18, color: Pm.subdued),
@@ -360,15 +375,32 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           ),
                           const SizedBox(height: 32),
                           if (_error != null) ...[
-                            Container(
-                              padding: const EdgeInsets.all(12),
-                              color: const Color(0xFFE91429),
-                              child: Row(
-                                children: [
-                                  const Icon(Icons.error_outline, size: 20),
-                                  const SizedBox(width: 8),
-                                  Expanded(child: Text(_error!)),
-                                ],
+                            // Read out as soon as it appears.
+                            Semantics(
+                              liveRegion: true,
+                              container: true,
+                              child: Container(
+                                padding: const EdgeInsets.all(12),
+                                color: const Color(0xFFE91429),
+                                child: Row(
+                                  children: [
+                                    const ExcludeSemantics(
+                                      child: Icon(
+                                        Icons.error_outline,
+                                        size: 20,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        _error!,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                             const SizedBox(height: 16),
@@ -405,8 +437,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             onSubmitted: (_) => _busy ? null : _submit(),
                           ),
                           const SizedBox(height: 24),
-                          SizedBox(
-                            height: 48,
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 48),
                             child: FilledButton(
                               style: FilledButton.styleFrom(
                                 backgroundColor: Pm.accent,
@@ -424,16 +456,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                     )
                                   : Text(
                                       context.l10n.loginSubmit,
+                                      // Large text (18, bold): readable on every theme's accent.
                                       style: const TextStyle(
                                         fontWeight: FontWeight.w800,
-                                        fontSize: 16,
+                                        fontSize: 18,
                                       ),
                                     ),
                             ),
                           ),
                           const SizedBox(height: 12),
-                          SizedBox(
-                            height: 48,
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 48),
                             child: OutlinedButton.icon(
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: Pm.text,

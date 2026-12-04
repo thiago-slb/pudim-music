@@ -12,6 +12,7 @@ import '../../audio/sound_settings.dart';
 import '../../l10n/l10n.dart';
 import '../../ui/responsive.dart';
 import '../../ui/theme.dart';
+import '../../ui/widgets/a11y.dart';
 import '../../ui/widgets/actions.dart';
 import '../../ui/widgets/common.dart';
 import '../../ui/widgets/page_header.dart';
@@ -37,6 +38,7 @@ class EqualizerPage extends ConsumerWidget {
         Expanded(child: pageTitle(l.soundEqualizer, 32, maxLines: 1)),
         if (caps?.equalizer ?? false)
           Semantics(
+            container: true,
             label: l.soundEqualizer,
             child: Switch(
               value: eq.enabled,
@@ -248,51 +250,63 @@ class _Bands extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final n = ref.read(soundProvider.notifier);
+    final l = context.l10n;
     return SizedBox(
-      height: 240,
+      height: scaledHeight(context, 240, text: 30),
       child: Row(
         children: [
           for (var i = 0; i < caps.bands.length; i++)
             Expanded(
               child: Column(
                 children: [
-                  Text(
-                    formatDb(gains[i]).replaceAll(' dB', ''),
-                    style: TextStyle(
-                      color: Pm.subdued,
-                      fontSize: 11,
-                      fontFeatures: const [FontFeature.tabularFigures()],
+                  // The slider reads the band and its value; these labels are for the eye.
+                  ExcludeSemantics(
+                    child: Text(
+                      formatDb(gains[i]).replaceAll(' dB', ''),
+                      maxLines: 1,
+                      style: TextStyle(
+                        color: Pm.subdued,
+                        fontSize: 12,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
                   ),
                   Expanded(
-                    child: RotatedBox(
-                      quarterTurns: 3,
-                      child: SliderTheme(
-                        data: SliderTheme.of(context).copyWith(
-                          trackHeight: 3,
-                          overlayShape: const RoundSliderOverlayShape(
-                            overlayRadius: 14,
+                    // "60 Hz, +3.0 dB, slider"; up and down move it half a dB.
+                    child: Semantics(
+                      container: true,
+                      label: spokenHz(l, caps.bands[i]),
+                      child: RotatedBox(
+                        quarterTurns: 3,
+                        child: SliderTheme(
+                          data: SliderTheme.of(context).copyWith(
+                            trackHeight: 3,
+                            overlayShape: const RoundSliderOverlayShape(
+                              overlayRadius: 14,
+                            ),
                           ),
-                        ),
-                        child: Slider(
-                          value: gains[i].clamp(caps.minDb, caps.maxDb),
-                          min: caps.minDb,
-                          max: caps.maxDb,
-                          divisions: ((caps.maxDb - caps.minDb) * 2).round(),
-                          activeColor: Pm.accent,
-                          semanticFormatterCallback: (v) =>
-                              '${_hz(caps.bands[i])}Hz ${formatDb(v)}',
-                          onChanged: (v) {
-                            HapticFeedback.selectionClick();
-                            n.updateEq((e) => e.setBand(caps.bands, i, v));
-                          },
+                          child: Slider(
+                            value: gains[i].clamp(caps.minDb, caps.maxDb),
+                            min: caps.minDb,
+                            max: caps.maxDb,
+                            divisions: ((caps.maxDb - caps.minDb) * 2).round(),
+                            activeColor: Pm.accent,
+                            semanticFormatterCallback: formatDb,
+                            onChanged: (v) {
+                              HapticFeedback.selectionClick();
+                              n.updateEq((e) => e.setBand(caps.bands, i, v));
+                            },
+                          ),
                         ),
                       ),
                     ),
                   ),
-                  Text(
-                    _hz(caps.bands[i]),
-                    style: TextStyle(color: Pm.subdued, fontSize: 11),
+                  ExcludeSemantics(
+                    child: Text(
+                      _hz(caps.bands[i]),
+                      maxLines: 1,
+                      style: TextStyle(color: Pm.subdued, fontSize: 12),
+                    ),
                   ),
                 ],
               ),

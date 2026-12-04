@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -627,6 +628,21 @@ class _UpcomingList extends ConsumerWidget {
         showAlbum: false,
         queueIndex: qi,
         onPlay: () => c.jumpTo(qi),
+        // Reorder and remove without dragging or swiping (screen readers, switch access).
+        extraActions: editable
+            ? {
+                if (qi > q.index + 1)
+                  CustomSemanticsAction(label: l.a11yMoveUp): () =>
+                      c.moveTo(qi, qi - 1),
+                if (qi < q.queue.length - 1)
+                  CustomSemanticsAction(label: l.a11yMoveDown): () =>
+                      c.moveTo(qi, qi + 1),
+                CustomSemanticsAction(
+                  label: l.widgetActionsRemoveFromQueue,
+                ): () =>
+                    removeFromQueueWithUndo(context, ref, qi),
+              }
+            : null,
         dragHandle: editable && compact
             ? ReorderableDragStartListener(
                 index: i,

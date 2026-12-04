@@ -7,6 +7,7 @@ import '../../state/offline.dart';
 import '../../state/session.dart';
 import '../../l10n/l10n.dart';
 import '../theme.dart';
+import 'a11y.dart';
 import 'offline_button.dart';
 import 'theme_bits.dart';
 import 'themed.dart';
@@ -104,7 +105,7 @@ class QualityChip extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: FontWeight.w700,
           color: flac ? Colors.white : Pm.subdued,
         ),
@@ -118,16 +119,25 @@ class GreenPlayButton extends StatelessWidget {
   final double size;
   final bool playing;
   final VoidCallback onPressed;
+
+  /// What a screen reader says instead of "Play"/"Pause".
+  final String? semanticLabel;
   const GreenPlayButton({
     super.key,
     this.size = 56,
     this.playing = false,
+    this.semanticLabel,
     required this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) => HoverScale(
-    child: ThemedPlayButton(size: size, playing: playing, onPressed: onPressed),
+    child: ThemedPlayButton(
+      size: size,
+      playing: playing,
+      semanticLabel: semanticLabel,
+      onPressed: onPressed,
+    ),
   );
 }
 
@@ -179,13 +189,17 @@ class _TextLinkState extends State<TextLink> {
           : MouseCursor.defer,
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: Text(
-          widget.text,
-          style: style,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+      // Read as a link (an inline text link, which the tap target size rules exempt).
+      child: Semantics(
+        link: widget.onTap != null,
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: Text(
+            widget.text,
+            style: style,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ),
     );
@@ -318,6 +332,9 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
+/// Transparent space above and below a [Chip2] pill, so its tap target is 48 dp tall.
+const double _pillTapPad = 8;
+
 class Chip2 extends StatelessWidget {
   final String label;
   final bool selected;
@@ -361,7 +378,10 @@ class Chip2 extends StatelessWidget {
         ),
         selected ? t.onAccent : t.text,
       ),
-      UiStyle.glass => (glassPill(selected: selected), Colors.white),
+      UiStyle.glass => (
+        glassPill(selected: selected),
+        glassPillText(selected: selected),
+      ),
       UiStyle.night => (
         BoxDecoration(
           color: selected ? t.text : t.highlight,
@@ -373,43 +393,61 @@ class Chip2 extends StatelessWidget {
     final retro = t.style == UiStyle.retro;
     return Padding(
       padding: EdgeInsets.only(right: gap),
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: onTap,
-          // As wide as the label: no alignment here, which made the pill take the whole line
-          // inside a Wrap (pills stacked one under the other). Grows with large system fonts.
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 32),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-            decoration: deco,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (icon != null) ...[
-                  IconTheme(
-                    data: IconThemeData(color: fg, size: 18),
-                    child: icon!,
-                  ),
-                  const SizedBox(width: 6),
-                ],
-                Flexible(
-                  child: Text(
-                    retro ? label.toUpperCase() : label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: fg,
-                      fontSize: retro ? 12.5 : 14,
-                      fontWeight: t.style == UiStyle.wave && selected
-                          ? FontWeight.w800
-                          : FontWeight.w500,
-                      letterSpacing: retro ? 1 : null,
-                      height: 1.2,
-                    ),
-                  ),
+      // A filter or choice: read as "Label, selected, button".
+      child: Semantics(
+        container: true,
+        button: true,
+        selected: selected,
+        label: label,
+        onTap: onTap,
+        excludeSemantics: true,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            // A 48 dp tap target: transparent space above and below the 32 dp pill (as Material
+            // chips do); [PillBar] overlaps its rows by that space so they look as before.
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: _pillTapPad),
+              // As wide as the label: no alignment here, which made the pill take the whole line
+              // inside a Wrap (pills stacked one under the other). Grows with large system fonts.
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 32),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 6,
                 ),
-              ],
+                decoration: deco,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (icon != null) ...[
+                      IconTheme(
+                        data: IconThemeData(color: fg, size: 18),
+                        child: icon!,
+                      ),
+                      const SizedBox(width: 6),
+                    ],
+                    Flexible(
+                      child: Text(
+                        retro ? label.toUpperCase() : label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: fg,
+                          fontSize: retro ? 12.5 : 14,
+                          fontWeight: t.style == UiStyle.wave && selected
+                              ? FontWeight.w800
+                              : FontWeight.w500,
+                          letterSpacing: retro ? 1 : null,
+                          height: 1.2,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -455,7 +493,8 @@ class PillBar extends StatelessWidget {
           )
         : Wrap(
             spacing: 8,
-            runSpacing: 8,
+            // 8 between pills as drawn: their transparent tap space overlaps.
+            runSpacing: 8 - 2 * _pillTapPad,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: children,
           ),
@@ -469,7 +508,8 @@ class ChipBar extends StatelessWidget {
   const ChipBar({
     super.key,
     required this.children,
-    this.padding = const EdgeInsets.only(top: 4, bottom: 16),
+    // The pills' own tap space (8 above and below) counts towards this.
+    this.padding = const EdgeInsets.only(bottom: 16 - _pillTapPad),
   });
 
   @override
@@ -547,6 +587,10 @@ class IconBtn extends StatelessWidget {
   final double size;
   final Color? color;
   final bool active;
+
+  /// On/off buttons (shuffle, repeat, like): a screen reader reads [toggleLabel] as a switch that
+  /// is on when [active], instead of the tooltip (which names the action).
+  final String? toggleLabel;
   const IconBtn(
     this.icon, {
     super.key,
@@ -555,22 +599,35 @@ class IconBtn extends StatelessWidget {
     this.size = 20,
     this.color,
     this.active = false,
+    this.toggleLabel,
   });
 
   @override
   Widget build(BuildContext context) {
+    final btn = _button();
+    final label = toggleLabel;
+    if (label == null) return btn;
+    return ToggleSemantics(
+      label: label,
+      toggled: active,
+      onTap: onPressed,
+      child: btn,
+    );
+  }
+
+  Widget _button() {
     final c = color ?? (active ? Pm.accent : Pm.subdued);
-    return Tooltip(
-      message: tooltip,
-      child: IconButton(
-        onPressed: onPressed,
-        icon: Icon(icon, size: size),
-        color: c,
-        hoverColor: Colors.transparent,
-        style: ButtonStyle(
-          foregroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.hovered) && !active ? Pm.text : c,
-          ),
+    // The button's own tooltip: also its label for screen readers (a Tooltip around it would
+    // label the parent instead).
+    return IconButton(
+      tooltip: tooltip,
+      onPressed: onPressed,
+      icon: Icon(icon, size: size),
+      color: c,
+      hoverColor: Colors.transparent,
+      style: ButtonStyle(
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.hovered) && !active ? Pm.text : c,
         ),
       ),
     );
@@ -583,9 +640,23 @@ class UserAvatar extends ConsumerWidget {
   const UserAvatar({super.key, this.size = 32});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return GestureDetector(
-      onTap: () => context.go('/settings'),
-      child: MyPhoto(size: size),
+    void open() => context.go('/settings');
+    return ButtonSemantics(
+      label: context.l10n.commonSettings,
+      onTap: open,
+      // A 48 dp tap target (Android and iOS guidelines) around the smaller photo, which stays at
+      // the start of the box; callers leave no extra gap after it.
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: open,
+        child: SizedBox.square(
+          dimension: size < 48 ? 48 : size,
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: MyPhoto(size: size),
+          ),
+        ),
+      ),
     );
   }
 }

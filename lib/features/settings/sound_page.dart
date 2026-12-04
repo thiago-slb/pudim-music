@@ -130,12 +130,20 @@ class SoundPage extends ConsumerWidget {
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Switch(
-                    value: s.eq.enabled,
-                    activeTrackColor: Pm.accent,
-                    onChanged: (v) => n.updateEq((e) => e.copyWith(enabled: v)),
+                  // Its own node (the row opens the equalizer page).
+                  Semantics(
+                    container: true,
+                    label: l.soundEqualizer,
+                    child: Switch(
+                      value: s.eq.enabled,
+                      activeTrackColor: Pm.accent,
+                      onChanged: (v) =>
+                          n.updateEq((e) => e.copyWith(enabled: v)),
+                    ),
                   ),
-                  Icon(Icons.chevron_right, color: Pm.subdued),
+                  ExcludeSemantics(
+                    child: Icon(Icons.chevron_right, color: Pm.subdued),
+                  ),
                 ],
               ),
             )
@@ -264,13 +272,19 @@ class SoundRow extends StatelessWidget {
         ],
       ),
     );
-    if (onTap == null) return body;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(6),
-        onTap: onTap,
-        child: body,
+    // A switch is read with its row ("Surround, …, switch, on"); other controls stay separate.
+    Widget node(Widget w) => trailing is Switch
+        ? MergeSemantics(child: w)
+        : Semantics(container: true, button: onTap != null, child: w);
+    if (onTap == null) return node(body);
+    return node(
+      Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(6),
+          onTap: onTap,
+          child: body,
+        ),
       ),
     );
   }
@@ -327,34 +341,41 @@ class DbSlider extends StatelessWidget {
     final f = format ?? formatDb;
     final v = value.clamp(min, max);
     final steps = ((max - min) * 2).round();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(child: Text(label, style: const TextStyle(fontSize: 14))),
-            Text(
-              f(v),
-              style: TextStyle(
-                color: Pm.subdued,
-                fontFeatures: const [FontFeature.tabularFigures()],
+    // One node: "Pre-amp, +0.0 dB, slider" (with the hint), adjusted half a dB at a time.
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(label, style: const TextStyle(fontSize: 14)),
               ),
-            ),
-          ],
-        ),
-        Slider(
-          value: v,
-          min: min,
-          max: max,
-          divisions: steps > 0 ? steps : null,
-          label: f(v),
-          semanticFormatterCallback: f,
-          activeColor: Pm.accent,
-          onChanged: onChanged,
-        ),
-        if (hint != null)
-          Text(hint!, style: TextStyle(color: Pm.subdued, fontSize: 12)),
-      ],
+              ExcludeSemantics(
+                child: Text(
+                  f(v),
+                  style: TextStyle(
+                    color: Pm.subdued,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Slider(
+            value: v,
+            min: min,
+            max: max,
+            divisions: steps > 0 ? steps : null,
+            label: f(v),
+            semanticFormatterCallback: f,
+            activeColor: Pm.accent,
+            onChanged: onChanged,
+          ),
+          if (hint != null)
+            Text(hint!, style: TextStyle(color: Pm.subdued, fontSize: 12)),
+        ],
+      ),
     );
   }
 }

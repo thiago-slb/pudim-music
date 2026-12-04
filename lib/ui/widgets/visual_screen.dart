@@ -189,7 +189,9 @@ class _VisualScreenState extends ConsumerState<VisualScreen> {
   void _scheduleHide() {
     _hide?.cancel();
     _hide = Timer(const Duration(seconds: 4), () {
-      if (mounted) setState(() => _controls = false);
+      // With a screen reader on the controls stay: hidden ones could not be reached.
+      if (!mounted || MediaQuery.accessibleNavigationOf(context)) return;
+      setState(() => _controls = false);
     });
   }
 
@@ -266,20 +268,26 @@ class _VisualScreenState extends ConsumerState<VisualScreen> {
                   children: [
                     Positioned.fromRect(
                       rect: e,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: _toggleControls,
-                        onHorizontalDragEnd: (d) {
-                          final v = d.primaryVelocity ?? 0;
-                          if (v.abs() > 200) _switch(v < 0 ? 1 : -1);
-                        },
-                        child: AmbientVisual(
-                          playing: q.playing,
-                          kind: kind,
-                          seed: cur?.id ?? '',
-                          source: fx.source,
-                          position: _positionOf(ref),
-                          lowPower: fx.lowPower,
+                      child: Semantics(
+                        container: true,
+                        button: !_controls,
+                        label: _controls ? null : context.l10n.a11yShowControls,
+                        onTap: _controls ? null : _toggleControls,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: _toggleControls,
+                          onHorizontalDragEnd: (d) {
+                            final v = d.primaryVelocity ?? 0;
+                            if (v.abs() > 200) _switch(v < 0 ? 1 : -1);
+                          },
+                          child: AmbientVisual(
+                            playing: q.playing,
+                            kind: kind,
+                            seed: cur?.id ?? '',
+                            source: fx.source,
+                            position: _positionOf(ref),
+                            lowPower: fx.lowPower,
+                          ),
                         ),
                       ),
                     ),
@@ -340,29 +348,32 @@ class _VisualScreenState extends ConsumerState<VisualScreen> {
                     ),
                     Positioned.fromRect(
                       rect: e,
-                      child: IgnorePointer(
-                        ignoring: !_controls,
-                        child: AnimatedOpacity(
-                          opacity: _controls ? 1 : 0,
-                          duration: const Duration(milliseconds: 250),
-                          child: _Controls(
-                            track: cur,
-                            playing: q.playing,
-                            onClose: () => Navigator.of(context).maybePop(),
-                            onSettings: _openSettings,
-                            onSwitch: () => _switch(1),
-                            onPrevious: () {
-                              unawaited(player.previous());
-                              _scheduleHide();
-                            },
-                            onPlay: () {
-                              unawaited(player.togglePlay());
-                              _scheduleHide();
-                            },
-                            onNext: () {
-                              unawaited(player.next());
-                              _scheduleHide();
-                            },
+                      child: ExcludeSemantics(
+                        excluding: !_controls,
+                        child: IgnorePointer(
+                          ignoring: !_controls,
+                          child: AnimatedOpacity(
+                            opacity: _controls ? 1 : 0,
+                            duration: const Duration(milliseconds: 250),
+                            child: _Controls(
+                              track: cur,
+                              playing: q.playing,
+                              onClose: () => Navigator.of(context).maybePop(),
+                              onSettings: _openSettings,
+                              onSwitch: () => _switch(1),
+                              onPrevious: () {
+                                unawaited(player.previous());
+                                _scheduleHide();
+                              },
+                              onPlay: () {
+                                unawaited(player.togglePlay());
+                                _scheduleHide();
+                              },
+                              onNext: () {
+                                unawaited(player.next());
+                                _scheduleHide();
+                              },
+                            ),
                           ),
                         ),
                       ),
@@ -553,6 +564,7 @@ class _Controls extends StatelessWidget {
                   children: [
                     IconButton(
                       iconSize: 36,
+                      tooltip: context.l10n.a11yPrevious,
                       icon: const Icon(
                         Icons.skip_previous,
                         color: Colors.white,
@@ -562,6 +574,9 @@ class _Controls extends StatelessWidget {
                     const SizedBox(width: 16),
                     IconButton(
                       iconSize: 56,
+                      tooltip: playing
+                          ? context.l10n.commonPause
+                          : context.l10n.commonPlay,
                       icon: Icon(
                         playing ? Icons.pause_circle : Icons.play_circle,
                         color: Colors.white,
@@ -571,6 +586,7 @@ class _Controls extends StatelessWidget {
                     const SizedBox(width: 16),
                     IconButton(
                       iconSize: 36,
+                      tooltip: context.l10n.playerBarForward,
                       icon: const Icon(Icons.skip_next, color: Colors.white),
                       onPressed: onNext,
                     ),

@@ -26,7 +26,7 @@ void main() {
             const SizedBox(width: 12),
             ThemedPlayButton(light: true, playing: true, onPressed: () {}),
             const SizedBox(width: 12),
-            const RetroKey(Icons.skip_next),
+            const RetroKey(Icons.skip_next, label: 'Next'),
             const SizedBox(width: 12),
             const LevelBars(playing: false),
             const SizedBox(width: 12),

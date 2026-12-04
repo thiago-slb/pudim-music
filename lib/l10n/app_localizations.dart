@@ -4862,6 +4862,156 @@ abstract class L10n {
   /// In pt, this message translates to:
   /// **'Voltar à linha atual'**
   String get lyricsBackToCurrent;
+
+  /// No description provided for @a11yTrackPosition.
+  ///
+  /// In pt, this message translates to:
+  /// **'Posição na música'**
+  String get a11yTrackPosition;
+
+  /// No description provided for @a11ySeekValue.
+  ///
+  /// In pt, this message translates to:
+  /// **'{position} de {duration}'**
+  String a11ySeekValue(String position, String duration);
+
+  /// No description provided for @a11yShuffle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordem aleatória'**
+  String get a11yShuffle;
+
+  /// No description provided for @a11ySmartShuffle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordem aleatória inteligente'**
+  String get a11ySmartShuffle;
+
+  /// No description provided for @a11yRepeatOff.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repetir: desligado'**
+  String get a11yRepeatOff;
+
+  /// No description provided for @a11yRepeatAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repetir: todas'**
+  String get a11yRepeatAll;
+
+  /// No description provided for @a11yRepeatOne.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repetir: uma'**
+  String get a11yRepeatOne;
+
+  /// No description provided for @a11yLike.
+  ///
+  /// In pt, this message translates to:
+  /// **'Curtir'**
+  String get a11yLike;
+
+  /// No description provided for @a11yPrevious.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anterior'**
+  String get a11yPrevious;
+
+  /// No description provided for @a11yMiniPlayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tocando agora: {title}, {artist}'**
+  String a11yMiniPlayer(String title, String artist);
+
+  /// No description provided for @a11yOpenNowPlaying.
+  ///
+  /// In pt, this message translates to:
+  /// **'abrir a tela Tocando agora'**
+  String get a11yOpenNowPlaying;
+
+  /// No description provided for @a11yVolume.
+  ///
+  /// In pt, this message translates to:
+  /// **'Volume'**
+  String get a11yVolume;
+
+  /// No description provided for @a11yHertz.
+  ///
+  /// In pt, this message translates to:
+  /// **'{value} Hz'**
+  String a11yHertz(String value);
+
+  /// No description provided for @a11yKilohertz.
+  ///
+  /// In pt, this message translates to:
+  /// **'{value} kHz'**
+  String a11yKilohertz(String value);
+
+  /// No description provided for @a11yPlayingNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'tocando agora'**
+  String get a11yPlayingNow;
+
+  /// No description provided for @a11yLiked.
+  ///
+  /// In pt, this message translates to:
+  /// **'curtida'**
+  String get a11yLiked;
+
+  /// No description provided for @a11yDownloaded.
+  ///
+  /// In pt, this message translates to:
+  /// **'baixada'**
+  String get a11yDownloaded;
+
+  /// No description provided for @a11yFromCatalog.
+  ///
+  /// In pt, this message translates to:
+  /// **'do catálogo'**
+  String get a11yFromCatalog;
+
+  /// No description provided for @a11yRecommended.
+  ///
+  /// In pt, this message translates to:
+  /// **'recomendada'**
+  String get a11yRecommended;
+
+  /// No description provided for @a11yMoveUp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mover para cima'**
+  String get a11yMoveUp;
+
+  /// No description provided for @a11yMoveDown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mover para baixo'**
+  String get a11yMoveDown;
+
+  /// No description provided for @a11yShowControls.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar controles'**
+  String get a11yShowControls;
+
+  /// No description provided for @a11yJumpToLine.
+  ///
+  /// In pt, this message translates to:
+  /// **'ir para esta linha'**
+  String get a11yJumpToLine;
+
+  /// No description provided for @a11yStop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parar'**
+  String get a11yStop;
+
+  /// No description provided for @a11ySend.
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar'**
+  String get a11ySend;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

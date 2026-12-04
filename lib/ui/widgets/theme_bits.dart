@@ -2,7 +2,9 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/l10n.dart';
 import '../theme.dart';
+import 'a11y.dart';
 
 /// Background of the player bar and mini player for the theme in use.
 BoxDecoration playerBarDecoration({BorderRadius? radius}) {
@@ -80,32 +82,38 @@ class _LevelBarsState extends State<LevelBars>
   @override
   Widget build(BuildContext context) {
     if (!Pm.current.eqBars) return const SizedBox.shrink();
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (_, _) => Row(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          for (var i = 0; i < 5; i++)
-            Container(
-              width: 3,
-              margin: const EdgeInsets.only(right: 2),
-              height:
-                  widget.height *
-                  (widget.playing
-                      ? 0.25 +
-                            0.75 *
-                                (0.5 +
-                                        0.5 *
-                                            sin(
-                                              _c.value * 2 * pi * (1 + i % 3) +
-                                                  i * 1.7,
-                                            ))
-                                    .abs()
-                      : 0.15),
-              color: Pm.accent,
-            ),
-        ],
+    // Decorative: nothing for a screen reader.
+    return ExcludeSemantics(
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (_, _) => Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            for (var i = 0; i < 5; i++)
+              Container(
+                width: 3,
+                margin: const EdgeInsets.only(right: 2),
+                height:
+                    widget.height *
+                    (widget.playing
+                        ? 0.25 +
+                              0.75 *
+                                  (0.5 +
+                                          0.5 *
+                                              sin(
+                                                _c.value *
+                                                        2 *
+                                                        pi *
+                                                        (1 + i % 3) +
+                                                    i * 1.7,
+                                              ))
+                                      .abs()
+                        : 0.15),
+                color: Pm.accent,
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -149,15 +157,45 @@ BoxDecoration glass({required BorderRadius radius, Color? tint}) {
 
 /// Glass pill (filters, sort button): a glossy capsule like the play orb. Selected glows in the
 /// accent; the rest are the same gloss in a deep tint of it.
+///
+/// Pills carry text, so their gloss is gentler than the orb's: the selected one stays light from
+/// top to bottom (dark text, [glassPillText]) and the rest stay dark (white text), both at least
+/// 4.5:1 against every band of the gradient.
 BoxDecoration glassPill({required bool selected, double radius = 32}) {
   final r = BorderRadius.circular(radius);
-  if (selected) return glass(radius: r);
-  final d = glass(radius: r, tint: Color.lerp(Pm.accent, Colors.black, 0.5));
-  return d.copyWith(
-    border: Border.all(color: Pm.accent.withValues(alpha: 0.45)),
-    boxShadow: const [],
+  final c = selected ? Pm.accent : Color.lerp(Pm.accent, Colors.black, 0.5)!;
+  return BoxDecoration(
+    borderRadius: r,
+    gradient: LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: selected
+          ? [
+              Color.lerp(c, Colors.white, 0.4)!,
+              Color.lerp(c, Colors.white, 0.1)!,
+              c,
+              Color.lerp(c, Colors.white, 0.15)!,
+            ]
+          : [
+              Color.lerp(c, Colors.white, 0.15)!,
+              c,
+              Color.lerp(c, Colors.black, 0.4)!,
+              Color.lerp(c, Colors.black, 0.2)!,
+            ],
+      stops: const [0, 0.48, 0.52, 1],
+    ),
+    border: Border.all(
+      color: selected ? Colors.white38 : Pm.accent.withValues(alpha: 0.45),
+    ),
+    boxShadow: selected
+        ? [BoxShadow(color: c.withValues(alpha: 0.45), blurRadius: 14)]
+        : const [],
   );
 }
+
+/// Text color on a [glassPill].
+Color glassPillText({required bool selected}) =>
+    selected ? Pm.onAccent : Colors.white;
 
 /// The theme's main play/pause button: round (night, ruby, wave), bevelled key (retro) or
 /// glossy orb (glass).
@@ -169,28 +207,53 @@ class ThemedPlayButton extends StatelessWidget {
 
   /// Light button on dark backgrounds (Now Playing) instead of the accent color.
   final bool light;
+
+  /// What a screen reader says instead of "Play"/"Pause" (e.g. "Play Album name").
+  final String? semanticLabel;
   const ThemedPlayButton({
     super.key,
     this.size = 56,
     this.playing = false,
     this.busy = false,
     this.light = false,
+    this.semanticLabel,
     required this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Looked up softly: theme previews draw the button outside the localized app.
+    final l = Localizations.of<L10n>(context, L10n);
+    return ButtonSemantics(
+      label:
+          semanticLabel ??
+          (l == null ? '' : (playing ? l.commonPause : l.commonPlay)),
+      onTap: onPressed,
+      child: _button(),
+    );
+  }
+
+  Widget _button() {
     final icon = playing ? Icons.pause_rounded : Icons.play_arrow_rounded;
     switch (Pm.current.style) {
       case UiStyle.retro:
+        // A big key is drawn shorter than it is wide; its tap target is still 48 dp tall.
+        final h = size * 0.75;
         return GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: onPressed,
-          child: Container(
+          child: SizedBox(
             width: size,
-            height: size * 0.75,
-            decoration: bevel(),
-            alignment: Alignment.center,
-            child: Icon(icon, color: Pm.accent, size: size * 0.5),
+            height: size >= 48 && h < 48 ? 48 : h,
+            child: Center(
+              child: Container(
+                width: size,
+                height: h,
+                decoration: bevel(),
+                alignment: Alignment.center,
+                child: Icon(icon, color: Pm.accent, size: size * 0.5),
+              ),
+            ),
           ),
         );
       case UiStyle.glass:
@@ -253,12 +316,20 @@ class RetroKey extends StatefulWidget {
   final VoidCallback? onPressed;
   final bool on;
   final double width;
+
+  /// What the key does, for screen readers and as a tooltip.
+  final String label;
+
+  /// Shuffle and repeat keys: read as a switch, on or off ([on]).
+  final bool toggle;
   const RetroKey(
     this.icon, {
     super.key,
+    required this.label,
     this.onPressed,
     this.on = false,
     this.width = 40,
+    this.toggle = false,
   });
 
   @override
@@ -268,25 +339,43 @@ class RetroKey extends StatefulWidget {
 class _RetroKeyState extends State<RetroKey> {
   bool _down = false;
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTapDown: (_) => setState(() => _down = true),
-    onTapCancel: () => setState(() => _down = false),
-    onTapUp: (_) {
-      setState(() => _down = false);
-      widget.onPressed?.call();
-    },
-    child: Container(
-      width: widget.width,
-      height: 28,
-      decoration: bevel(pressed: _down),
-      alignment: Alignment.center,
-      child: Icon(
-        widget.icon,
-        size: 18,
-        color: widget.on ? Pm.accent : Pm.text,
+  Widget build(BuildContext context) {
+    final key = Tooltip(
+      message: widget.label,
+      excludeFromSemantics: true,
+      child: GestureDetector(
+        onTapDown: (_) => setState(() => _down = true),
+        onTapCancel: () => setState(() => _down = false),
+        onTapUp: (_) {
+          setState(() => _down = false);
+          widget.onPressed?.call();
+        },
+        child: Container(
+          width: widget.width,
+          height: 28,
+          decoration: bevel(pressed: _down),
+          alignment: Alignment.center,
+          child: Icon(
+            widget.icon,
+            size: 18,
+            color: widget.on ? Pm.accent : Pm.text,
+          ),
+        ),
       ),
-    ),
-  );
+    );
+    return widget.toggle
+        ? ToggleSemantics(
+            label: widget.label,
+            toggled: widget.on,
+            onTap: widget.onPressed,
+            child: key,
+          )
+        : ButtonSemantics(
+            label: widget.label,
+            onTap: widget.onPressed,
+            child: key,
+          );
+  }
 }
 
 /// Text that scrolls sideways when it does not fit (the LCD title).

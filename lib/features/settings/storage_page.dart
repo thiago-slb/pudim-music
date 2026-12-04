@@ -173,45 +173,62 @@ class _UsageBar extends StatelessWidget {
     final caches = r.imageCacheBytes + r.pageCacheBytes;
     final free = r.freeBytes;
     final total = r.downloadBytes + caches + (free ?? 0);
-    Widget legend(Color c, String label, String value) => Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Row(
-        children: [
-          Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(color: c, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 8),
-          Expanded(child: Text(label, style: const TextStyle(fontSize: 14))),
-          Text(value, style: TextStyle(color: Pm.subdued, fontSize: 13)),
-        ],
+    // Each line read as one: "Downloads, 1.4 GB".
+    Widget legend(Color c, String label, String value) => MergeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Row(
+          children: [
+            Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+            ),
+            const SizedBox(width: 8),
+            Expanded(child: Text(label, style: const TextStyle(fontSize: 14))),
+            Text(value, style: TextStyle(color: Pm.subdued, fontSize: 13)),
+          ],
+        ),
       ),
     );
     final cacheColor = Pm.accent.withValues(alpha: 0.45);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          context.fmtSize(r.downloadBytes),
-          style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
-        ),
-        Text(
-          l.commonSongCount(r.trackCount),
-          style: TextStyle(color: Pm.subdued, fontSize: 13),
+        // "1.4 GB, 320 songs" in one reading.
+        MergeSemantics(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.fmtSize(r.downloadBytes),
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                l.commonSongCount(r.trackCount),
+                style: TextStyle(color: Pm.subdued, fontSize: 13),
+              ),
+            ],
+          ),
         ),
         if (free != null && total > 0) ...[
           const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: SizedBox(
-              height: 8,
-              child: Row(
-                children: [
-                  _segment(r.downloadBytes, total, Pm.accent),
-                  _segment(caches, total, cacheColor),
-                  _segment(free, total, Pm.highlight),
-                ],
+          // The bar only draws the lines below it, which are read instead.
+          ExcludeSemantics(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: SizedBox(
+                height: 8,
+                child: Row(
+                  children: [
+                    _segment(r.downloadBytes, total, Pm.accent),
+                    _segment(caches, total, cacheColor),
+                    _segment(free, total, Pm.highlight),
+                  ],
+                ),
               ),
             ),
           ),
@@ -282,8 +299,13 @@ class _Row extends StatelessWidget {
     this.onTap,
   });
 
+  // The row's text is one node (a button when it opens something); the control beside it is
+  // read on its own.
   @override
-  Widget build(BuildContext context) => InkWell(
+  Widget build(BuildContext context) =>
+      Semantics(container: true, button: onTap != null, child: _ink());
+
+  Widget _ink() => InkWell(
     onTap: onTap,
     borderRadius: BorderRadius.circular(6),
     child: Padding(

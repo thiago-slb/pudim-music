@@ -137,7 +137,6 @@ class LibrarySidebar extends ConsumerWidget {
                     child: Row(
                       children: [
                         const UserAvatar(),
-                        const SizedBox(width: 12),
                         Expanded(
                           child: pageTitle(
                             l10n.commonYourLibrary,
@@ -172,7 +171,7 @@ class LibrarySidebar extends ConsumerWidget {
             // sideways-scrolling line that grows with large system fonts.
             PillBar(
               scroll: true,
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 2),
               children: [
                 for (final f in [
                   LibFilter.playlists,
@@ -477,6 +476,12 @@ class _SortMenu extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final retro = Pm.current.style == UiStyle.retro;
+    // On the glass capsule the text is white, which every band of its gloss sets off.
+    final fg = switch (Pm.current.style) {
+      UiStyle.retro => Pm.accent,
+      UiStyle.glass => glassPillText(selected: false),
+      _ => Pm.subdued,
+    };
     String label(LibSort s) => switch (s) {
       LibSort.recents => l10n.sidebarSortRecents,
       LibSort.added => l10n.sidebarSortAdded,
@@ -510,27 +515,31 @@ class _SortMenu extends ConsumerWidget {
             ),
           ),
       ],
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        decoration: _sortDeco(),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              retro ? label(sort).toUpperCase() : label(sort),
-              style: TextStyle(
-                color: retro ? Pm.accent : Pm.subdued,
-                fontSize: retro ? 12 : 13,
-                letterSpacing: retro ? 1 : null,
-              ),
+      // 48 dp tall to tap (the search button beside it is as tall), the frame as drawn before.
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Align(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            decoration: _sortDeco(),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  retro ? label(sort).toUpperCase() : label(sort),
+                  style: TextStyle(
+                    color: fg,
+                    fontSize: retro ? 12 : 13,
+                    letterSpacing: retro ? 1 : null,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Icon(Icons.format_list_bulleted, size: 16, color: fg),
+              ],
             ),
-            const SizedBox(width: 6),
-            Icon(
-              Icons.format_list_bulleted,
-              size: 16,
-              color: retro ? Pm.accent : Pm.subdued,
-            ),
-          ],
+          ),
         ),
       ),
     );

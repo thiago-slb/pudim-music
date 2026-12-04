@@ -224,10 +224,7 @@ class HomePage extends ConsumerWidget {
               padding: EdgeInsets.symmetric(horizontal: inner),
               child: Row(
                 children: [
-                  if (isCompact(context)) ...[
-                    const UserAvatar(),
-                    const SizedBox(width: 12),
-                  ],
+                  if (isCompact(context)) ...[const UserAvatar()],
                   // Chips scroll sideways when the row is too narrow, so the chat and downloads
                   // icons on the right always stay whole.
                   Expanded(
@@ -487,7 +484,7 @@ class _RadioCardState extends ConsumerState<_RadioCard> {
                         context.l10n.homeRadioBadge,
                         style: const TextStyle(
                           color: Colors.black,
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.5,
                         ),

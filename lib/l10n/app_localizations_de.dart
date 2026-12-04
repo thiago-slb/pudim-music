@@ -2961,4 +2961,87 @@ class L10nDe extends L10n {
 
   @override
   String get lyricsBackToCurrent => 'Zur aktuellen Zeile';
+
+  @override
+  String get a11yTrackPosition => 'Position im Titel';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$position von $duration';
+  }
+
+  @override
+  String get a11yShuffle => 'Zufallswiedergabe';
+
+  @override
+  String get a11ySmartShuffle => 'Smarte Zufallswiedergabe';
+
+  @override
+  String get a11yRepeatOff => 'Wiederholen: aus';
+
+  @override
+  String get a11yRepeatAll => 'Wiederholen: alle';
+
+  @override
+  String get a11yRepeatOne => 'Wiederholen: einen Titel';
+
+  @override
+  String get a11yLike => 'Gefällt mir';
+
+  @override
+  String get a11yPrevious => 'Zurück';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return 'Läuft gerade: $title, $artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => '„Läuft gerade“ öffnen';
+
+  @override
+  String get a11yVolume => 'Lautstärke';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => 'läuft gerade';
+
+  @override
+  String get a11yLiked => 'gefällt dir';
+
+  @override
+  String get a11yDownloaded => 'heruntergeladen';
+
+  @override
+  String get a11yFromCatalog => 'aus dem Katalog';
+
+  @override
+  String get a11yRecommended => 'empfohlen';
+
+  @override
+  String get a11yMoveUp => 'Nach oben';
+
+  @override
+  String get a11yMoveDown => 'Nach unten';
+
+  @override
+  String get a11yShowControls => 'Steuerung anzeigen';
+
+  @override
+  String get a11yJumpToLine => 'zu dieser Zeile springen';
+
+  @override
+  String get a11yStop => 'Stopp';
+
+  @override
+  String get a11ySend => 'Senden';
 }

@@ -242,24 +242,30 @@ class _ArtistPageState extends ConsumerState<ArtistPage> {
                       },
                     ),
                     const SizedBox(width: 8),
-                    OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: Pm.text,
-                        side: BorderSide(color: Pm.muted),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 12,
+                    // Shrinks (the label cut short) rather than push the row off screen with
+                    // large system text.
+                    Flexible(
+                      child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: Pm.text,
+                          side: BorderSide(color: Pm.muted),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
                         ),
-                      ),
-                      onPressed: () async {
-                        await toggleFavorite(context, ref, a);
-                        ref.invalidate(_artistProvider(widget.id));
-                      },
-                      child: Text(
-                        a.favorite
-                            ? context.l10n.commonFollowing
-                            : context.l10n.commonFollow,
-                        style: const TextStyle(fontWeight: FontWeight.w700),
+                        onPressed: () async {
+                          await toggleFavorite(context, ref, a);
+                          ref.invalidate(_artistProvider(widget.id));
+                        },
+                        child: Text(
+                          a.favorite
+                              ? context.l10n.commonFollowing
+                              : context.l10n.commonFollow,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
                       ),
                     ),
                     Builder(
@@ -334,26 +340,28 @@ class _ArtistPageState extends ConsumerState<ArtistPage> {
                             ],
                           ),
                           const SizedBox(width: 16),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              TextLink(
-                                context.l10n.commonSongCount(d.liked.length),
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 15,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                TextLink(
+                                  context.l10n.commonSongCount(d.liked.length),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 15,
+                                  ),
+                                  onTap: () => player.playList(
+                                    d.liked,
+                                    contextName:
+                                        '${context.l10n.artistYouLiked}: ${a.name}',
+                                  ),
                                 ),
-                                onTap: () => player.playList(
-                                  d.liked,
-                                  contextName:
-                                      '${context.l10n.artistYouLiked}: ${a.name}',
+                                Text(
+                                  context.l10n.artistFrom(a.name),
+                                  style: TextStyle(color: Pm.subdued),
                                 ),
-                              ),
-                              Text(
-                                context.l10n.artistFrom(a.name),
-                                style: TextStyle(color: Pm.subdued),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -362,7 +370,7 @@ class _ArtistPageState extends ConsumerState<ArtistPage> {
                     if (d.albums.isNotEmpty || cloudAlbums.isNotEmpty) ...[
                       SectionHeader(context.l10n.artistDiscography),
                       ChipBar(
-                        padding: const EdgeInsets.only(bottom: 8),
+                        padding: EdgeInsets.zero,
                         children: [
                           Chip2(
                             context.l10n.artistPopularReleases,

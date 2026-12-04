@@ -2876,4 +2876,87 @@ class L10nJa extends L10n {
 
   @override
   String get lyricsBackToCurrent => '現在の行に戻る';
+
+  @override
+  String get a11yTrackPosition => '再生位置';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$duration中$position';
+  }
+
+  @override
+  String get a11yShuffle => 'シャッフル';
+
+  @override
+  String get a11ySmartShuffle => 'スマートシャッフル';
+
+  @override
+  String get a11yRepeatOff => 'リピート：オフ';
+
+  @override
+  String get a11yRepeatAll => 'リピート：すべて';
+
+  @override
+  String get a11yRepeatOne => 'リピート：1曲';
+
+  @override
+  String get a11yLike => 'いいね';
+
+  @override
+  String get a11yPrevious => '前へ';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return '再生中：$title、$artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => '再生中の画面を開く';
+
+  @override
+  String get a11yVolume => '音量';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => '再生中';
+
+  @override
+  String get a11yLiked => 'いいね済み';
+
+  @override
+  String get a11yDownloaded => 'ダウンロード済み';
+
+  @override
+  String get a11yFromCatalog => 'カタログから';
+
+  @override
+  String get a11yRecommended => 'おすすめ';
+
+  @override
+  String get a11yMoveUp => '上へ移動';
+
+  @override
+  String get a11yMoveDown => '下へ移動';
+
+  @override
+  String get a11yShowControls => 'コントロールを表示';
+
+  @override
+  String get a11yJumpToLine => 'この行へ移動';
+
+  @override
+  String get a11yStop => '停止';
+
+  @override
+  String get a11ySend => '送信';
 }

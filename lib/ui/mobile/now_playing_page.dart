@@ -8,6 +8,7 @@ import '../../features/lyrics/lyrics_page.dart';
 import '../colors.dart';
 import '../shell/right_panel.dart';
 import '../theme.dart';
+import '../widgets/a11y.dart';
 import '../widgets/actions.dart';
 import '../widgets/common.dart';
 import 'mobile_shell.dart';
@@ -61,6 +62,7 @@ class NowPlayingPage extends ConsumerWidget {
           );
     final wave = style == UiStyle.wave;
     final glassy = style == UiStyle.glass;
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: Pm.base,
       body: GestureDetector(
@@ -156,16 +158,24 @@ class NowPlayingPage extends ConsumerWidget {
                                   ],
                                 ),
                               ),
-                              IconButton(
-                                iconSize: 28,
-                                icon: Icon(
-                                  cur.favorite
-                                      ? Icons.check_circle
-                                      : Icons.add_circle_outline,
-                                  color: cur.favorite ? Pm.accent : Pm.text,
+                              ToggleSemantics(
+                                label: l10n.a11yLike,
+                                toggled: cur.favorite,
+                                onTap: () => toggleFavorite(context, ref, cur),
+                                child: IconButton(
+                                  iconSize: 28,
+                                  tooltip: cur.favorite
+                                      ? l10n.commonRemoveFromLiked
+                                      : l10n.commonAddToLiked,
+                                  icon: Icon(
+                                    cur.favorite
+                                        ? Icons.check_circle
+                                        : Icons.add_circle_outline,
+                                    color: cur.favorite ? Pm.accent : Pm.text,
+                                  ),
+                                  onPressed: () =>
+                                      toggleFavorite(context, ref, cur),
                                 ),
-                                onPressed: () =>
-                                    toggleFavorite(context, ref, cur),
                               ),
                             ],
                           ),
@@ -175,16 +185,26 @@ class NowPlayingPage extends ConsumerWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              IconButton(
-                                iconSize: 26,
-                                icon: Icon(
-                                  q.smart ? Icons.auto_awesome : Icons.shuffle,
-                                  color: q.shuffle ? Pm.accent : Pm.text,
+                              ToggleSemantics(
+                                label: q.smart
+                                    ? l10n.a11ySmartShuffle
+                                    : l10n.a11yShuffle,
+                                toggled: q.shuffle,
+                                onTap: c.toggleShuffle,
+                                child: IconButton(
+                                  iconSize: 26,
+                                  icon: Icon(
+                                    q.smart
+                                        ? Icons.auto_awesome
+                                        : Icons.shuffle,
+                                    color: q.shuffle ? Pm.accent : Pm.text,
+                                  ),
+                                  onPressed: c.toggleShuffle,
                                 ),
-                                onPressed: c.toggleShuffle,
                               ),
                               IconButton(
                                 iconSize: 44,
+                                tooltip: l10n.a11yPrevious,
                                 icon: Icon(
                                   Icons.skip_previous_rounded,
                                   color: Pm.text,
@@ -200,23 +220,29 @@ class NowPlayingPage extends ConsumerWidget {
                               ),
                               IconButton(
                                 iconSize: 44,
+                                tooltip: l10n.playerBarForward,
                                 icon: Icon(
                                   Icons.skip_next_rounded,
                                   color: Pm.text,
                                 ),
                                 onPressed: c.next,
                               ),
-                              IconButton(
-                                iconSize: 26,
-                                icon: Icon(
-                                  q.repeat == RepeatMode.one
-                                      ? Icons.repeat_one
-                                      : Icons.repeat,
-                                  color: q.repeat == RepeatMode.off
-                                      ? Pm.text
-                                      : Pm.accent,
+                              ToggleSemantics(
+                                label: repeatLabel(l10n, q.repeat),
+                                toggled: q.repeat != RepeatMode.off,
+                                onTap: c.cycleRepeat,
+                                child: IconButton(
+                                  iconSize: 26,
+                                  icon: Icon(
+                                    q.repeat == RepeatMode.one
+                                        ? Icons.repeat_one
+                                        : Icons.repeat,
+                                    color: q.repeat == RepeatMode.off
+                                        ? Pm.text
+                                        : Pm.accent,
+                                  ),
+                                  onPressed: c.cycleRepeat,
                                 ),
-                                onPressed: c.cycleRepeat,
                               ),
                             ],
                           ),
@@ -274,35 +300,42 @@ class _TopRow extends ConsumerWidget {
           onPressed: () => context.pop(),
         ),
         Expanded(
-          child: GestureDetector(
-            onTap: route == null
-                ? null
-                : () {
-                    final r = GoRouter.of(context);
-                    r.pop();
-                    r.go(route!);
-                  },
-            child: Column(
-              children: [
-                Text(
-                  context.l10n.nowPlayingPlayingFrom,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    letterSpacing: 1,
-                    color: Colors.white70,
+          // One node: "Playing from, Album", a button when it can open the album or playlist.
+          child: Semantics(
+            container: true,
+            button: route != null,
+            child: GestureDetector(
+              onTap: route == null
+                  ? null
+                  : () {
+                      final r = GoRouter.of(context);
+                      r.pop();
+                      r.go(route!);
+                    },
+              child: Column(
+                children: [
+                  Text(
+                    context.l10n.nowPlayingPlayingFrom,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      letterSpacing: 1,
+                      color: Colors.white70,
+                    ),
                   ),
-                ),
-                Text(
-                  contextName.isEmpty ? context.l10n.commonQueue : contextName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
+                  Text(
+                    contextName.isEmpty
+                        ? context.l10n.commonQueue
+                        : contextName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -341,40 +374,49 @@ class _SeekState extends ConsumerState<_Seek> {
         ? Duration(milliseconds: (_drag! * total).round())
         : pos;
     const st = TextStyle(color: Colors.white70, fontSize: 12);
+    final player = ref.read(playerProvider.notifier);
     return Column(
       children: [
-        SliderTheme(
-          data: SliderTheme.of(context).copyWith(
-            trackHeight: Pm.current.style == UiStyle.ruby ? 2 : 3,
-            inactiveTrackColor: Colors.white24,
-            activeTrackColor: Pm.current.style == UiStyle.night
-                ? Pm.text
-                : Pm.accent,
-            thumbColor: Pm.current.style == UiStyle.night ? Pm.text : Pm.accent,
-          ),
-          child: SizedBox(
-            height: 24,
-            child: Slider(
-              value: v,
-              onChanged: (x) => setState(() => _drag = x),
-              onChangeEnd: (x) {
-                ref
-                    .read(playerProvider.notifier)
-                    .seek(Duration(milliseconds: (x * total).round()));
-                setState(() => _drag = null);
-              },
+        SeekSemantics(
+          position: shown,
+          duration: dur,
+          onSeek: cur == null ? null : player.seek,
+          child: SliderTheme(
+            data: SliderTheme.of(context).copyWith(
+              trackHeight: Pm.current.style == UiStyle.ruby ? 2 : 3,
+              inactiveTrackColor: Colors.white24,
+              activeTrackColor: Pm.current.style == UiStyle.night
+                  ? Pm.text
+                  : Pm.accent,
+              thumbColor: Pm.current.style == UiStyle.night
+                  ? Pm.text
+                  : Pm.accent,
+            ),
+            child: SizedBox(
+              height: 24,
+              child: Slider(
+                value: v,
+                onChanged: (x) => setState(() => _drag = x),
+                onChangeEnd: (x) {
+                  player.seek(Duration(milliseconds: (x * total).round()));
+                  setState(() => _drag = null);
+                },
+              ),
             ),
           ),
         ),
-        Row(
-          children: [
-            Text(formatDuration(shown), style: st),
-            const Spacer(),
-            Text(
-              '-${formatDuration(dur - shown < Duration.zero ? Duration.zero : dur - shown)}',
-              style: st,
-            ),
-          ],
+        // Already read in the seek bar's value.
+        ExcludeSemantics(
+          child: Row(
+            children: [
+              Text(formatDuration(shown), style: st),
+              const Spacer(),
+              Text(
+                '-${formatDuration(dur - shown < Duration.zero ? Duration.zero : dur - shown)}',
+                style: st,
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -441,6 +483,9 @@ class LyricsFullPage extends ConsumerWidget {
                   const _Seek(),
                   IconButton(
                     iconSize: 56,
+                    tooltip: q.playing
+                        ? context.l10n.commonPause
+                        : context.l10n.commonPlay,
                     icon: Icon(
                       q.playing
                           ? Icons.pause_circle_filled

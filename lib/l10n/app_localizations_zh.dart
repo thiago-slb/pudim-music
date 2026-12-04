@@ -2845,4 +2845,87 @@ class L10nZh extends L10n {
 
   @override
   String get lyricsBackToCurrent => '回到当前行';
+
+  @override
+  String get a11yTrackPosition => '播放位置';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$position/$duration';
+  }
+
+  @override
+  String get a11yShuffle => '随机播放';
+
+  @override
+  String get a11ySmartShuffle => '智能随机播放';
+
+  @override
+  String get a11yRepeatOff => '重复：关';
+
+  @override
+  String get a11yRepeatAll => '重复：全部';
+
+  @override
+  String get a11yRepeatOne => '重复：单曲';
+
+  @override
+  String get a11yLike => '喜欢';
+
+  @override
+  String get a11yPrevious => '上一首';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return '正在播放：$title，$artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => '打开正在播放';
+
+  @override
+  String get a11yVolume => '音量';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => '正在播放';
+
+  @override
+  String get a11yLiked => '已喜欢';
+
+  @override
+  String get a11yDownloaded => '已下载';
+
+  @override
+  String get a11yFromCatalog => '来自目录';
+
+  @override
+  String get a11yRecommended => '推荐';
+
+  @override
+  String get a11yMoveUp => '上移';
+
+  @override
+  String get a11yMoveDown => '下移';
+
+  @override
+  String get a11yShowControls => '显示控件';
+
+  @override
+  String get a11yJumpToLine => '跳到这一行';
+
+  @override
+  String get a11yStop => '停止';
+
+  @override
+  String get a11ySend => '发送';
 }

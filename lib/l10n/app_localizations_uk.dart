@@ -2979,4 +2979,87 @@ class L10nUk extends L10n {
 
   @override
   String get lyricsBackToCurrent => 'До поточного рядка';
+
+  @override
+  String get a11yTrackPosition => 'Позиція в треку';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$position з $duration';
+  }
+
+  @override
+  String get a11yShuffle => 'Перемішати';
+
+  @override
+  String get a11ySmartShuffle => 'Розумне перемішування';
+
+  @override
+  String get a11yRepeatOff => 'Повтор: вимк.';
+
+  @override
+  String get a11yRepeatAll => 'Повтор: усі';
+
+  @override
+  String get a11yRepeatOne => 'Повтор: один';
+
+  @override
+  String get a11yLike => 'Подобається';
+
+  @override
+  String get a11yPrevious => 'Попередній';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return 'Зараз грає: $title, $artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => 'відкрити «Зараз грає»';
+
+  @override
+  String get a11yVolume => 'Гучність';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => 'зараз грає';
+
+  @override
+  String get a11yLiked => 'подобається';
+
+  @override
+  String get a11yDownloaded => 'завантажено';
+
+  @override
+  String get a11yFromCatalog => 'з каталогу';
+
+  @override
+  String get a11yRecommended => 'рекомендовано';
+
+  @override
+  String get a11yMoveUp => 'Перемістити вгору';
+
+  @override
+  String get a11yMoveDown => 'Перемістити вниз';
+
+  @override
+  String get a11yShowControls => 'Показати керування';
+
+  @override
+  String get a11yJumpToLine => 'перейти до цього рядка';
+
+  @override
+  String get a11yStop => 'Зупинити';
+
+  @override
+  String get a11ySend => 'Надіслати';
 }

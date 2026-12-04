@@ -139,7 +139,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
               : const EdgeInsets.fromLTRB(24, 12, 24, 48),
           children: [
             ChipBar(
-              padding: const EdgeInsets.only(top: 4, bottom: 12),
+              padding: const EdgeInsets.only(bottom: 4),
               children: [
                 for (final t in _Tab.values)
                   Chip2(
@@ -456,7 +456,6 @@ class _MobileSearchFieldState extends State<_MobileSearchField> {
           Row(
             children: [
               const UserAvatar(),
-              const SizedBox(width: 12),
               Expanded(
                 child: pageTitle(
                   context.l10n.commonSearch,
@@ -468,8 +467,10 @@ class _MobileSearchFieldState extends State<_MobileSearchField> {
             ],
           ),
           const SizedBox(height: 16),
+          // At least 48 dp tall, the field filling it, so the whole box is a full tap target; grows
+          // with large system text.
           Container(
-            height: 46,
+            constraints: const BoxConstraints(minHeight: 48),
             decoration: sb.box,
             child: Row(
               children: [
@@ -482,10 +483,12 @@ class _MobileSearchFieldState extends State<_MobileSearchField> {
                     textInputAction: TextInputAction.search,
                     style: TextStyle(color: sb.text, fontSize: 15),
                     cursorColor: sb.text,
+                    textAlignVertical: TextAlignVertical.center,
                     decoration: InputDecoration(
                       hintText: context.l10n.searchHint,
                       hintStyle: TextStyle(color: sb.hint),
                       isDense: true,
+                      constraints: const BoxConstraints(minHeight: 48),
                     ),
                     onChanged: (v) {
                       setState(() {});
@@ -500,6 +503,7 @@ class _MobileSearchFieldState extends State<_MobileSearchField> {
                 ),
                 if (_ctrl.text.isNotEmpty)
                   IconButton(
+                    tooltip: context.l10n.searchClear,
                     icon: Icon(Icons.close, color: sb.text),
                     onPressed: () {
                       _ctrl.clear();

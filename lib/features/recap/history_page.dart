@@ -337,7 +337,7 @@ class _PlayRow extends StatelessWidget {
               padding: const EdgeInsets.only(left: 8),
               child: Text(
                 context.l10n.historyImported,
-                style: TextStyle(color: t.muted, fontSize: 11),
+                style: TextStyle(color: t.muted, fontSize: 12),
               ),
             ),
         ],

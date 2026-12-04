@@ -186,8 +186,13 @@ class PudimMusicApp extends ConsumerWidget {
   }
 }
 
-/// Keeps the current language's strings at hand for code that has no [BuildContext].
+/// Keeps the current language's strings at hand for code that has no [BuildContext], and caps
+/// the system text size at 2x: layouts grow with text up to there (Android's largest setting);
+/// iOS's accessibility sizes beyond it would leave no room for the content.
 Widget _keepL10n(BuildContext context, Widget? child) {
   appL10n = L10n.of(context);
-  return child ?? const SizedBox.shrink();
+  return MediaQuery.withClampedTextScaling(
+    maxScaleFactor: 2,
+    child: child ?? const SizedBox.shrink(),
+  );
 }

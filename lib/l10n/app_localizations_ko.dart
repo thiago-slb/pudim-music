@@ -2880,4 +2880,87 @@ class L10nKo extends L10n {
 
   @override
   String get lyricsBackToCurrent => '현재 줄로 돌아가기';
+
+  @override
+  String get a11yTrackPosition => '재생 위치';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$duration 중 $position';
+  }
+
+  @override
+  String get a11yShuffle => '셔플';
+
+  @override
+  String get a11ySmartShuffle => '스마트 셔플';
+
+  @override
+  String get a11yRepeatOff => '반복: 끔';
+
+  @override
+  String get a11yRepeatAll => '반복: 전체';
+
+  @override
+  String get a11yRepeatOne => '반복: 한 곡';
+
+  @override
+  String get a11yLike => '좋아요';
+
+  @override
+  String get a11yPrevious => '이전';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return '재생 중: $title, $artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => '재생 중 화면 열기';
+
+  @override
+  String get a11yVolume => '볼륨';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => '재생 중';
+
+  @override
+  String get a11yLiked => '좋아요 표시함';
+
+  @override
+  String get a11yDownloaded => '다운로드됨';
+
+  @override
+  String get a11yFromCatalog => '카탈로그에서';
+
+  @override
+  String get a11yRecommended => '추천';
+
+  @override
+  String get a11yMoveUp => '위로 이동';
+
+  @override
+  String get a11yMoveDown => '아래로 이동';
+
+  @override
+  String get a11yShowControls => '컨트롤 표시';
+
+  @override
+  String get a11yJumpToLine => '이 줄로 이동';
+
+  @override
+  String get a11yStop => '정지';
+
+  @override
+  String get a11ySend => '보내기';
 }

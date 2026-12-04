@@ -2945,4 +2945,87 @@ class L10nSv extends L10n {
 
   @override
   String get lyricsBackToCurrent => 'Tillbaka till aktuell rad';
+
+  @override
+  String get a11yTrackPosition => 'Position i låten';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$position av $duration';
+  }
+
+  @override
+  String get a11yShuffle => 'Blanda';
+
+  @override
+  String get a11ySmartShuffle => 'Smart blandning';
+
+  @override
+  String get a11yRepeatOff => 'Upprepa: av';
+
+  @override
+  String get a11yRepeatAll => 'Upprepa: alla';
+
+  @override
+  String get a11yRepeatOne => 'Upprepa: en';
+
+  @override
+  String get a11yLike => 'Gilla';
+
+  @override
+  String get a11yPrevious => 'Föregående';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return 'Spelas nu: $title, $artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => 'öppna Spelas nu';
+
+  @override
+  String get a11yVolume => 'Volym';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => 'spelas nu';
+
+  @override
+  String get a11yLiked => 'gillad';
+
+  @override
+  String get a11yDownloaded => 'nedladdad';
+
+  @override
+  String get a11yFromCatalog => 'från katalogen';
+
+  @override
+  String get a11yRecommended => 'rekommenderad';
+
+  @override
+  String get a11yMoveUp => 'Flytta upp';
+
+  @override
+  String get a11yMoveDown => 'Flytta ned';
+
+  @override
+  String get a11yShowControls => 'Visa kontroller';
+
+  @override
+  String get a11yJumpToLine => 'hoppa till den här raden';
+
+  @override
+  String get a11yStop => 'Stoppa';
+
+  @override
+  String get a11ySend => 'Skicka';
 }

@@ -1883,5 +1883,64 @@
   "fxLiveDenied": "Sem a permissão, os efeitos usam a análise da música.",
   "fxLiveBlocked": "A permissão está bloqueada. Você pode liberar nas configurações do sistema.",
   "fxOpenSettings": "Abrir configurações",
-  "lyricsBackToCurrent": "Voltar à linha atual"
+  "lyricsBackToCurrent": "Voltar à linha atual",
+  "a11yTrackPosition": "Posição na música",
+  "a11ySeekValue": "{position} de {duration}",
+  "@a11ySeekValue": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yShuffle": "Ordem aleatória",
+  "a11ySmartShuffle": "Ordem aleatória inteligente",
+  "a11yRepeatOff": "Repetir: desligado",
+  "a11yRepeatAll": "Repetir: todas",
+  "a11yRepeatOne": "Repetir: uma",
+  "a11yLike": "Curtir",
+  "a11yPrevious": "Anterior",
+  "a11yMiniPlayer": "Tocando agora: {title}, {artist}",
+  "@a11yMiniPlayer": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "artist": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yOpenNowPlaying": "abrir a tela Tocando agora",
+  "a11yVolume": "Volume",
+  "a11yHertz": "{value} Hz",
+  "@a11yHertz": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yKilohertz": "{value} kHz",
+  "@a11yKilohertz": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yPlayingNow": "tocando agora",
+  "a11yLiked": "curtida",
+  "a11yDownloaded": "baixada",
+  "a11yFromCatalog": "do catálogo",
+  "a11yRecommended": "recomendada",
+  "a11yMoveUp": "Mover para cima",
+  "a11yMoveDown": "Mover para baixo",
+  "a11yShowControls": "Mostrar controles",
+  "a11yJumpToLine": "ir para esta linha",
+  "a11yStop": "Parar",
+  "a11ySend": "Enviar"
 }

@@ -7,6 +7,7 @@ import '../../audio/player.dart';
 import '../../state/ui.dart';
 import '../theme.dart';
 import '../widgets/theme_bits.dart';
+import '../widgets/a11y.dart';
 import '../widgets/actions.dart';
 import '../widgets/common.dart';
 import '../../features/jam/jam_sheet.dart';
@@ -23,7 +24,7 @@ class PlayerBar extends ConsumerWidget {
     final q = ref.watch(playerProvider);
     final cur = q.current;
     return Container(
-      height: 80,
+      height: scaledHeight(context, 80, text: 12),
       decoration: playerBarDecoration(),
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(
@@ -35,11 +36,14 @@ class PlayerBar extends ConsumerWidget {
                 ? const SizedBox.shrink()
                 : Row(
                     children: [
-                      GestureDetector(
-                        onTap: () => ref
-                            .read(rightPanelProvider.notifier)
-                            .toggle(RightPanel.nowPlaying),
-                        child: Cover(cur, size: 56),
+                      // Same as the "Now playing view" button on the right.
+                      ExcludeSemantics(
+                        child: GestureDetector(
+                          onTap: () => ref
+                              .read(rightPanelProvider.notifier)
+                              .toggle(RightPanel.nowPlaying),
+                          child: Cover(cur, size: 56),
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Flexible(
@@ -80,6 +84,7 @@ class PlayerBar extends ConsumerWidget {
                             ? context.l10n.commonRemoveFromLiked
                             : context.l10n.commonAddToLiked,
                         active: cur.favorite,
+                        toggleLabel: context.l10n.a11yLike,
                         size: 18,
                         onPressed: () => toggleFavorite(context, ref, cur),
                       ),
@@ -121,18 +126,20 @@ class _Controls extends ConsumerWidget {
                         : l10n.playerBarShuffleOff)
                   : l10n.playerBarShuffleOn,
               active: q.shuffle,
+              toggleLabel: q.smart ? l10n.a11ySmartShuffle : l10n.a11yShuffle,
               size: 18,
               onPressed: c.toggleShuffle,
             ),
             IconBtn(
               Icons.skip_previous_rounded,
-              tooltip: l10n.commonBack,
+              tooltip: l10n.a11yPrevious,
               size: 26,
               onPressed: hasTrack ? c.previous : null,
             ),
             const SizedBox(width: 8),
             Tooltip(
               message: q.playing ? l10n.commonPause : l10n.playerBarPlay,
+              excludeFromSemantics: true,
               child: ThemedPlayButton(
                 size: 34,
                 light: true,
@@ -156,6 +163,7 @@ class _Controls extends ConsumerWidget {
                 RepeatMode.one => l10n.playerBarRepeatOff,
               },
               active: q.repeat != RepeatMode.off,
+              toggleLabel: repeatLabel(l10n, q.repeat),
               size: 18,
               onPressed: c.cycleRepeat,
             ),
@@ -191,6 +199,7 @@ class _ProgressState extends ConsumerState<_Progress> {
         ? Duration(milliseconds: (_dragging! * total).round())
         : pos;
     final st = TextStyle(color: Pm.subdued, fontSize: 12);
+    final player = ref.read(playerProvider.notifier);
     return Row(
       children: [
         SizedBox(
@@ -199,40 +208,47 @@ class _ProgressState extends ConsumerState<_Progress> {
             formatDuration(shown),
             style: st,
             textAlign: TextAlign.right,
+            semanticsLabel: '',
           ),
         ),
         const SizedBox(width: 8),
         Expanded(
-          child: MouseRegion(
-            onEnter: (_) => setState(() => _hover = true),
-            onExit: (_) => setState(() => _hover = false),
-            child: SliderTheme(
-              data: SliderTheme.of(context).copyWith(
-                activeTrackColor: _hover ? Pm.accent : Pm.text,
-                thumbShape: RoundSliderThumbShape(
-                  enabledThumbRadius: _hover ? 6 : 0,
+          child: SeekSemantics(
+            position: shown,
+            duration: dur,
+            onSeek: cur == null ? null : player.seek,
+            child: MouseRegion(
+              onEnter: (_) => setState(() => _hover = true),
+              onExit: (_) => setState(() => _hover = false),
+              child: SliderTheme(
+                data: SliderTheme.of(context).copyWith(
+                  activeTrackColor: _hover ? Pm.accent : Pm.text,
+                  thumbShape: RoundSliderThumbShape(
+                    enabledThumbRadius: _hover ? 6 : 0,
+                  ),
                 ),
-              ),
-              child: SizedBox(
-                height: 16,
-                child: Slider(
-                  value: value,
-                  onChanged: cur == null
-                      ? null
-                      : (v) => setState(() => _dragging = v),
-                  onChangeEnd: (v) {
-                    ref
-                        .read(playerProvider.notifier)
-                        .seek(Duration(milliseconds: (v * total).round()));
-                    setState(() => _dragging = null);
-                  },
+                child: SizedBox(
+                  height: 16,
+                  child: Slider(
+                    value: value,
+                    onChanged: cur == null
+                        ? null
+                        : (v) => setState(() => _dragging = v),
+                    onChangeEnd: (v) {
+                      player.seek(Duration(milliseconds: (v * total).round()));
+                      setState(() => _dragging = null);
+                    },
+                  ),
                 ),
               ),
             ),
           ),
         ),
         const SizedBox(width: 8),
-        SizedBox(width: 44, child: Text(formatDuration(dur), style: st)),
+        SizedBox(
+          width: 44,
+          child: Text(formatDuration(dur), style: st, semanticsLabel: ''),
+        ),
       ],
     );
   }
@@ -261,6 +277,7 @@ class _ExtrasState extends ConsumerState<_Extras> {
           tooltip: l10n.playerBarNowPlayingView,
           size: 18,
           active: panel == RightPanel.nowPlaying,
+          toggleLabel: l10n.playerBarNowPlayingView,
           onPressed: () => ref
               .read(rightPanelProvider.notifier)
               .toggle(RightPanel.nowPlaying),
@@ -270,6 +287,7 @@ class _ExtrasState extends ConsumerState<_Extras> {
           tooltip: l10n.playerBarLyrics,
           size: 18,
           active: loc == '/lyrics',
+          toggleLabel: l10n.playerBarLyrics,
           onPressed: () {
             if (loc == '/lyrics') {
               context.pop();
@@ -288,6 +306,7 @@ class _ExtrasState extends ConsumerState<_Extras> {
           tooltip: l10n.commonQueue,
           size: 18,
           active: panel == RightPanel.queue,
+          toggleLabel: l10n.commonQueue,
           onPressed: () =>
               ref.read(rightPanelProvider.notifier).toggle(RightPanel.queue),
         ),
@@ -312,7 +331,15 @@ class _ExtrasState extends ConsumerState<_Extras> {
           width: 100,
           child: SizedBox(
             height: 16,
-            child: Slider(value: vol, onChanged: c.setVolume),
+            child: Semantics(
+              container: true,
+              label: l10n.a11yVolume,
+              child: Slider(
+                value: vol,
+                onChanged: c.setVolume,
+                semanticFormatterCallback: (v) => '${(v * 100).round()}%',
+              ),
+            ),
           ),
         ),
         const SizedBox(width: 8),

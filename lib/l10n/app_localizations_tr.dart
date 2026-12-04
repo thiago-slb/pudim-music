@@ -2932,4 +2932,87 @@ class L10nTr extends L10n {
 
   @override
   String get lyricsBackToCurrent => 'Geçerli satıra dön';
+
+  @override
+  String get a11yTrackPosition => 'Parçadaki konum';
+
+  @override
+  String a11ySeekValue(String position, String duration) {
+    return '$position / $duration';
+  }
+
+  @override
+  String get a11yShuffle => 'Karıştır';
+
+  @override
+  String get a11ySmartShuffle => 'Akıllı karıştırma';
+
+  @override
+  String get a11yRepeatOff => 'Tekrarla: kapalı';
+
+  @override
+  String get a11yRepeatAll => 'Tekrarla: tümü';
+
+  @override
+  String get a11yRepeatOne => 'Tekrarla: bir';
+
+  @override
+  String get a11yLike => 'Beğen';
+
+  @override
+  String get a11yPrevious => 'Önceki';
+
+  @override
+  String a11yMiniPlayer(String title, String artist) {
+    return 'Şimdi çalıyor: $title, $artist';
+  }
+
+  @override
+  String get a11yOpenNowPlaying => 'Şimdi çalıyor ekranını aç';
+
+  @override
+  String get a11yVolume => 'Ses düzeyi';
+
+  @override
+  String a11yHertz(String value) {
+    return '$value Hz';
+  }
+
+  @override
+  String a11yKilohertz(String value) {
+    return '$value kHz';
+  }
+
+  @override
+  String get a11yPlayingNow => 'şimdi çalıyor';
+
+  @override
+  String get a11yLiked => 'beğenildi';
+
+  @override
+  String get a11yDownloaded => 'indirildi';
+
+  @override
+  String get a11yFromCatalog => 'katalogdan';
+
+  @override
+  String get a11yRecommended => 'önerilen';
+
+  @override
+  String get a11yMoveUp => 'Yukarı taşı';
+
+  @override
+  String get a11yMoveDown => 'Aşağı taşı';
+
+  @override
+  String get a11yShowControls => 'Kontrolleri göster';
+
+  @override
+  String get a11yJumpToLine => 'bu satıra git';
+
+  @override
+  String get a11yStop => 'Durdur';
+
+  @override
+  String get a11ySend => 'Gönder';
 }

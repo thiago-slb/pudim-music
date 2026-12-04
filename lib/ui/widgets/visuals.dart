@@ -157,15 +157,18 @@ class _AmbientVisualState extends State<AmbientVisual>
   @override
   Widget build(BuildContext context) {
     _calm = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    return RepaintBoundary(
-      child: CustomPaint(
-        painter: _VisualPainter(
-          fx: _fx,
-          kind: widget.kind,
-          seed: widget.seed.hashCode,
-          accent: Pm.accent,
+    // Decorative: nothing for a screen reader (the panel or screen around it is labelled).
+    return ExcludeSemantics(
+      child: RepaintBoundary(
+        child: CustomPaint(
+          painter: _VisualPainter(
+            fx: _fx,
+            kind: widget.kind,
+            seed: widget.seed.hashCode,
+            accent: Pm.accent,
+          ),
+          size: Size.infinite,
         ),
-        size: Size.infinite,
       ),
     );
   }
