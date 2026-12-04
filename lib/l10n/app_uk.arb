@@ -674,5 +674,16 @@
   "homeMixLike": "{name} і схожі виконавці",
   "homeMixRadio": "Схожі виконавці без зупинки",
   "artistDiscoverSimilar": "Відкрийте схожих виконавців",
-  "similarNotInLibrary": "Немає у вашій медіатеці"
+  "similarNotInLibrary": "Немає у вашій медіатеці",
+  "queueRemoved": "Вилучено з черги",
+  "queueUndo": "Скасувати",
+  "queueClear": "Очистити чергу",
+  "queueClearQueued": "Очистити",
+  "queueClearedCount": "{count, plural, one{{count} трек вилучено з черги} few{{count} треки вилучено з черги} many{{count} треків вилучено з черги} other{{count} треку вилучено з черги}}",
+  "queueSaveAsPlaylist": "Зберегти чергу як плейлист",
+  "queueSaved": "Чергу збережено як «{name}»",
+  "queueSavedPartial": "{count, plural, one{Чергу збережено як «{name}». {count} трек не з медіатеки пропущено} few{Чергу збережено як «{name}». {count} треки не з медіатеки пропущено} many{Чергу збережено як «{name}». {count} треків не з медіатеки пропущено} other{Чергу збережено як «{name}». {count} треку не з медіатеки пропущено}}",
+  "queueOpen": "Відкрити",
+  "queuePlaylistName": "Черга від {date}",
+  "queueDragHandle": "Перетягніть, щоб змінити порядок"
 }

@@ -2530,4 +2530,61 @@ class L10nEn extends L10n {
 
   @override
   String get similarNotInLibrary => 'Not in your library';
+
+  @override
+  String get queueRemoved => 'Removed from queue';
+
+  @override
+  String get queueUndo => 'Undo';
+
+  @override
+  String get queueClear => 'Clear queue';
+
+  @override
+  String get queueClearQueued => 'Clear';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count songs removed from the queue',
+      one: '1 song removed from the queue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Save queue as playlist';
+
+  @override
+  String queueSaved(String name) {
+    return 'Queue saved as $name';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Queue saved as $name. $count songs not in your library were left out',
+      one: 'Queue saved as $name. 1 song not in your library was left out',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Open';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Queue from $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Drag to reorder';
 }

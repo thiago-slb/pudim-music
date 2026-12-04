@@ -2549,4 +2549,62 @@ class L10nDe extends L10n {
 
   @override
   String get similarNotInLibrary => 'Nicht in deiner Bibliothek';
+
+  @override
+  String get queueRemoved => 'Aus der Warteschlange entfernt';
+
+  @override
+  String get queueUndo => 'Rückgängig';
+
+  @override
+  String get queueClear => 'Warteschlange leeren';
+
+  @override
+  String get queueClearQueued => 'Leeren';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Songs aus der Warteschlange entfernt',
+      one: '1 Song aus der Warteschlange entfernt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Warteschlange als Playlist speichern';
+
+  @override
+  String queueSaved(String name) {
+    return 'Warteschlange als $name gespeichert';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Warteschlange als $name gespeichert. $count Songs, die nicht in deiner Mediathek sind, wurden ausgelassen',
+      one:
+          'Warteschlange als $name gespeichert. 1 Song, der nicht in deiner Mediathek ist, wurde ausgelassen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Öffnen';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Warteschlange vom $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Zum Neuordnen ziehen';
 }

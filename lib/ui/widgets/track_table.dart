@@ -12,9 +12,15 @@ import '../theme.dart';
 import 'actions.dart';
 import 'common.dart';
 import 'offline_button.dart';
+import 'page_header.dart' show PageSlivers, GradientPage;
 import 'theme_bits.dart';
 
 /// Spotify-style track table: # / Title / Album / (Added on) / duration.
+///
+/// As a box (the default) it builds every row, which suits short lists (an artist's top five,
+/// search results). [TrackTable.sliver] builds only the rows on screen, for long pages (albums,
+/// playlists, Liked Songs with thousands of tracks): place it in a [PageSlivers] of a
+/// [GradientPage] (or any [CustomScrollView]).
 class TrackTable extends ConsumerWidget {
   final List<Item> tracks;
   final String contextName;
@@ -25,6 +31,9 @@ class TrackTable extends ConsumerWidget {
   final bool useTrackNumbers;
   final bool showHeader;
   final int? limit;
+
+  /// Built as a sliver, lazily (see the class comment).
+  final bool sliver;
 
   /// Editable playlist the tracks come from ("Remove from this playlist" in the menu).
   final String? playlistId;
@@ -50,46 +59,83 @@ class TrackTable extends ConsumerWidget {
     this.playlistId,
     this.addedBy,
     this.playTracks,
-  });
+  }) : sliver = false;
+
+  const TrackTable.sliver({
+    super.key,
+    required this.tracks,
+    required this.contextName,
+    this.contextRoute,
+    this.showAlbum = true,
+    this.showCover = true,
+    this.showDateAdded = false,
+    this.useTrackNumbers = false,
+    this.showHeader = true,
+    this.limit,
+    this.playlistId,
+    this.addedBy,
+    this.playTracks,
+  }) : sliver = true;
+
+  Widget _header(BuildContext context, bool wide) =>
+      _Header(showAlbum: showAlbum && wide, showDate: showDateAdded && wide);
+
+  Widget _row(WidgetRef ref, List<Item> shown, int i, bool wide) => TrackRow(
+    track: shown[i],
+    number: useTrackNumbers ? (shown[i].index ?? i + 1) : i + 1,
+    showAlbum: showAlbum && wide,
+    showCover: showCover,
+    showDate: showDateAdded && wide,
+    playlistId: playlistId,
+    addedBy: addedBy?.call(shown[i]),
+    onPlay: () {
+      final all = playTracks ?? tracks;
+      final at = identical(all, tracks)
+          ? i
+          : all.indexWhere((t) => t.id == shown[i].id);
+      ref
+          .read(playerProvider.notifier)
+          .playList(
+            all,
+            start: max(0, at),
+            contextName: contextName,
+            contextRoute: contextRoute,
+          );
+    },
+  );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final shown = limit == null ? tracks : tracks.take(limit!).toList();
+    final header = showHeader && !isCompact(context);
+    if (sliver) {
+      return SliverLayoutBuilder(
+        builder: (context, c) {
+          final wide = c.crossAxisExtent > 760;
+          return SliverMainAxisGroup(
+            slivers: [
+              if (header) SliverToBoxAdapter(child: _header(context, wide)),
+              // Every row has the same height: with a prototype the list knows where any row
+              // is, so a jump (scroll bar, the remembered position on Back) lands right away
+              // instead of laying out every row on the way.
+              if (shown.isNotEmpty)
+                SliverPrototypeExtentList.builder(
+                  itemCount: shown.length,
+                  prototypeItem: _row(ref, shown, 0, wide),
+                  itemBuilder: (_, i) => _row(ref, shown, i, wide),
+                ),
+            ],
+          );
+        },
+      );
+    }
     return LayoutBuilder(
       builder: (context, c) {
         final wide = c.maxWidth > 760;
-        final compact = isCompact(context);
         return Column(
           children: [
-            if (showHeader && !compact)
-              _Header(
-                showAlbum: showAlbum && wide,
-                showDate: showDateAdded && wide,
-              ),
-            for (var i = 0; i < shown.length; i++)
-              TrackRow(
-                track: shown[i],
-                number: useTrackNumbers ? (shown[i].index ?? i + 1) : i + 1,
-                showAlbum: showAlbum && wide,
-                showCover: showCover,
-                showDate: showDateAdded && wide,
-                playlistId: playlistId,
-                addedBy: addedBy?.call(shown[i]),
-                onPlay: () {
-                  final all = playTracks ?? tracks;
-                  final at = identical(all, tracks)
-                      ? i
-                      : all.indexWhere((t) => t.id == shown[i].id);
-                  ref
-                      .read(playerProvider.notifier)
-                      .playList(
-                        all,
-                        start: max(0, at),
-                        contextName: contextName,
-                        contextRoute: contextRoute,
-                      );
-                },
-              ),
+            if (header) _header(context, wide),
+            for (var i = 0; i < shown.length; i++) _row(ref, shown, i, wide),
           ],
         );
       },
@@ -185,6 +231,10 @@ class TrackRow extends ConsumerStatefulWidget {
   final int? queueIndex;
   final String? playlistId;
   final String? addedBy;
+
+  /// Phone queue: handle that drags the row (shown at the end). Long press then drags too
+  /// (the list's own listener), so it no longer opens the menu; the "⋯" button still does.
+  final Widget? dragHandle;
   const TrackRow({
     super.key,
     required this.track,
@@ -196,6 +246,7 @@ class TrackRow extends ConsumerStatefulWidget {
     this.queueIndex,
     this.playlistId,
     this.addedBy,
+    this.dragHandle,
   });
 
   @override
@@ -409,7 +460,7 @@ class _TrackRowState extends ConsumerState<TrackRow> {
         onTap: isCurrent
             ? () => ref.read(playerProvider.notifier).togglePlay()
             : widget.onPlay,
-        onLongPress: menu,
+        onLongPress: widget.dragHandle == null ? menu : null,
         child: Container(
           height: 30,
           color: isCurrent ? Pm.accent.withValues(alpha: 0.15) : null,
@@ -426,6 +477,7 @@ class _TrackRowState extends ConsumerState<TrackRow> {
               ),
               const SizedBox(width: 8),
               Text(time, style: TextStyle(color: color, fontSize: 13)),
+              ?widget.dragHandle,
             ],
           ),
         ),
@@ -435,7 +487,7 @@ class _TrackRowState extends ConsumerState<TrackRow> {
       onTap: isCurrent
           ? () => ref.read(playerProvider.notifier).togglePlay()
           : widget.onPlay,
-      onLongPress: menu,
+      onLongPress: widget.dragHandle == null ? menu : null,
       child: Container(
         height: 44,
         padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -500,6 +552,7 @@ class _TrackRowState extends ConsumerState<TrackRow> {
                 child: Icon(Icons.more_vert, color: Pm.muted, size: 18),
               ),
             ),
+            ?widget.dragHandle,
           ],
         ),
       ),
@@ -515,14 +568,16 @@ class _TrackRowState extends ConsumerState<TrackRow> {
       onTap: isCurrent
           ? () => ref.read(playerProvider.notifier).togglePlay()
           : widget.onPlay,
-      onLongPress: () => showItemMenu(
-        context,
-        ref,
-        t,
-        Offset.zero,
-        queueIndex: widget.queueIndex,
-        playlistId: widget.playlistId,
-      ),
+      onLongPress: widget.dragHandle != null
+          ? null
+          : () => showItemMenu(
+              context,
+              ref,
+              t,
+              Offset.zero,
+              queueIndex: widget.queueIndex,
+              playlistId: widget.playlistId,
+            ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         child: Row(
@@ -604,6 +659,7 @@ class _TrackRowState extends ConsumerState<TrackRow> {
                 playlistId: widget.playlistId,
               ),
             ),
+            ?widget.dragHandle,
           ],
         ),
       ),

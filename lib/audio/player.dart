@@ -19,6 +19,7 @@ import '../state/offline.dart';
 import '../state/session.dart';
 import '../api/response_cache.dart';
 import 'media_session.dart';
+import 'queue_edit.dart';
 import '../l10n/l10n.dart';
 
 enum RepeatMode { off, all, one }
@@ -218,6 +219,7 @@ class PlayerController extends Notifier<QueueState> {
   String? _preId; // id of the track loaded after the current one (null = none)
   bool _busy = false; // swapping the player's tracks (not to be confused with an automatic advance)
   Timer? _syncSoon;
+  Timer? _cloudSoon; // queue edited: sends it to the panel shortly (a drag can be many moves)
 
   // Volume: the slider's × the track's normalization × the sleep timer's fade.
   double _userVol = 0.8;
@@ -321,6 +323,7 @@ class PlayerController extends Notifier<QueueState> {
       _saveTimer?.cancel();
       life.dispose();
       _syncSoon?.cancel();
+      _cloudSoon?.cancel();
       _volume.close();
       _remotePos.close();
       audio.dispose();
@@ -1389,6 +1392,7 @@ class PlayerController extends Notifier<QueueState> {
       q.insertAll(min(at, q.length), tracks);
       _backManual[0] += tracks.length;
       state = state.copyWith(queue: q);
+      _queueEdited();
       return;
     }
     q.insertAll(state.index + 1 + state.manualCount, tracks);
@@ -1396,6 +1400,7 @@ class PlayerController extends Notifier<QueueState> {
       queue: q,
       manualCount: state.manualCount + tracks.length,
     );
+    _queueEdited();
   }
 
   /// "Play next": right after the current one.
@@ -1410,27 +1415,61 @@ class PlayerController extends Notifier<QueueState> {
       queue: q,
       manualCount: state.manualCount + tracks.length,
     );
+    _queueEdited();
   }
 
-  void removeAt(int queueIndex) {
-    if (queueIndex <= state.index || queueIndex >= state.queue.length) return;
-    _backManual.clear();
-    final q = List<Item>.of(state.queue)..removeAt(queueIndex);
-    final wasManual = queueIndex <= state.index + state.manualCount;
-    state = state.copyWith(
-      queue: q,
-      manualCount: wasManual ? state.manualCount - 1 : state.manualCount,
-    );
+  /// The queue can be edited here (a Jam guest's queue is the host's).
+  bool get canEditQueue => remote == null;
+
+  /// The queue was edited by hand: saved now and sent to the panel shortly, so another device
+  /// that resumes gets the edited queue even while paused.
+  void _queueEdited() {
+    _save();
+    _cloudSoon?.cancel();
+    _cloudSoon = Timer(const Duration(seconds: 2), () {
+      if (ref.mounted) unawaited(_pushCloud());
+    });
   }
 
-  /// Reorders within what comes after the current one ([from]/[to] are queue indices).
-  void move(int from, int to) {
-    if (from <= state.index || to <= state.index) return;
+  QueueUndo? _apply(QueueEditResult r) {
+    if (identical(r.state, state)) return null;
     _backManual.clear();
-    final q = List<Item>.of(state.queue);
-    final t = q.removeAt(from);
-    q.insert(to > from ? to - 1 : to, t);
-    state = state.copyWith(queue: q);
+    _unshuffled = r.unshuffled;
+    state = r.state;
+    _queueEdited();
+    return r.removed.isEmpty ? null : QueueUndo(r.removed, state.queue);
+  }
+
+  /// Takes the upcoming track at [queueIndex] out; returns what [undo] needs to put it back.
+  QueueUndo? removeAt(int queueIndex) {
+    if (!canEditQueue) return null;
+    return _apply(removeFromQueue(state, _unshuffled, queueIndex));
+  }
+
+  /// Empties what comes after the current track (only the queued songs with [queuedOnly]); the
+  /// current one keeps playing.
+  QueueUndo? clearQueue({bool queuedOnly = false}) {
+    if (!canEditQueue) return null;
+    return _apply(clearUpcoming(state, _unshuffled, queuedOnly: queuedOnly));
+  }
+
+  /// Puts back what a removal or clear took out. False when the queue changed in another way
+  /// meanwhile (another list, shuffle...), where the old positions no longer mean anything.
+  bool undo(QueueUndo u) {
+    if (!canEditQueue || !identical(state.queue, u.after)) return false;
+    _apply(restoreRemoved(state, _unshuffled, u.removed));
+    return true;
+  }
+
+  /// Reorders within what comes after the current one ([from]/[to] are queue indices; [to] is
+  /// the index before removing [from], as in a reorderable list).
+  void move(int from, int to) => moveTo(from, to > from ? to - 1 : to);
+
+  /// Moves the upcoming track at [from] to end up at queue position [to]; [manual] chooses the
+  /// section on the boundary between "Next in queue" and "Next from" (see [moveInQueue]).
+  void moveTo(int from, int to, {bool? manual}) {
+    if (!canEditQueue) return;
+    _apply(moveInQueue(state, _unshuffled, from, to, manual: manual));
   }
 
   /// Shuffle → Smart Shuffle (in a playlist) → off. [smartStep] false (car, notification, whose

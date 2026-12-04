@@ -674,5 +674,16 @@
   "homeMixLike": "{name} ve benzer sanatçılar",
   "homeMixRadio": "Benzer sanatçılar, durmadan",
   "artistDiscoverSimilar": "Benzer sanatçıları keşfet",
-  "similarNotInLibrary": "Kitaplığında yok"
+  "similarNotInLibrary": "Kitaplığında yok",
+  "queueRemoved": "Sıradan kaldırıldı",
+  "queueUndo": "Geri al",
+  "queueClear": "Sırayı temizle",
+  "queueClearQueued": "Temizle",
+  "queueClearedCount": "{count, plural, =1{1 şarkı sıradan kaldırıldı} other{{count} şarkı sıradan kaldırıldı}}",
+  "queueSaveAsPlaylist": "Sırayı çalma listesi olarak kaydet",
+  "queueSaved": "Sıra {name} olarak kaydedildi",
+  "queueSavedPartial": "{count, plural, =1{Sıra {name} olarak kaydedildi. Kitaplığında olmayan 1 şarkı dahil edilmedi} other{Sıra {name} olarak kaydedildi. Kitaplığında olmayan {count} şarkı dahil edilmedi}}",
+  "queueOpen": "Aç",
+  "queuePlaylistName": "{date} sırası",
+  "queueDragHandle": "Yeniden sıralamak için sürükle"
 }

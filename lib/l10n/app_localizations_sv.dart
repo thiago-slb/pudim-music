@@ -2536,4 +2536,62 @@ class L10nSv extends L10n {
 
   @override
   String get similarNotInLibrary => 'Inte i ditt bibliotek';
+
+  @override
+  String get queueRemoved => 'Borttagen från kön';
+
+  @override
+  String get queueUndo => 'Ångra';
+
+  @override
+  String get queueClear => 'Rensa kön';
+
+  @override
+  String get queueClearQueued => 'Rensa';
+
+  @override
+  String queueClearedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count låtar borttagna från kön',
+      one: '1 låt borttagen från kön',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueSaveAsPlaylist => 'Spara kön som spellista';
+
+  @override
+  String queueSaved(String name) {
+    return 'Kön sparad som $name';
+  }
+
+  @override
+  String queueSavedPartial(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Kön sparad som $name. $count låtar som inte finns i ditt bibliotek utelämnades',
+      one:
+          'Kön sparad som $name. 1 låt som inte finns i ditt bibliotek utelämnades',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queueOpen => 'Öppna';
+
+  @override
+  String queuePlaylistName(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Kö från $dateString';
+  }
+
+  @override
+  String get queueDragHandle => 'Dra för att ändra ordning';
 }

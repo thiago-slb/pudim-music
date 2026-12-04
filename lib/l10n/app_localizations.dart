@@ -4172,6 +4172,72 @@ abstract class L10n {
   /// In pt, this message translates to:
   /// **'Fora da sua biblioteca'**
   String get similarNotInLibrary;
+
+  /// No description provided for @queueRemoved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Removida da fila'**
+  String get queueRemoved;
+
+  /// No description provided for @queueUndo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer'**
+  String get queueUndo;
+
+  /// No description provided for @queueClear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar fila'**
+  String get queueClear;
+
+  /// No description provided for @queueClearQueued.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar'**
+  String get queueClearQueued;
+
+  /// No description provided for @queueClearedCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 música removida da fila} other{{count} músicas removidas da fila}}'**
+  String queueClearedCount(int count);
+
+  /// No description provided for @queueSaveAsPlaylist.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar fila como playlist'**
+  String get queueSaveAsPlaylist;
+
+  /// No description provided for @queueSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fila salva como {name}'**
+  String queueSaved(String name);
+
+  /// No description provided for @queueSavedPartial.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{Fila salva como {name}. 1 música fora da biblioteca ficou de fora} other{Fila salva como {name}. {count} músicas fora da biblioteca ficaram de fora}}'**
+  String queueSavedPartial(String name, int count);
+
+  /// No description provided for @queueOpen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir'**
+  String get queueOpen;
+
+  /// No description provided for @queuePlaylistName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fila de {date}'**
+  String queuePlaylistName(DateTime date);
+
+  /// No description provided for @queueDragHandle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arrastar para reordenar'**
+  String get queueDragHandle;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
